@@ -6,53 +6,435 @@
 .how{background:white;border:1px solid #e0e9e2;border-radius:18px;padding:22px;margin:18px 0 0}.how h2{margin:0 0 4px}.how-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:14px}.how-col{background:#f5f8f4;border-radius:12px;padding:16px}.how-col h3{margin:0 0 8px;font-size:15px}.how-col ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:#38544b}.how-col li{margin:5px 0}.ml-step{border-left:4px solid #17986c;background:#f5f8f4;border-radius:0 10px 10px 0;padding:12px 15px;margin:10px 0;font-size:14px}.ml-step b{color:#0e6b4c}.ml-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.ml-table th,.ml-table td{text-align:left;padding:8px 10px;border-bottom:1px solid #dce8df}.ml-table th{background:#e8f4eb}.lvl{display:inline-block;padding:2px 9px;border-radius:12px;font-weight:700;font-size:12px}.lvl.High{background:#d9f3e4;color:#0e6b4c}.lvl.Moderate{background:#fff0cf;color:#8c5a10}.lvl.Low{background:#fde3dc;color:#a44c21}.band{display:inline-block;background:#102f28;color:#fff;padding:6px 14px;border-radius:20px;font-weight:800;font-size:14px}@media(max-width:700px){.how-cols{grid-template-columns:1fr}}
 .cur-row{display:flex;align-items:center;gap:10px;margin:0 0 10px}.cur-row label{margin:0;white-space:nowrap}.cur-row select{margin:0;max-width:260px}.prio-row{display:grid;grid-template-columns:150px 1fr 42px;gap:10px;align-items:center;font-size:13px;margin:7px 0}.prio-row input{accent-color:#126b4d;width:100%}.prio-row output{text-align:right;font-weight:700;color:#0e6b4c}.agree{font-size:11px;color:#8c5a10;margin-top:6px}.cmp-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}.cmp-wrap{overflow-x:auto}
 @media(max-width:600px){.prio-row{grid-template-columns:105px 1fr 38px}.cmp-pick{grid-template-columns:1fr}}
-@media print{header,main>*:not(#result),.noprint,#ml-card,#compare-card,#orange-export,button{display:none!important}#result{display:block!important}body{background:#fff}}
-</style></head><body><header><div class="brand">smavel<span>.</span></div><small>SMART TRAVEL · SDG 11</small></header><main><section class="hero"><div class="eyebrow">AI-POWERED TRAVEL INTELLIGENCE</div><h1>Explore smarter. Travel safer. Go greener.</h1><p>Find out whether a destination fits your plans with 12 travel criteria, responsible tourism insights and a multi-AI consensus score.</p></section><section class="how"><h2>🤖 AI used in Smavel</h2><p class="muted" style="margin:0">Smavel does not use one hard-coded formula. It asks pre-trained AI language models to rate a destination, then combines their answers.</p><div class="how-cols"><div class="how-col"><h3>AI models connected</h3><div class="ai-strip" id="ai-models-used" style="margin-top:0"><span class="ai-chip off">Loading…</span></div><ul><li>Large Language Models (LLMs) from Groq, OpenRouter and Cloudflare Workers AI</li><li>Each model works independently, then results are merged</li></ul></div><div class="how-col"><h3>Machine learning methods</h3><ul><li><b>Zero-shot classification:</b> each model scores 12 criteria on a 0–10 scale</li><li><b>Ensemble learning:</b> scores from several models are averaged</li><li><b>Weighted multi-criteria scoring:</b> a 100-point travel score</li></ul><p class="visa-note" style="margin:8px 0 0">Full details appear with your report after you analyse a country.</p></div></div></section><section class="form" style="margin-top:18px"><form id="search"><div class="fields"><label>Destination country<input name="country" placeholder="e.g. Japan" required maxlength="80"></label><label>Your nationality<input name="nationality" value="Indian" required></label><label>Budget style<select name="budget"><option>budget</option><option selected>mid-range</option><option>luxury</option></select></label><label>Travel month<select name="month"><option>flexible</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></label><label style="grid-column:span 2">Interests<input name="interests" value="culture, nature, food"></label></div><button id="go">Analyse destination →</button><span id="status" class="muted" style="margin-left:12px" role="status"></span></form><div class="ai-strip" id="ai-availability" aria-live="polite"><span class="ai-chip off">Checking AI providers…</span></div><div class="ai-note" style="margin-top:8px">Smavel asks multiple AI models independently and combines their assessments. At least one configured provider is required.</div></section><div class="notice">⚠️ AI-generated estimates are not verified live travel advisories. Always confirm conflict conditions, visa rules and safety notices using official sources before booking.</div><section id="result" class="result"><div class="noprint" style="text-align:right"><button type="button" id="print-btn" style="background:#6b7b74;margin:0 0 12px">Save report as PDF</button></div><div class="top"><div class="card"><div class="muted">Smavel travel score</div><div class="score" id="score">—</div><div class="muted">out of 100</div></div><div class="card"><h2 id="country"></h2><p id="summary"></p><strong id="recommendation"></strong><p id="warning" style="color:#a44c21"></p></div></div><div class="card"><h2>Multi-AI analysis panel</h2><p class="muted">Independent model ratings are combined using the existing 12-factor weighted scoring system. Unavailable providers are excluded, not counted as zero.</p><div id="provider-results" class="ai-provider-grid"></div><p id="consensus-note" class="ai-note"></p></div><div class="card" id="ml-card"><h2>🧠 Machine learning methods used in this report</h2><p class="muted">How the AI produced this score, step by step.</p><div id="ml-body"></div></div><div class="card"><h2>12-factor travel assessment</h2><div id="metrics" class="grid"></div><details class="noprint" style="margin-top:16px"><summary style="cursor:pointer;font-weight:800">Adjust what matters to you</summary><p class="muted" style="font-size:13px">Move a slider to change how much a criterion counts. Your personal score updates instantly; no new AI request is made.</p><div id="prio"></div><p id="prio-score" style="font-weight:800;margin:12px 0 0"></p><button type="button" id="prio-reset" style="background:#6b7b74;padding:9px 16px;margin-top:10px">Reset to default</button></details></div><div class="grid"><div class="card"><h2>Cities & Experiences</h2><p class="muted">Click a city to explore photos and experiences.</p><div id="cities"></div><div id="city-detail" class="city-detail" hidden></div></div><div class="card"><h2>Practical trip planning</h2><div class="cur-row"><label for="currency">Currency</label><select id="currency" aria-label="Display currency"></select></div><p id="budget"></p><p class="muted" id="rate-note" style="font-size:12px;margin:0 0 8px"></p><p id="visa"></p><h3>Travel precautions</h3><ul id="precautions"></ul></div></div><div class="card" id="compare-card" hidden><h2>Compare two analyses</h2><p class="muted" style="margin-top:0">Choose any two analyses saved in this browser. The higher score in each row is highlighted.</p><div class="cmp-pick"><select id="cmp-a" aria-label="First analysis"></select><select id="cmp-b" aria-label="Second analysis"></select></div><div id="cmp-body" class="cmp-wrap"></div></div><div class="card" id="orange-export"><h2>🍊 Export for Orange Data Mining</h2><p class="muted" style="margin-top:0">Every analysis you run is saved as one row in a dataset stored in this browser. Run several countries, download the CSV, then open it in Orange with the <b>File</b> widget.</p><p id="orange-count" style="font-weight:700"></p><button type="button" id="orange-download">Download CSV for Orange</button> <button type="button" id="orange-clear" style="background:#6b7b74">Clear dataset</button><details class="orange-guide" style="margin-top:16px"><summary style="cursor:pointer;font-weight:800">How to analyse this in Orange (step by step)</summary>
+@media print{header,main>*:not(#result),.noprint,#compare-card,#orange-export,button{display:none!important}#result{display:block!important}body{background:#fff}}
+.metric small{display:block;margin-top:8px;line-height:1.45}
+#sites{padding-left:1.2rem}#sites li{padding:8px 0}#sites a{color:#086447;font-weight:700}
+.form input:focus,.form select:focus{outline:3px solid #58bd9f;outline-offset:2px}
+@media(max-width:600px){#search .fields{grid-template-columns:minmax(0,1fr)}#search label{grid-column:auto!important}#go{width:100%}}
+@media print{.metric,#sites li{break-inside:avoid}}
+.fold summary{cursor:pointer;color:#096444;font-weight:750;padding:10px 0}
+.fold .opened,.fold[open] .closed{display:none}.fold[open] .opened{display:inline}
+.metric.planning{background:#fff8e9;border-left:3px solid #ce9d47}
+.scroll-list{max-height:22rem;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-color:#398264 #edf4ef;padding-right:10px}
+#review-tips{max-height:11rem}#suggestions{border-block:1px solid #dae9de}
+#sites button{background:none;color:#096444;text-align:left;font-weight:750;margin:0;padding:4px 0;line-height:1.45}
+#sites button:hover{text-decoration:underline;transform:none}
+#sites li div,#place-type,#place-sources{font-size:.85rem;color:#506c5a}
+#place{width:min(92vw,540px);max-height:87vh;padding:0;border:0;border-radius:20px;color:#143c30;box-shadow:0 20px 80px #032a2740}
+#place::backdrop{background:#082c25a8;backdrop-filter:blur(4px)}
+#place .dismiss{position:absolute;right:0;top:0;z-index:2;box-shadow:0 2px 10px #0003;margin:12px;border-radius:50%;width:38px;height:38px;padding:0;font-size:24px}
+.place-body{padding:24px}#place-title{margin:6px 32px 16px 0}#place-about{line-height:1.65}
+#photo-frame{position:relative;isolation:isolate;overflow:hidden;width:100%;height:clamp(190px,36vh,330px);background:#163b31}
+#photo-blur,#place-photo{position:absolute;inset:0;width:100%;height:100%;display:block}
+#photo-blur{object-fit:cover;transform:scale(1.17);filter:blur(16px) brightness(.77)}
+#place-photo{object-fit:contain;z-index:1}
+#photo-status:empty{display:none}
+.metric .check-action,.metric a{display:inline-block;font-size:.88rem;margin:10px 10px 0 0}
+.metric a{color:#105a40;text-decoration:underline;text-underline-offset:3px}
+.metric .check-action{padding:8px 12px}
+.check-row{display:flex;align-items:flex-start;gap:9px;margin:10px 0;font-weight:500;font-size:.88rem;line-height:1.45}
+.check-row input{width:17px;height:17px;flex:none;margin:2px 0;accent-color:#0d7651}
+.metric output{display:block;font-weight:700;color:#215a45;font-size:.88rem;margin-top:12px}
+#travel-readiness{scroll-margin-top:16px}
+#place-sources a{color:#086447;margin-right:16px}
+@media print{.scroll-list{max-height:none!important;overflow:visible}#sites button,.city-link{display:block!important}#place{display:none}}
+/* Compact report navigation */
+html{scroll-padding-block:16px 86px}
+footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+#jump{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:30;
+  max-width:calc(100vw - 16px);width:max-content;background:#103c31;color:#fff;padding:5px;
+  border:1px solid #ffffff30;border-radius:24px;box-shadow:0 6px 26px #082e2538;font-size:13px;font-weight:650}
+#jump:not([hidden]){display:flex;align-items:center}
+@media(prefers-reduced-motion:no-preference){
+  #jump:not([hidden]){animation:jump-in .16s ease-out}
+  @keyframes jump-in{from{opacity:0;transform:translate(-50%,16px)}}
+}
+#jump a,#jump summary{display:block;padding:10px 14px;color:inherit;text-decoration:none;cursor:pointer;border-radius:19px;white-space:nowrap}
+#jump summary{list-style:none}
+#jump summary::-webkit-details-marker{display:none}
+#jump a[hidden]{display:none}
+#jump a:hover,#jump a:focus-visible,#jump summary:hover,#jump details[open] summary{background:#235345}
+#jump a[aria-current]{color:#103c31;background:#a6efc8}
+#jump-menu{position:absolute;right:0;bottom:calc(100% + 8px);padding:7px;width:204px;max-height:56vh;overflow:auto;
+  border-radius:16px;background:white;color:#123c31;box-shadow:0 6px 30px #082e2530;border:1px solid #d7e8de}
+#jump-menu a:hover,#jump-menu a:focus-visible{background:#edf6ef}
+#jump summary:after,.section-toggle:after{content:'';display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 3px 8px;flex:none;transition:transform .16s}
+#jump details:not([open]) summary:after,.section-toggle[aria-expanded=true]:after{transform:rotate(225deg);margin-bottom:-3px}
+.section-toggle{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;color:inherit;font:inherit;
+  border:0;background:none;padding:2px 0;margin:0;min-height:32px}
+.section-toggle:hover{color:#097151}
+.section-toggle:after{color:#24775c;width:9px;height:9px}
+.card:has(.section-toggle[aria-expanded=false]){align-self:start;padding-block:14px}
+.card:has(.section-toggle[aria-expanded=false]) h2{margin:0}
+.card,.card-content{min-width:0;overflow-wrap:anywhere}
+@media(max-width:510px){#jump{font-size:clamp(11px,3.1vw,13px)}#jump a,#jump summary{padding:11px clamp(4px,1.48vw,9px)}}
+@media(prefers-reduced-motion:reduce){.section-toggle:after{transition:none}}
+@media print{#jump{display:none!important}.card-content[hidden],.section-toggle{display:block!important}.section-toggle:after{display:none}footer{padding:12px}}
+#planning .cur-row select{min-width:0}
+.plan-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.plan-inputs label{margin:0;font-size:.86rem}
+.plan-inputs input{width:100%;min-width:0;padding:10px}
+#plan-total{display:block;background:#edf7ef;color:#105a40;padding:14px;border-radius:12px;margin:14px 0;font-weight:700}
+#plan-link{display:inline-block;margin-top:12px;color:#126b4d;font-weight:700}
+#budget{line-height:1.55}
+@media(max-width:420px){#planning .cur-row{flex-wrap:wrap}#jump a,#jump summary{padding-inline:4px}}
+#budget-check{border:1px solid #cce2d6;padding:14px;border-radius:14px;margin:14px 0}
+#budget-check summary{padding:0}
+#fixed-costs{display:flex;flex-wrap:wrap;gap:6px 14px}
+#fixed-costs label{display:flex;gap:6px;align-items:center;font-size:.85rem;margin:0}
+#fixed-costs input{margin:0;width:16px;height:16px;accent-color:#126b4d}
+#budget-diff{display:block;margin:14px 0;font-weight:750;color:#106347}
+#budget-diff.over{color:#9e441b}
+#cost-table{width:100%;font-size:.85rem;border-collapse:collapse}
+#cost-table :is(th,td){padding:8px 3px;border-bottom:1px solid #d9e7df;text-align:right}
+#cost-table tr>:first-child{text-align:left}
+#cost-table tr:last-child{font-weight:750}
+#budget-check .muted{font-size:.85rem}
+</style><link rel="stylesheet" href="/explore/explore.css"></head><body><header><div class="brand">smavel<span>.</span></div><small>SMART TRAVEL · SDG 11</small><button id="theme" type="button" aria-pressed="false">Dark mode</button></header><main><section class="hero"><div class="eyebrow">AI-POWERED TRAVEL INTELLIGENCE</div><h1>Explore smarter. Travel safer. Go greener.</h1><p>Find out whether a destination fits your plans with data-backed travel indicators, responsible tourism insights and a scikit-learn benchmark.</p></section><section id="find" class="form" style="margin-top:18px"><form id="search"><h2>Explore a destination</h2>
+<p class="muted">Search by country or ISO code. Try a specific interest such as temples, forests or architecture.</p>
+<datalist id="destinations"></datalist><div class="fields"><label>Destination country<input name="country" list="destinations" minlength="2" autocomplete="off" placeholder="e.g. Japan" required maxlength="80"></label><label>Your nationality<input name="nationality" maxlength="80" value="Indian" required></label><label>Budget style<select name="budget"><option>budget</option><option selected>mid-range</option><option>luxury</option></select></label><label>Travel month<select name="month"><option>flexible</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></label><label style="grid-column:span 2">Interests<input name="interests" maxlength="150" value="culture, nature, food"></label></div><button id="go">Analyse destination →</button><span id="status" class="muted" style="margin-left:12px" role="status"></span></form>
+<details class="fold toolbox" id="explore">
+<summary>Explore the map &amp; saved destinations <span id="saved-count"></span></summary>
+<div id="saved"></div>
+<p class="muted">Choose a capital on the map or select a country below. Your selection fills the search above.</p>
+<div class="map-window"><svg id="world" viewBox="0 0 1080 540" aria-label="World map of capitals"></svg></div>
+<div class="map-controls"><select id="map-select" aria-label="Map destination"><option value="">Choose a country</option></select>
+<button type="button" id="map-use">Use destination</button></div>
+<p class="muted" id="map-caption">Natural Earth land outlines / World Bank capitals</p>
+</details>
+<div class="ai-strip" id="ai-availability" aria-live="polite"><span class="ai-chip off">Checking ML engine…</span></div><div class="ai-note" style="margin-top:8px">Public data is cached on disk. Optional AI reviewers use the destination and travel preferences to suggest places and flag uncertainty.</div></section><section id="about-ai" class="how" aria-labelledby="ai-heading">
+<h2 id="ai-heading">🤖 AI used in Smavel</h2>
+<p class="muted">Smavel compares destinations with scikit-learn and matches World Heritage sites to your interests.</p>
+<details class="fold" id="method"><summary><span class="closed">Read more</span><span class="opened">Show less</span></summary>
+
+<p class="muted" style="margin:0">Smavel uses <b>unsupervised machine learning with Python and scikit-learn</b> to compare destinations using real-world country indicators. The project supports SDG 11 by making infrastructure, affordability, healthcare and environmental information easier to explore. Groq, OpenRouter and Cloudflare Workers AI optionally review the findings and suggest places. Their output never sets the measured ratings.</p>
+<div class="how-cols">
+<div class="how-col"><h3>Data sources &amp; features</h3><div class="ai-strip" id="ai-models-used" style="margin-top:0"><span class="ai-chip off">Loading…</span></div><ul><li><b>World Bank Indicators API:</b> historical statistics for countries, excluding regional aggregates.</li><li><b>World Bank features:</b> intentional homicide rate, relative price level (GDP purchasing power conversion factor divided by the same year's official exchange rate), logistics infrastructure, physicians per 1,000 people, renewable energy consumption and annual PM2.5 exposure.</li><li><b>UNESCO World Heritage List (2026)</b> supplies site names and categories. The number of listed sites is a limited proxy for attractions. Countries with no matching records remain unscored.</li><li><b>Open-Meteo:</b> optional current capital-city weather for context, not a model feature.</li><li>The report displays the source year of each measured indicator. No API keys are required for these data requests.</li></ul></div>
+<div class="how-col"><h3>Scikit-learn models &amp; tools</h3><ul><li><b>QuantileTransformer:</b> learns each indicator’s empirical distribution and maps its values to a common 0–1 relative scale.</li><li><b>NearestNeighbors:</b> fits the comparable country profiles and returns up to three other countries with the smallest Euclidean distances.</li><li><b>KMeans:</b> groups comparable country profiles into up to three clusters according to their feature similarities.</li><li><b>TF-IDF and cosine similarity</b> rank UNESCO sites within the destination. We fit a vocabulary on names and heritage types, transform your interests and compare the vectors. Higher similarity means more shared terms. Zero matches are labelled.</li><li><b>silhouette_score:</b> measures how well the clusters are separated when evaluation is possible.</li></ul></div>
+</div>
+<h3 style="font-size:15px;margin:20px 0 8px">How the result is generated</h3>
+<div class="ml-step"><b>1. Data acquisition</b> — Enter a destination. FastAPI requests the latest available non-empty historical indicator values from the World Bank for countries worldwide. Data is cached on disk for six hours; stale data is labelled. A dated World Bank snapshot supports offline analysis. If no World Bank data is available, a bundled Gapminder 2007 dataset supports historical clustering without a travel score.</div>
+<div class="ml-step"><b>2. Data preprocessing</b> — Invalid observations are excluded. NumPy constructs numerical feature arrays, and scikit-learn fits a QuantileTransformer separately for each usable indicator. Price level, homicide and PM2.5 ranks are reversed because lower values are preferable under the project’s scoring rules. Missing data is not replaced with zero.</div>
+<div class="ml-step"><b>3. Model training &amp; inference</b> — When the destination has at least two measured features and at least five comparable profiles are available, NearestNeighbors is fitted and queried using the destination’s normalized feature vector. K-Means is fitted when enough distinct profiles exist. The models learn from the data without labelled examples.</div>
+<div class="ml-step"><b>4. Score calculation</b> — Normalized values are converted to relative scores out of 10 and averaged within each supported category. The overall benchmark is 10 × Σ(weight × category score) ÷ Σ(available weights), rounded to an integer out of 100. This weighted calculation is separate from the clustering and recommendation models; missing categories are excluded.</div>
+<div class="ml-step"><b>5. Model evaluation</b> — The silhouette score ranges from −1 to +1. Values nearer +1 generally indicate better cluster separation, values near 0 indicate overlap, and negative values can indicate poor assignments. This is an unsupervised clustering metric, not prediction accuracy. The report also shows sample size and cluster size when available.</div>
+<div class="ml-step"><b>6. Deployment &amp; presentation</b> — FastAPI returns the computed benchmark, available indicator values, data coverage, similar destinations and model evaluation to this website. The ML report below shows the actual results after you analyse a country.</div>
+<p class="ai-note" style="margin:12px 0 0"><b>Limitations:</b> The current dataset supports up to six of the original 12 categories (60% of the original score weights). Country-level historical indicators do not establish personal safety, travel quality or visa eligibility. Budget, month and interests also guide optional AI suggestions; they are not country clustering features. AI agreement is not independent verification. Recommendations and clustering require sufficient shared data.</p>
+</details></section><div class="notice">⚠️ Historical country statistics are not live travel advisories. Always confirm conflict conditions, visa rules and safety notices using official sources before booking.</div><section id="result" class="result"><div class="noprint" style="text-align:right"><button type="button" id="print-btn" style="background:#6b7b74;margin:0 0 12px">Save report as PDF</button></div><div class="top"><div class="card"><div class="muted">Smavel indicator benchmark</div><div class="score" id="score">—</div><div class="muted">out of 100</div></div><div class="card"><h2 id="country"></h2><p id="summary"></p><strong id="recommendation"></strong><p id="warning" style="color:#a44c21"></p><a id="plan-link" href="#planning" class="noprint">Plan my trip &darr;</a>
+<button id="save-place" type="button" class="noprint">Save destination</button><small id="save-status" role="status"></small></div></div><div class="card" id="assessment"><h2>12-factor travel assessment</h2><p class="muted" id="factor-count"></p><div id="metrics" class="grid"></div><details class="noprint" style="margin-top:16px"><summary style="cursor:pointer;font-weight:800">Adjust what matters to you</summary><p class="muted" style="font-size:13px">Move a slider to change how much a criterion counts. Your personal score updates instantly; no new API request is made. Missing categories are ignored.</p><div id="prio"></div><p id="prio-score" style="font-weight:800;margin:12px 0 0"></p><button type="button" id="prio-reset" style="background:#6b7b74;padding:9px 16px;margin-top:10px">Reset to default</button></details></div><div class="grid"><div class="card" id="places"><h2>World Heritage sites</h2><p class="muted">UNESCO listings, 2026. Text similarity measures shared interests. Check access before visiting.</p>
+<div id="suggestions" class="scroll-list" tabindex="0" aria-label="Places to explore">
+<ol id="sites"></ol><h3>City suggestions</h3><p class="muted">Select a place for a photo and overview. AI suggestions are unverified.</p><div id="cities"></div></div></div><div class="card" id="planning"><h2>Practical trip planning</h2><p id="plan-context" class="muted"></p>
+<details id="season" class="fold toolbox">
+<summary>Best month &amp; air quality</summary>
+<div id="conditions" aria-live="polite"></div>
+<div id="month-tools" hidden>
+<label>Preferred average temperature (&deg;C)<input type="range" min="5" max="35" value="22" id="comfort"></label>
+<output id="best-month"></output><div id="months"></div>
+<p class="muted">Ranked by distance from your preferred temperature, with one extra penalty point per 25 mm of monthly precipitation. Capital averages only. This is a historical comparison, not a forecast.</p>
+</div>
+<p class="muted">Data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> and CAMS. Air quality is modelled.</p>
+</details>
+<details id="carbon" class="fold toolbox"><summary>Compare transport emissions</summary>
+<div class="plan-inputs"><label>Total distance (km)<input id="distance" type="number" min="0" step="any" placeholder="Include return"></label>
+<label>Travel mode<select id="mode"></select></label></div>
+<output id="emissions" aria-live="polite"></output><div id="transport-bars"></div>
+<p class="muted">Distance &times; travellers &times; grams of CO&#8322;e per passenger-km. Uses the traveller count below and UK-based 2022 averages from <a target="_blank" rel="noopener" href="https://ourworldindata.org/grapher/carbon-footprint-travel-mode">Our World in Data</a>. Actual journeys vary.</p>
+</details>
+<h3>Budget</h3><div class="cur-row"><label for="currency">Currency</label><select id="currency" aria-label="Display currency"></select></div><p id="budget"></p><p class="muted" id="rate-note" style="font-size:12px;margin:0 0 8px"></p><h3>My daily expenses</h3>
+<p class="muted" id="plan-hint"></p>
+<div class="plan-inputs">
+<label>Stay<input class="expense" id="stay-cost" type="number" min="0" step="any" placeholder="0"></label>
+<label>Food<input class="expense" id="food-cost" type="number" min="0" step="any" placeholder="0"></label>
+<label>Local transport<input class="expense" id="ride-cost" type="number" min="0" step="any" placeholder="0"></label>
+<label>Activities<input class="expense" id="activity-cost" type="number" min="0" step="any" placeholder="0"></label>
+<label>Trip days<input id="trip-days" type="number" min="1" max="365" value="1"></label>
+<label>Travellers<input id="travellers" type="number" min="1" max="100" value="1"></label>
+</div>
+<output id="plan-total" aria-live="polite"></output>
+<details class="fold" id="budget-check">
+<summary>Compare my plan with my budget</summary>
+<label><span id="limit-label">Total trip budget</span><input type="number" id="trip-limit" min="0" step="any" placeholder="For everyone, all days"></label>
+<p class="muted">Keep booked costs fixed. If you go over budget, the other daily amounts will be reduced proportionally. These are spending targets, not price quotes.</p>
+<div id="fixed-costs" role="group" aria-label="Keep these costs fixed"></div>
+<output id="budget-diff" aria-live="polite"></output>
+<p class="muted" id="estimate-check"></p>
+<table id="cost-table" aria-label="Current and suggested costs" hidden></table>
+<button type="button" id="apply-target" hidden>Apply suggested amounts</button>
+</details>
+<p id="visa"></p><h3>Travel precautions</h3><ul id="precautions"></ul></div></div><div class="card" id="compare-card" hidden><h2>Compare two analyses</h2><p class="muted" style="margin-top:0">Choose two saved analyses. Higher values are highlighted; overall scores with different data coverage are not directly comparable.</p><div class="cmp-pick"><select id="cmp-a" aria-label="First analysis"></select><select id="cmp-b" aria-label="Second analysis"></select></div><div id="cmp-body" class="cmp-wrap"></div></div><div class="card" id="orange-export"><h2>🍊 Export for Orange Data Mining</h2><p class="muted" style="margin-top:0">Every analysis you run is saved as one row in a dataset stored in this browser. Run several countries, download the CSV, then open it in Orange with the <b>File</b> widget.</p><p id="orange-count" style="font-weight:700"></p><button type="button" id="orange-download">Download CSV for Orange</button> <button type="button" id="orange-clear" style="background:#6b7b74">Clear dataset</button><details class="orange-guide" style="margin-top:16px"><summary style="cursor:pointer;font-weight:800">How to analyse this in Orange (step by step)</summary>
 <div class="how-cols" style="margin-top:12px">
 <div class="how-col"><h3>1. Load and check the data</h3><ul>
 <li><b>File</b> widget: open <code>smavel_analyses.csv</code>. Set <i>country</i> as a "meta" (text) column and the scores as numeric.</li>
 <li><b>Data Table</b>: check every row loaded and see which scores are blank (missing).</li>
 <li><b>Feature Statistics</b>: shows the mean, spread and missing values for each criterion.</li></ul></div>
 <div class="how-col"><h3>2. Explore and compare countries</h3><ul>
-<li><b>Distributions</b> and <b>Box Plot</b>: how scores such as Public safety or Scams vary across countries.</li>
-<li><b>Scatter Plot</b>: for example Affordability against Public safety, labelled by country.</li>
-<li><b>Heat Map</b>: all 12 criteria for all countries at a glance.</li>
+<li><b>Distributions</b> and <b>Box Plot</b>: how measured affordability and healthcare scores vary across countries.</li>
+<li><b>Scatter Plot</b>: for example Affordability against Healthcare, labelled by country.</li>
+<li><b>Heat Map</b>: available criteria for all countries at a glance.</li>
 <li><b>Correlations</b>: which criteria move together.</li></ul></div>
 <div class="how-col"><h3>3. Find groups of similar countries</h3><ul>
 <li><b>Distances</b> then <b>Hierarchical Clustering</b>: builds a tree of similar destinations.</li>
-<li><b>k-Means</b>: splits countries into groups, such as "safe and costly" or "cheap and risky".</li>
+<li><b>k-Means</b>: splits countries into groups, such as "lower price level" or "more physicians".</li>
 <li><b>PCA</b> or <b>MDS</b> then <b>Scatter Plot</b>: shows the groups on a 2-D map.</li></ul></div>
-<div class="how-col"><h3>4. Compare the AI models</h3><ul>
-<li>Use <code>groq_score</code>, <code>openrouter_score</code> and <code>cloudflare_score</code> in a <b>Scatter Plot</b> to see where the models agree or disagree.</li>
-<li><b>Correlations</b> on those score columns measures agreement between models.</li>
-<li><b>Select Rows</b>: keep only rows where <code>ai_models_used</code> is 2 or more for a fairer comparison.</li></ul></div>
+<div class="how-col"><h3>4. Check data coverage</h3><ul>
+<li>Use <code>coverage_weight</code> to see how much of the original weighting is supported.</li>
+<li><b>Correlations</b> explore relationships among available indicators.</li>
+<li><b>Select Rows</b>: keep rows with comparable coverage and available criteria.</li></ul></div>
 </div>
-<p class="muted" style="font-size:12px;margin:10px 0 0">Tip: you need at least 8 to 10 countries for clustering to mean anything. The scores are AI estimates, not measured facts, so describe results as patterns in AI opinions.</p></details></div><div class="card" id="travel-readiness"><h2>🛂 Travel Readiness & Visa Checker</h2><p class="muted">Select your passport country and reason for visiting to review typical documents and assess your application preparation.</p><div class="visa-check"><label>Passport / citizenship country<input id="passport-country" value="India" list="passport-countries" placeholder="e.g. India"><datalist id="passport-countries"><option value="India"><option value="United States"><option value="United Kingdom"><option value="Canada"><option value="Australia"><option value="Japan"><option value="France"><option value="Germany"><option value="Thailand"><option value="United Arab Emirates"><option value="Nepal"><option value="Singapore"></datalist></label><label>Destination country<input id="visa-destination" placeholder="e.g. Japan"></label><label>Purpose of visit<select id="visa-purpose"><option value="tourism">Tourism / holiday</option><option value="family">Visiting family or friends</option><option value="business">Business meeting</option><option value="study">Study</option><option value="work">Employment / work</option><option value="medical">Medical treatment</option><option value="transit">Transit</option></select></label><label>Planned stay (days)<input id="visa-days" type="number" min="1" max="365" value="10"></label><label>Trip funding<select id="visa-funding"><option value="self">Self-funded</option><option value="sponsor">Sponsored by family / host</option><option value="employer">Employer / institution-funded</option></select></label><label>Financial documents<select id="visa-finance"><option value="yes">Bank statements / funds available</option><option value="partial">Some evidence available</option><option value="no">Not yet available</option></select></label></div><h3>Documents you have ready</h3><div class="visa-docs" id="visa-docs"><label><input type="checkbox" data-doc="passport" checked>Valid passport</label><label><input type="checkbox" data-doc="form">Completed visa application (if required)</label><label><input type="checkbox" data-doc="photo">Passport photos</label><label><input type="checkbox" data-doc="funds">Proof of funds / income</label><label><input type="checkbox" data-doc="itinerary">Travel itinerary</label><label><input type="checkbox" data-doc="stay">Accommodation / host details</label><label><input type="checkbox" data-doc="return">Return / onward travel plan</label><label><input type="checkbox" data-doc="ties">Proof of ties / return intentions</label><label><input type="checkbox" data-doc="insurance">Travel / medical insurance</label><label><input type="checkbox" data-doc="purpose">Purpose-specific supporting evidence</label></div><button type="button" id="visa-check-btn">Check travel readiness →</button><div class="visa-result" id="visa-result" hidden aria-live="polite"><h3 id="visa-heading"></h3><div class="visa-meter"><i id="visa-progress"></i></div><p id="visa-description"></p><h4>What to prepare next</h4><ul id="visa-missing"></ul><p id="visa-context"></p><p class="visa-note">This is a document-preparation score, NOT a probability of visa approval. Requirements vary by passport, visa category, age, duration and destination. Check the destination's official embassy or immigration website. Never submit false information or fabricated documents.</p></div></div><div class="card" id="sdg"><h2>How Smavel Supports SDG 11</h2><p class="muted">Sustainable Cities and Communities — Smavel helps travellers make informed, responsible decisions about the cities they visit.</p><div class="sdg-table"><div><strong>Smavel feature</strong><strong>Connection to SDG 11</strong></div><div><span>Public transport & accessibility</span><span>Target 11.2: safer, accessible, sustainable transport</span></div><div><span>Historic cities & cultural experiences</span><span>Target 11.4: respect and protect cultural heritage</span></div><div><span>Disaster & weather risk awareness</span><span>Target 11.5: understand and reduce disaster-related risks</span></div><div><span>Eco-friendly travel choices</span><span>Target 11.6: reduce environmental impact in cities</span></div><div><span>Accessible attractions & public spaces</span><span>Target 11.7: promote inclusive access to public spaces</span></div></div></div><div class="card"><h2>Travel tips</h2><ul id="travel-tips"></ul></div><div class="card"><h2>Trip highlights</h2><div id="highlights" class="chips"></div><h3>Official sources to verify</h3><ul id="sources"></ul><p class="muted" id="disclaimer"></p></div></section></main><footer>Smavel | Class 12 AI Capstone Project | SDG 11 – Sustainable Cities and Communities</footer><script>
-const $=id=>document.getElementById(id);const node=(tag,txt)=>{let e=document.createElement(tag);e.textContent=txt;return e};const put=(id,value)=>$(id).textContent=value??'Not available';const fill=(id,items,format)=>{let e=$(id);e.replaceChildren();(Array.isArray(items)?items:[]).forEach(x=>e.append(node('li',format?format(x):String(x))))};function renderCities(cities){const host=$('cities'),detail=$('city-detail');host.replaceChildren();detail.hidden=true;detail.replaceChildren();(cities||[]).forEach(city=>{const b=node('button',city.name||'City');b.type='button';b.className='city-link';b.title='Explore '+city.name;const small=node('div',city.reason||'');small.className='muted';small.style.fontWeight='normal';b.append(small);b.addEventListener('click',()=>{detail.hidden=false;detail.replaceChildren();detail.append(node('h3',city.name));detail.append(node('p',city.reason||'Explore local culture, attractions and experiences.'));const link=document.createElement('a');link.href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(city.name+' '+($('country').textContent||'')+' tourist attractions');link.target='_blank';link.rel='noopener noreferrer';link.textContent='View '+city.name+' photographs ↗';detail.append(link)});host.append(b)})};
-$('search').addEventListener('submit',async e=>{e.preventDefault();let b=$('go');b.disabled=true;put('status','Consulting available AI models (may take up to 90 seconds)...');$('result').style.display='none';try{let payload=Object.fromEntries(new FormData(e.target));let r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let d;try{d=await r.json()}catch(_){throw Error('Server error ('+r.status+'). Check the Command Prompt window.')}if(!r.ok){let m=d.detail;if(Array.isArray(m))m=m.map(x=>(x.loc||[]).slice(-1)+': '+x.msg).join('; ');throw Error(m||'Request failed')}lastResult=d;renderProviderResults(d);recordForOrange(d,payload);renderML(d);put('score',d.score);put('country',d.country);put('summary',d.summary);put('recommendation',d.recommendation);put('warning',d.warning);lastBudget=d.daily_budget_usd;renderBudget();put('visa','Visa: '+d.visa_note);put('disclaimer',d.disclaimer);let m=$('metrics');m.replaceChildren();Object.entries(d.category_scores||{}).forEach(([k,v])=>{let box=node('div','');box.className='metric';box.append(node('strong',k+' — '+v+'/10'));let bar=node('div','');bar.className='bar';let inner=node('i','');inner.style.width=Math.max(0,Math.min(100,Number(v)*10))+'%';bar.append(inner);box.append(bar);m.append(box)});markDisagreement(d);buildPriorities(d);recalcPrio();renderCities(d.cities);fill('precautions',d.precautions);fill('travel-tips',d.travel_tips);fill('sources',d.sources_to_check);let h=$('highlights');h.replaceChildren();(d.highlights||[]).forEach(x=>h.append(node('span',x)));$('result').style.display='block';$('result').scrollIntoView({behavior:'smooth'});put('status','Report ready')}catch(err){put('status','Error: '+err.message)}finally{b.disabled=false}});
+<p class="muted" style="font-size:12px;margin:10px 0 0">Tip: you need at least 8 to 10 countries for clustering to mean anything. The scores are relative ranks of historical country-level proxies, not validated travel quality predictions.</p></details></div><div class="card" id="travel-readiness"><h2>🛂 Travel Readiness & Visa Checker</h2><p class="muted">Select your passport country and reason for visiting to review typical documents and assess your application preparation.</p><div class="visa-check"><label>Passport / citizenship country<input id="passport-country" value="India" list="passport-countries" placeholder="e.g. India"><datalist id="passport-countries"><option value="India"><option value="United States"><option value="United Kingdom"><option value="Canada"><option value="Australia"><option value="Japan"><option value="France"><option value="Germany"><option value="Thailand"><option value="United Arab Emirates"><option value="Nepal"><option value="Singapore"></datalist></label><label>Destination country<input id="visa-destination" placeholder="e.g. Japan"></label><label>Purpose of visit<select id="visa-purpose"><option value="tourism">Tourism / holiday</option><option value="family">Visiting family or friends</option><option value="business">Business meeting</option><option value="study">Study</option><option value="work">Employment / work</option><option value="medical">Medical treatment</option><option value="transit">Transit</option></select></label><label>Planned stay (days)<input id="visa-days" type="number" min="1" max="365" value="10"></label><label>Trip funding<select id="visa-funding"><option value="self">Self-funded</option><option value="sponsor">Sponsored by family / host</option><option value="employer">Employer / institution-funded</option></select></label><label>Financial documents<select id="visa-finance"><option value="yes">Bank statements / funds available</option><option value="partial">Some evidence available</option><option value="no">Not yet available</option></select></label></div><h3>Documents you have ready</h3><div class="visa-docs" id="visa-docs"><label><input type="checkbox" data-doc="passport" checked>Valid passport</label><label><input type="checkbox" data-doc="form">Completed visa application (if required)</label><label><input type="checkbox" data-doc="photo">Passport photos</label><label><input type="checkbox" data-doc="funds">Proof of funds / income</label><label><input type="checkbox" data-doc="itinerary">Travel itinerary</label><label><input type="checkbox" data-doc="stay">Accommodation / host details</label><label><input type="checkbox" data-doc="return">Return / onward travel plan</label><label><input type="checkbox" data-doc="ties">Proof of ties / return intentions</label><label><input type="checkbox" data-doc="insurance">Travel / medical insurance</label><label><input type="checkbox" data-doc="purpose">Purpose-specific supporting evidence</label></div><button type="button" id="visa-check-btn">Check travel readiness →</button><div class="visa-result" id="visa-result" hidden aria-live="polite"><h3 id="visa-heading"></h3><div class="visa-meter"><i id="visa-progress"></i></div><p id="visa-description"></p><h4>What to prepare next</h4><ul id="visa-missing"></ul><p id="visa-context"></p><p class="visa-note">This is a document-preparation score, NOT a probability of visa approval. Requirements vary by passport, visa category, age, duration and destination. Check the destination's official embassy or immigration website. Never submit false information or fabricated documents.</p></div></div><div class="card" id="review-panel"><h2>Data sources &amp; AI reviews</h2><p class="muted">Measured indicators are ranked relative to available countries. Missing categories are excluded, not counted as zero.</p><div id="provider-results" class="ai-provider-grid"></div><p id="consensus-note" class="ai-note"></p><details class="fold" id="reviews"><summary>AI review notes (unverified)</summary><ul id="review-notes"></ul></details><h3>Optional AI travel suggestions</h3><ul class="scroll-list" id="review-tips" tabindex="0" aria-label="AI suggestions"></ul></div><div class="card" id="ml-card"><h2>🧠 Machine learning methods used in this report</h2><p class="muted">How the data and scikit-learn produced this benchmark, step by step.</p><div id="dashboard"><h3>Cluster dashboard</h3>
+<div id="cluster-stats"></div><div id="projection"></div><p id="dot-info" aria-live="polite"></p>
+<p class="muted">Each dot represents a country. Principal component analysis (PCA) projects the model features onto two axes. Colours show K-Means groups. The outlined dot marks your destination. Select a dot to inspect it.</p>
+</div><div id="ml-body"></div></div><div class="card" id="sdg"><h2>How Smavel Supports SDG 11</h2><p class="muted">Sustainable Cities and Communities — Smavel helps travellers make informed, responsible decisions about the cities they visit.</p><div class="sdg-table"><div><strong>Smavel feature</strong><strong>Connection to SDG 11</strong></div><div><span>Public transport & accessibility</span><span>Target 11.2: safer, accessible, sustainable transport</span></div><div><span>Historic cities & cultural experiences</span><span>Target 11.4: respect and protect cultural heritage</span></div><div><span>Disaster & weather risk awareness</span><span>Target 11.5: understand and reduce disaster-related risks</span></div><div><span>Eco-friendly travel choices</span><span>Target 11.6: reduce environmental impact in cities</span></div><div><span>Accessible attractions & public spaces</span><span>Target 11.7: promote inclusive access to public spaces</span></div></div></div><div class="card" id="tips-card"><h2>Travel tips</h2><ul id="travel-tips"></ul></div><div class="card" id="highlights-card"><h2>Trip highlights</h2><div id="highlights" class="chips"></div><h3>Official sources to verify</h3><ul id="sources"></ul><p class="muted" id="disclaimer"></p></div></section></main><footer>Smavel | Class 12 AI Capstone Project | SDG 11 – Sustainable Cities and Communities</footer><nav id="jump" class="noprint" aria-label="Jump to section" hidden>
+  <a href="#find">Search</a>
+  <a href="#result">Report</a>
+  <a href="#assessment">Factors</a>
+  <a href="#places">Places</a>
+  <a href="#planning">Plan</a>
+  <a href="#travel-readiness">Visa</a>
+  <details id="more-links"><summary>More</summary>
+    <div id="jump-menu">
+      <a href="#explore">Map &amp; saved</a>
+      <a href="#about-ai">AI used in Smavel</a>
+      <a href="#review-panel">AI reviews</a>
+      <a href="#ml-card">ML methods</a>
+
+      <a href="#compare-card">Compare</a>
+      <a href="#orange-export">CSV export</a>
+      <a href="#sdg">SDG 11</a>
+      <a href="#tips-card">Travel tips</a>
+      <a href="#highlights-card">Highlights &amp; sources</a>
+    </div>
+  </details>
+</nav>
+<dialog id="place" aria-labelledby="place-title">
+<form method="dialog"><button aria-label="Close place preview" class="dismiss">&times;</button></form>
+<div id="photo-frame" hidden>
+<img id="photo-blur" aria-hidden="true" alt="" referrerpolicy="no-referrer">
+<img id="place-photo" referrerpolicy="no-referrer" alt="">
+</div>
+<div class="place-body">
+<small id="place-type"></small><h2 id="place-title"></h2>
+
+<p id="photo-status" class="muted" role="status"></p>
+<p id="place-about"></p><div id="place-sources"></div>
+</div></dialog>
+<script>
+const $=id=>document.getElementById(id);const node=(tag,txt)=>{let e=document.createElement(tag);e.textContent=txt;return e};const put=(id,value)=>$(id).textContent=value??'Not available';const fill=(id,items,format)=>{let e=$(id);e.replaceChildren();(Array.isArray(items)?items:[]).forEach(x=>e.append(node('li',format?format(x):String(x))))};
+function renderCities(cities){
+  const host=$('cities');
+  host.replaceChildren();
+  for(const city of cities||[]){
+    const button=node('button',city.name);
+    button.type='button';
+    button.className='city-link';
+    const reason=node('div',city.reason);
+    reason.className='muted';
+    button.append(reason);
+    button.onclick=()=>showPlace(city);
+    host.append(button);
+  }
+}
+
+let previewRequest;
+$('place').onclose=()=>previewRequest?.abort();
+async function showPlace(place){
+  previewRequest?.abort();
+  const request=previewRequest=new AbortController();
+  const modal=$('place'), sources=$('place-sources');
+  sources.replaceChildren();
+  function source(url,label){
+    const link=node('a',label);
+    link.href=url;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    sources.append(link);
+  }
+  put('place-title',place.name);
+  put('place-type',place.category?'UNESCO / '+place.category:$('country').textContent+' / City suggestion');
+  put('place-about',place.about||place.reason||'No overview available.');
+  if(place.url)source(place.url,'UNESCO listing');
+  const photo=node('img','');
+  photo.id='place-photo';
+  photo.referrerPolicy='no-referrer';
+  $('photo-frame').hidden=true;
+  $('photo-blur').removeAttribute('src');
+  $('place-photo').replaceWith(photo);
+  put('photo-status','Looking for a photo...');
+  modal.showModal();
+  modal.scrollTop=0;
+  const timer=setTimeout(()=>request.abort(),8000);
+  try{
+    const title=encodeURIComponent(place.name.trim().replaceAll(' ','_'));
+    const response=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+title,{signal:request.signal,credentials:'omit'});
+    if(!response.ok)throw Error();
+    const data=await response.json();
+    if(request!==previewRequest||!modal.open)return;
+    if(data.type==='disambiguation'||!data.coordinates)throw Error();
+    if(!place.about&&data.extract)put('place-about',data.extract);
+    source('https://en.wikipedia.org/wiki/'+title,'Wikipedia / image credits');
+    const originals=[data.thumbnail?.source,data.originalimage?.source].filter(Boolean);
+    const urls=originals.map(value=>new URL(value)).filter(u=>u.protocol==='https:'&&['upload.wikimedia.org','thumb.wikimedia.org'].includes(u.hostname));
+    const url=urls.shift();
+    if(!url)throw Error();
+    photo.alt=data.title||place.name;
+    photo.onload=()=>{if(request===previewRequest){$('photo-blur').src=photo.src;
+      $('photo-frame').hidden=false;
+      put('photo-status','');}};
+    photo.onerror=()=>{
+      if(request!==previewRequest)return;
+      if(urls.length)photo.src=urls.shift().href;
+      else put('photo-status','Photo unavailable.');
+    };
+    photo.src=url.href;
+  }catch{
+    if(request===previewRequest)put('photo-status','Photo unavailable for this place.');
+  }finally{clearTimeout(timer);}
+}
+
+const planLabels={
+  'Scams':'Scams / Visitor checklist',
+  'Visa ease':'Visa ease / Entry requirements',
+  'Accessibility':'Accessibility / Venue checklist'
+};
+
+function addPlan(box,key,report){
+  if(!planLabels[key])return;
+  const output=node('output','');
+  output.setAttribute('aria-live','polite');
+  function resource(text,url){
+    const link=node('a',text);
+    link.href=url;
+    link.target='_blank';
+    link.rel='noopener noreferrer';
+    box.append(link);
+  }
+  if(key==='Visa ease'){
+    output.id='document-progress';
+    const button=node('button','Review my documents');
+    button.type='button';
+    button.className='check-action';
+    button.onclick=()=>{
+      expandCard($('travel-readiness'));
+      $('travel-readiness').scrollIntoView({block:'start'});
+      $('passport-country').focus({preventScroll:true});
+    };
+    box.append(output,button);
+    resource('Check rules with IATA','https://www.iata.org/travel-centre');
+    return;
+  }
+  const venue=report.attractions?.[0]?.name;
+  const tasks=key==='Scams'?[
+    'Read local visitor warnings',
+    'Verify booking contacts with the operator',
+    'Confirm transport prices before departure'
+  ]:[
+    'Check step-free transport to the entrance',
+    'Confirm accessible entry'+(venue?' at '+venue:' at your chosen venue'),
+    'Verify accessible toilets and rest areas'
+  ];
+  const inputs=tasks.map(text=>{
+    const label=node('label',''), input=node('input','');
+    label.className='check-row';
+    input.type='checkbox';
+    label.append(input,node('span',text));
+    box.append(label);
+    return input;
+  });
+  function update(){
+    output.textContent=inputs.filter(x=>x.checked).length+' of '+inputs.length+' checks completed';
+  }
+  inputs.forEach(input=>input.onchange=update);
+  update();
+  box.append(output);
+  if(key==='Scams'){
+    resource(report.advice_path?'UK travel advice for '+report.country:'UK travel advice directory',
+      'https://www.gov.uk'+(report.advice_path||'/foreign-travel-advice'));
+  }else{
+    resource('Accessible travel guide','https://www.gov.uk/government/publications/disabled-travellers/disability-and-travel-abroad');
+    if(venue)resource('UNESCO site details',report.attractions[0].url);
+  }
+}
+
+function syncDocuments(){
+  const output=$('document-progress');
+  if(!output)return;
+  const inputs=[...document.querySelectorAll('#visa-docs input')];
+  output.textContent=inputs.filter(x=>x.checked).length+' of '+inputs.length+' documents checked for '+($('visa-destination').value.trim()||'your trip');
+}
+$('travel-readiness').addEventListener('input',()=>{
+  $('visa-result').hidden=true;
+  syncDocuments();
+});
+
+$('search').addEventListener('submit',async e=>{e.preventDefault();let b=$('go');b.disabled=true;put('status','Fetching data, running scikit-learn and requesting optional AI reviews...');$('result').style.display='none';syncJump();try{let payload=Object.fromEntries(new FormData(e.target));let r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let d;try{d=await r.json()}catch(_){throw Error('Server error ('+r.status+'). Check the Command Prompt window.')}if(!r.ok){let m=d.detail;if(Array.isArray(m))m=m.map(x=>(x.loc||[]).slice(-1)+': '+x.msg).join('; ');throw Error(m||'Request failed')}lastResult=d;window.updateExplore?.(d);renderProviderResults(d);recordForOrange(d,payload);renderML(d);put('score',d.score==null?'—':d.score);put('country',d.country);put('summary',d.summary);put('recommendation',d.recommendation);put('warning',d.warning);startPlan(d,payload);put('visa','Visa: '+d.visa_note);put('disclaimer',d.disclaimer);let m=$('metrics');m.replaceChildren();
+const factors=Object.keys(d.weights||d.category_scores);
+const measured=factors.filter(k=>d.category_scores?.[k]!=null).length;
+put('factor-count',measured+' scored / '+factors.length+' factors. Planning checks have no numeric score and are excluded from the benchmark.');
+factors.forEach(k=>{const v=d.category_scores?.[k];let box=node('div','');box.className='metric';box.append(node('strong',v==null?(planLabels[k]||k+' / Planning check'):k+' / '+v+'/10'));let bar=node('div','');bar.className='bar';let inner=node('i','');inner.style.width=(v==null?0:Math.max(0,Math.min(100,Number(v)*10)))+'%';bar.append(inner);if(v!=null)box.append(bar);else box.classList.add('planning');const note=node('small',d.evidence?.[k]||'');note.className='muted';box.append(note);if(v==null)addPlan(box,k,d);m.append(box)});
+if($('visa-destination').dataset.report!==d.country||$('passport-country').dataset.report!==payload.nationality){
+  document.querySelectorAll('#visa-docs input').forEach(x=>x.checked=false);
+  $('visa-result').hidden=true;
+}
+$('visa-destination').value=d.country;
+$('visa-destination').dataset.report=d.country;
+$('passport-country').dataset.report=payload.nationality;
+syncDocuments();
+markDisagreement(d);buildPriorities(d);recalcPrio();renderSites(d.attractions);renderCities(d.cities);fill('precautions',d.precautions);fill('travel-tips',d.travel_tips);fill('sources',d.sources_to_check);let h=$('highlights');h.replaceChildren();(d.highlights||[]).forEach(x=>h.append(node('span',x)));$('result').style.display='block';syncJump();$('result').scrollIntoView({behavior:scrollMode()});put('status','Report ready')}catch(err){put('status','Error: '+err.message)}finally{b.disabled=false}});
 
 
-const AI_NAMES={groq:'Groq',openrouter:'OpenRouter',cloudflare:'Cloudflare'};
-function renderProviderResults(d){const host=$('provider-results');host.replaceChildren();(d.providers||[]).forEach(p=>{const card=node('div','');card.className='provider-card';card.append(node('strong',AI_NAMES[p.provider]||p.provider));const value=node('div',p.status==='ok'?p.score+'/100':'Unavailable');value.className='provider-score';if(p.status!=='ok'){value.style.fontSize='16px';value.style.color='#9a6531'}card.append(value);card.append(node('div',p.status==='ok'?'Independent travel assessment':(p.reason||'Provider unavailable')));host.append(card)});const n=d.successful_providers||0;put('consensus-note',n>1?'Consensus from '+n+' independent AI assessments. Each criterion is averaged, then weighted. Differences between models are normal.':n===1?'Only one AI provider responded. This is a single-model estimate, not a multi-AI consensus.':'No AI assessments available.');}
-async function refreshProviders(){try{const r=await fetch('/health');const d=await r.json();const host=$('ai-availability');host.replaceChildren();['groq','openrouter','cloudflare'].forEach(p=>{const active=(d.configured_providers||[]).includes(p);const chip=node('span',(AI_NAMES[p]||p)+(active?' · Connected':' · Add API key'));chip.className='ai-chip'+(active?'':' off');host.append(chip)})}catch(_){}}
+const AI_NAMES={'scikit-learn':'Scikit-learn'};
+function renderProviderResults(d){const host=$('provider-results');host.replaceChildren();const ml=d.ml||{};const items=[['Data source',ml.source||'World Bank'],['Scikit-learn',d.score==null?(ml.sample_size?'Historical clustering only':'No measured data'):d.score+'/100 relative benchmark'],['Data coverage',(ml.coverage??0)+'% of original weight']];(d.providers||[]).filter(p=>p.provider!=='scikit-learn').forEach(p=>items.push([p.provider,p.status==='ok'?'Review returned · '+p.model:'Unavailable · '+(p.reason||'No response')]));items.forEach(([name,value])=>{const card=node('div','');card.className='provider-card';card.append(node('strong',name),node('div',value));host.append(card)});put('consensus-note','AI reviewers may flag limitations and suggest places; agreement is not independent factual verification. Only measured data sets the benchmark.');fill('review-notes',d.verification_notes?.length?d.verification_notes:['No optional review available.']);fill('review-tips',d.ai_travel_tips||[]);}
+async function refreshProviders(){
+  let providers;
+  try{
+    const response=await fetch('/health');
+    if(response.ok)providers=(await response.json()).configured_providers;
+  }catch{}
+  for(const id of ['ai-availability','ai-models-used']){
+    const host=$(id);
+    host.replaceChildren();
+    for(const name of providers||[null]){
+      const label=name==='scikit-learn'?'Scikit-learn / Ready':name?name+' / Configured reviewer':'Backend unavailable';
+      const chip=node('span',label);
+      chip.className=name?'ai-chip':'ai-chip off';
+      host.append(chip);
+    }
+  }
+}
 refreshProviders();
+fetch('/api/countries').then(r=>r.json()).then(names=>{
+  for(const name of names) $('destinations').append(new Option(name,name));
+}).catch(()=>{}); // Free text still works without autocomplete.
 
-const band=s=>s>=80?'Highly suitable':s>=65?'Suitable with care':s>=50?'Needs careful planning':'High caution';
-const lvl=v=>v>=7?'High':v>=4?'Moderate':'Low';
+function renderSites(sites){
+  const list=$('sites');
+  $('suggestions').scrollTop=0;
+  list.replaceChildren();
+  if(!sites?.length)list.append(node('li','No matching UNESCO records for this country.'));
+  for(const site of sites||[]){
+    const item=node('li','');
+    const link=node('button',site.name);
+    link.type='button';
+    link.onclick=()=>showPlace(site);
+    const match=site.similarity>0?'Cosine similarity '+site.similarity:'No matching interest terms';
+    item.append(link,node('div',site.category+' / '+match));
+    list.append(item);
+  }
+}
+
+const band=s=>s>=80?'High relative rank':s>=65?'Above midrange':s>=50?'Midrange':'Lower relative rank';
+const lvl=v=>v==null?'Not available':v>=7?'High':v>=4?'Moderate':'Low';
 function step(title,text){const d=document.createElement('div');d.className='ml-step';const b=document.createElement('b');b.textContent=title+' — ';d.append(b,document.createTextNode(text));return d}
-function renderML(d){const host=$('ml-body');host.replaceChildren();const ok=(d.providers||[]).filter(p=>p.status==='ok');const n=d.successful_providers||ok.length;
-const names=ok.map(p=>(AI_NAMES[p.provider]||p.provider)+(p.model?' ('+p.model+')':'')).join(', ')||'none';
-host.append(step('Models that answered this request',names));
-host.append(step('1. Zero-shot classification','Your inputs (country, nationality, budget, month, interests) are sent in a prompt. Each pre-trained language model classifies the destination on each of the 12 criteria into one of 11 ordinal classes (0–10). The models were not trained by us on travel data; they use general knowledge from pre-training, which is why this is called zero-shot.'));
-host.append(step('2. Ensemble learning (model averaging)',n>1?'Scores from '+n+' independent models are averaged per criterion. Averaging reduces the bias of any single model. Models that failed are left out, not counted as zero.':'Only one model answered, so averaging was not possible this time. Add more API keys to get a real ensemble.'));
-host.append(step('3. Weighted multi-criteria scoring','Each criterion score is multiplied by its importance weight (for example Public safety 18%, Attractions 15%) and the results are added to give the final score out of 100.'));
-host.append(step('4. Final classification','The final score of '+d.score+'/100 is placed in a suitability class:'));const bd=document.createElement('div');bd.style.margin='6px 0 12px';const bs=document.createElement('span');bs.className='band';bs.textContent=band(d.score);bd.append(bs);host.append(bd);
-host.append(step('5. Output validation','The reply must be valid JSON with all 12 scores. Incomplete answers are rejected, and the text is cleaned before display.'));
-const t=document.createElement('table');t.className='ml-table';const hr=t.insertRow();['Criterion','Averaged score','Class','Weight'].forEach(x=>{const th=document.createElement('th');th.textContent=x;hr.append(th)});
-Object.entries(d.category_scores||{}).forEach(([k,v])=>{const r=t.insertRow();r.insertCell().textContent=k;r.insertCell().textContent=v+'/10';const c=r.insertCell();const sp=document.createElement('span');sp.className='lvl '+lvl(v);sp.textContent=lvl(v);c.append(sp);r.insertCell().textContent=(d.weights&&d.weights[k]!=null?d.weights[k]:'')+'%'});
-host.append(t);const note=document.createElement('p');note.className='visa-note';note.textContent='Classes: Low = 0–3, Moderate = 4–6, High = 7–10 (higher is better for the traveller; for Conflict risk, high means low risk). These are AI estimates, not verified facts.';host.append(note)}
-async function refreshModels(){try{const r=await fetch('/health');const d=await r.json();const host=$('ai-models-used');host.replaceChildren();const act=d.configured_providers||[];['groq','openrouter','cloudflare'].forEach(p=>{const on=act.includes(p);const c=node('span',(AI_NAMES[p]||p)+(on?' · Active':' · Not connected'));c.className='ai-chip'+(on?'':' off');host.append(c)})}catch(_){}}
-refreshModels();
+function renderML(d){const host=$('ml-body');host.replaceChildren();const m=d.ml||{};
+host.append(step('1. Data collection',(m.source||'World Bank')+(m.fetched_at?' · Retrieved '+new Date(m.fetched_at*1000).toLocaleString():'.')));
+host.append(step('2. Preprocessing',m.fallback?'Historical life expectancy, GDP per capita and population are normalized for similarity only; no travel scores are inferred.':'QuantileTransformer fits each available feature separately. Lower price levels, homicide rates and PM2.5 receive higher relative ranks. Missing values stay missing.'));
+host.append(step('3. Nearest Neighbors',(m.neighbors||[]).map(x=>x.name+' (distance '+x.distance+')').join(', ')||'Insufficient shared measured features for recommendations.'));
+host.append(step('4. K-Means clustering',m.silhouette==null?'Not enough shared data to evaluate clusters.':m.sample_size+' complete country profiles; '+m.cluster_count+' clusters; target cluster size '+m.cluster_size+'; silhouette score '+m.silhouette+'. This measures cluster separation, not prediction accuracy.'));
+host.append(step('5. Weighted benchmark',m.fallback?'No World Bank travel benchmark is available. Historical similarity does not imply travel suitability.':'Available criteria are renormalized to 100 points. Original weight coverage: '+m.coverage+'%. This is not a safety rating.'));
+const t=document.createElement('table');t.className='ml-table';const hr=t.insertRow();['Measured indicator','Value','Year','Relative score'].forEach(x=>{const th=document.createElement('th');th.textContent=x;hr.append(th)});
+(m.features||[]).forEach(f=>{const r=t.insertRow();[f.label,String(f.value),f.year,f.score==null?'—':f.score+'/10'].forEach(v=>r.insertCell().textContent=v)});host.append(t);
+if((m.failed_indicators||[]).length)host.append(step('Data availability','Refresh failed, cached values used where available for '+m.failed_indicators.join(', ')));
+}
 
 const visaNames={passport:'Valid passport',form:'Visa application form, if required',photo:'Passport photographs',funds:'Proof of funds / income',itinerary:'Trip itinerary',stay:'Accommodation / invitation details',return:'Return or onward travel plan',ties:'Evidence of ties and intent to leave',insurance:'Travel or medical insurance',purpose:'Purpose-specific evidence'};
 const purposeDocs={tourism:'A realistic itinerary, accommodation details and evidence of funds',family:'Invitation letter, host contact details and relationship evidence',business:'Business invitation, meeting agenda and employer letter',study:'Admission letter, tuition funding and academic records',work:'Employment contract, work authorization and employer sponsorship',medical:'Hospital appointment, treatment plan and funding evidence',transit:'Onward ticket and entry permissions for the final destination'};
@@ -65,24 +447,141 @@ let lastBudget='',rates=null,ratesTime='';
 const CURRENCIES=[['USD','US Dollar'],['INR','Indian Rupee'],['EUR','Euro'],['GBP','British Pound'],['JPY','Japanese Yen'],['AUD','Australian Dollar'],['CAD','Canadian Dollar'],['SGD','Singapore Dollar'],['AED','UAE Dirham'],['CNY','Chinese Yuan'],['KRW','South Korean Won'],['THB','Thai Baht'],['MYR','Malaysian Ringgit'],['IDR','Indonesian Rupiah'],['VND','Vietnamese Dong'],['CHF','Swiss Franc'],['NZD','New Zealand Dollar'],['SAR','Saudi Riyal'],['ZAR','South African Rand'],['BRL','Brazilian Real'],['MXN','Mexican Peso'],['TRY','Turkish Lira'],['RUB','Russian Ruble'],['NPR','Nepalese Rupee'],['LKR','Sri Lankan Rupee'],['BDT','Bangladeshi Taka'],['PKR','Pakistani Rupee']];
 function getSavedCurrency(){try{return localStorage.getItem('smavel-currency')||'USD'}catch(_){return 'USD'}}
 function saveCurrency(c){try{localStorage.setItem('smavel-currency',c)}catch(_){}}
-function fmtMoney(v,c){const digits=(v>=10||['JPY','KRW','IDR','VND'].includes(c))?0:2;try{return new Intl.NumberFormat(undefined,{style:'currency',currency:c,maximumFractionDigits:digits}).format(v)}catch(_){return c+' '+Math.round(v).toLocaleString()}}
-function convertBudgetText(text,c,rate){
-  const stripped=String(text).replace(/US\$|USD|\$/gi,'');
-  return stripped.replace(/\d[\d,]*(?:\.\d+)?/g,m=>fmtMoney(parseFloat(m.replace(/,/g,''))*rate,c)).replace(/\s+/g,' ').trim();
+function moneyDigits(c){
+  return new Intl.NumberFormat(undefined,{style:'currency',currency:c}).resolvedOptions().maximumFractionDigits;
+}
+function fmtMoney(v,c){
+  return new Intl.NumberFormat(undefined,{style:'currency',currency:c}).format(v);
+}
+const expenses=[...document.querySelectorAll('.expense')];
+let planKey='',budgetSources=[],planCurrency='USD';
+const limitInput=$('trip-limit');
+const moneyFields=[...expenses,limitInput];
+const costNames=expenses.map(input=>input.parentElement.textContent.trim());
+const locks=costNames.map(name=>{
+  const label=node('label',''), check=node('input','');
+  check.type='checkbox';
+  check.addEventListener('change',renderBudget);
+  label.append(check,document.createTextNode(name));
+  $('fixed-costs').append(label);
+  return check;
+});
+limitInput.addEventListener('input',renderBudget);
+
+// Use whole minor currency units. Allocate leftover units by largest remainder.
+function allocateDaily(costs,cap,fixed){
+  const locked=costs.reduce((sum,n,i)=>sum+(fixed[i]?n:0),0);
+  if(locked>cap)return null;
+  const flexible=costs.reduce((a,b)=>a+b,0)-locked;
+  const room=cap-locked;
+  if(flexible<=room)return costs.slice();
+  const shares=costs.map((n,i)=>fixed[i]?n:n/flexible*room);
+  const target=shares.map(Math.floor);
+  const remaining=cap-target.reduce((a,b)=>a+b,0);
+  const order=shares.map((n,i)=>i).filter(i=>!fixed[i]&&costs[i]>0)
+    .sort((a,b)=>(shares[b]-target[b])-(shares[a]-target[a]));
+  for(const i of order.slice(0,remaining))target[i]++;
+  return target;
+}
+
+function compareBudget(valid,count,rate,hasEstimate){
+  const c=planCurrency, digits=moneyDigits(c), unit=10**digits;
+  const money=n=>fmtMoney(n/unit,c);
+  const summary=$('budget-diff'),table=$('cost-table'),apply=$('apply-target');
+  put('limit-label','Total trip budget in '+c+' for all travellers');
+  table.hidden=apply.hidden=true;
+  table.replaceChildren();
+  summary.classList.remove('over');
+  put('estimate-check','');
+  const message=text=>{summary.textContent=text};
+  if(!valid)return message('Check the number of days and travellers.');
+  if(moneyFields.some(input=>!input.validity.valid))return message('Use non-negative amounts.');
+  if(!limitInput.value)return message('Enter your total spending limit to compare plans.');
+  const amounts=moneyFields.map(input=>(input.valueAsNumber||0)*unit);
+  if(amounts.some(n=>!Number.isSafeInteger(Math.round(n)*count)||Math.abs(n-Math.round(n))>0.00001))
+    return message('Use smaller amounts with up to '+digits+' decimal places for '+c+'.');
+  const limit=Math.round(amounts.pop());
+  const cap=Math.floor(limit/count);
+  if(hasEstimate&&rate){
+    const [low,high]=lastBudget.map(x=>Math.round(x*rate*count*unit));
+    put('estimate-check','Your limit is '+(limit<low?'below':limit>high?'above':'within')+' the unverified AI trip range.');
+  }
+  const missing=expenses.filter(input=>input.value==='').length;
+  if(missing)return message('Your daily limit is '+money(cap)+' per person. Fill all four expenses, using 0 for any that do not apply.');
+  const costs=amounts.map(Math.round);
+  const total=costs.reduce((a,b)=>a+b,0)*count;
+  if(!Number.isSafeInteger(total))return message('Enter smaller expense amounts.');
+  summary.classList.toggle('over',total>limit);
+  const fixed=locks.map(input=>input.checked);
+  const target=allocateDaily(costs,cap,fixed);
+  if(!target){
+    const minimum=costs.reduce((sum,n,i)=>sum+(fixed[i]?n:0),0)*count;
+    return message('Fixed costs alone exceed your limit by '+money(minimum-limit)+'. Unlock an expense or increase the budget.');
+  }
+  const proposed=target.reduce((a,b)=>a+b,0)*count;
+  message(total>limit?money(total-limit)+' over budget. Suggested plan leaves '+money(limit-proposed)+' unspent.':
+    total===limit?'Your plan matches your budget.':money(limit-total)+' left in your budget. No reductions needed.');
+  function row(values,header=false){
+    const tr=table.insertRow();
+    for(const text of values)tr.append(node(header?'th':'td',text));
+  }
+  row(['Per day / person','Current','Suggested'],true);
+  costs.forEach((n,i)=>row([costNames[i],money(n),money(target[i])]));
+  row(['Whole trip',money(total),money(proposed)]);
+  table.hidden=false;
+  apply.hidden=total<=limit;
+  apply.onclick=()=>{
+    expenses.forEach((input,i)=>input.value=(target[i]/unit).toFixed(digits));
+    renderBudget();
+  };
+}
+function startPlan(data,payload){
+  const key=JSON.stringify([data.country,payload.budget,payload.month]);
+  if(planKey&&planKey!==key){
+    expenses.forEach(input=>input.value='');
+    locks.forEach(input=>input.checked=false);
+  }
+  planKey=key;
+  lastBudget=data.daily_budget_usd;
+  budgetSources=data.budget_providers||[];
+  put('plan-context',[data.country,payload.month,payload.budget].join(' / '));
+  expandCard($('planning'));
+  renderBudget();
 }
 function renderBudget(){
-  const c=$('currency').value||'USD',el=$('budget'),note=$('rate-note');
-  if(!lastBudget){el.textContent='';note.textContent='';return}
-  const rate=rates&&rates[c];
-  if(c==='USD'||!rate){
-    el.textContent='Estimated daily budget: '+lastBudget;
-    note.textContent=(c!=='USD'&&!rate)?'Live exchange rates are unavailable right now, so the amount is shown in USD.':'';
-    return;
+  const c=planCurrency;
+  const rate=c==='USD'?1:rates?.[c];
+  const hasEstimate=Array.isArray(lastBudget)&&lastBudget.length===2;
+  const days=$('trip-days'),people=$('travellers');
+  const valid=[days,people].every(input=>input.value&&input.validity.valid);
+  const multiplier=days.valueAsNumber*people.valueAsNumber;
+  const range=count=>lastBudget.map(n=>fmtMoney(n*(rate||1)*count,rate?c:'USD')).join(' to ');
+  put('plan-hint','Enter your own costs in '+c+' per person per day. Flights and visas are excluded.');
+  put('budget',hasEstimate?
+    'AI estimate from '+budgetSources.join(', ')+' (unverified) / '+range(1)+' per person per day.'+
+    (valid?' Estimated trip total of '+range(multiplier)+'.':''):
+    'Build your trip budget below. No AI price estimate was returned.');
+  const note=$('rate-note');
+  note.replaceChildren();
+  if(hasEstimate&&c!=='USD'){
+    if(!rate)note.textContent='Exchange rate unavailable. AI amounts are shown in USD.';
+    else{
+      note.textContent='1 USD = '+rate+' '+c+' / '+ratesTime+' / ';
+      const link=node('a','ExchangeRate-API');
+      link.href='https://www.exchangerate-api.com';link.target='_blank';link.rel='noopener noreferrer';
+      note.append(link);
+    }
   }
-  el.textContent='Estimated daily budget: '+convertBudgetText(lastBudget,c,rate)+'  (AI estimate: '+lastBudget+')';
-  note.textContent='1 USD = '+rate.toLocaleString(undefined,{maximumFractionDigits:4})+' '+c+(ratesTime?' · rates updated '+ratesTime:'')+' · Rates by ';
-  const a=document.createElement('a');a.href='https://www.exchangerate-api.com';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Exchange Rate API';note.append(a);
+  const entered=expenses.filter(input=>input.value!=='');
+  const daily=entered.reduce((sum,input)=>sum+input.valueAsNumber,0);
+  let total='Enter an expense to see your daily and trip totals.';
+  if(!valid)total='Use 1 to 365 days and 1 to 100 travellers, in whole numbers.';
+  else if(expenses.some(input=>!input.validity.valid)||!Number.isFinite(daily*multiplier))total='Enter valid non-negative amounts.';
+  else if(entered.length)total='Your plan / '+fmtMoney(daily,c)+' per person per day / '+fmtMoney(daily*multiplier,c)+' for the trip'+(entered.length<expenses.length?' (partial)':'');
+  put('plan-total',total);
+  compareBudget(valid,multiplier,rate,hasEstimate);
 }
+for(const input of document.querySelectorAll('.plan-inputs input'))input.addEventListener('input',renderBudget);
 async function loadRates(){
   try{
     const r=await fetch('https://open.er-api.com/v6/latest/USD');
@@ -95,28 +594,43 @@ async function loadRates(){
   const sel=$('currency');
   CURRENCIES.forEach(([code,name])=>{const o=document.createElement('option');o.value=code;o.textContent=code+' — '+name;sel.append(o)});
   sel.value=getSavedCurrency();if(!sel.value)sel.value='USD';
-  sel.addEventListener('change',()=>{saveCurrency(sel.value);renderBudget()});
+  planCurrency=sel.value;
+  sel.addEventListener('change',()=>{
+    const usdRate=code=>code==='USD'?1:rates?.[code];
+    const ratio=usdRate(sel.value)/usdRate(planCurrency);
+    if(moneyFields.some(input=>input.value!=='')){
+      if(!Number.isFinite(ratio)||ratio<=0){
+        sel.value=planCurrency;
+        put('rate-note','Conversion unavailable. Clear your expenses and limit before switching currency.');
+        return;
+      }
+      for(const input of moneyFields)if(input.value!=='')input.value=(input.valueAsNumber*ratio).toFixed(moneyDigits(sel.value));
+    }
+    planCurrency=sel.value;
+    saveCurrency(planCurrency);
+    renderBudget();
+  });
   loadRates();
 })();
 
 /* ---- Orange Data Mining export ---- */
-const ORANGE_KEY='smavel-orange-rows';
+const ORANGE_KEY='smavel-scikit-rows-v2';
 const ORANGE_CATS=['Attractions','Public safety','Conflict risk','Scams','Affordability','Language access','Transport','Healthcare','Climate & disasters','Visa ease','Accessibility','Sustainability'];
-const ORANGE_PROVIDERS=['groq','openrouter','cloudflare'];
-const ORANGE_COLS=['timestamp','country','nationality','budget_style','month','interests','overall_score','ai_models_used'].concat(ORANGE_CATS.map(c=>c.toLowerCase().replace(/[^a-z]+/g,'_').replace(/^_|_$/g,'')),ORANGE_PROVIDERS.map(p=>p+'_score'));
+const ORANGE_PROVIDERS=['scikit-learn'];
+const ORANGE_COLS=['timestamp','country','nationality','budget_style','month','interests','overall_score','coverage_weight'].concat(ORANGE_CATS.map(c=>c.toLowerCase().replace(/[^a-z]+/g,'_').replace(/^_|_$/g,'')),ORANGE_PROVIDERS.map(p=>p.replace('-','_')+'_score'));
 let orangeMemory=[];
-function orangeLoad(){try{const r=JSON.parse(localStorage.getItem(ORANGE_KEY)||'[]');if(!Array.isArray(r))return orangeMemory;return r.map(x=>Array.isArray(x)&&x.length===ORANGE_COLS.length+1?x.filter((_,i)=>i!==ORANGE_COLS.length-1):x)}catch(_){return orangeMemory}}
+function orangeLoad(){try{const r=JSON.parse(localStorage.getItem(ORANGE_KEY)||'[]');return Array.isArray(r)?r.filter(x=>Array.isArray(x)&&x.length===ORANGE_COLS.length):orangeMemory}catch(_){return orangeMemory}}
 function orangeSave(rows){orangeMemory=rows;try{localStorage.setItem(ORANGE_KEY,JSON.stringify(rows))}catch(_){}}
 function recordForOrange(d,payload){
   try{
     const p=payload||{},cs=d.category_scores||{},byProv={};
     (d.providers||[]).forEach(x=>{if(x.status==='ok')byProv[x.provider]=x.score});
-    const row=[new Date().toISOString(),d.country||p.country||'',p.nationality||'',p.budget||'',p.month||'',p.interests||'',d.score,d.successful_providers||0]
+    const row=[new Date().toISOString(),d.country||p.country||'',p.nationality||'',p.budget||'',p.month||'',p.interests||'',d.score,d.ml?.coverage||0]
       .concat(ORANGE_CATS.map(c=>cs[c]??''),ORANGE_PROVIDERS.map(x=>byProv[x]??''));
     const rows=orangeLoad();rows.push(row);orangeSave(rows);renderOrangeCount();
   }catch(_){}
 }
-function csvCell(v){v=String(v??'');return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function csvCell(v){v=String(v??'');if(/^\s*[=+@-]/.test(v))v="'"+v;return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
 function renderOrangeCount(){refreshCompare();const n=orangeLoad().length;$('orange-count').textContent=n?n+' analysis row'+(n===1?'':'s')+' saved in this browser':'No analyses saved yet. Run one to start your dataset.';$('orange-download').disabled=!n}
 $('orange-download').addEventListener('click',()=>{
   const rows=orangeLoad();if(!rows.length)return;
@@ -127,16 +641,148 @@ $('orange-clear').addEventListener('click',()=>{if(confirm('Delete all saved ana
 
 /* ---- Personal priorities, model disagreement, compare, print ---- */
 let lastResult=null;
-function buildPriorities(d){const host=$('prio');host.replaceChildren();ORANGE_CATS.forEach(k=>{const row=document.createElement('label');row.className='prio-row';const r=document.createElement('input');r.type='range';r.min=0;r.max=30;r.step=1;r.value=(d.weights&&d.weights[k])??8;r.dataset.k=k;r.addEventListener('input',recalcPrio);row.append(node('span',k),r,document.createElement('output'));host.append(row)})}
-function recalcPrio(){if(!lastResult)return;const ins=[...document.querySelectorAll('#prio input')];const sum=ins.reduce((a,i)=>a+Number(i.value),0);ins.forEach(i=>i.nextElementSibling.textContent=sum?Math.round(100*i.value/sum)+'%':'0%');const cs=lastResult.category_scores||{};const p=sum?Math.round(ins.reduce((a,i)=>a+(cs[i.dataset.k]||0)*i.value,0)/sum*10):0;put('prio-score','Your personal score: '+p+'/100 · '+band(p)+'  (default: '+lastResult.score+'/100)')}
+function buildPriorities(d){const host=$('prio');host.replaceChildren();ORANGE_CATS.forEach(k=>{const row=document.createElement('label');row.className='prio-row';const r=document.createElement('input');r.type='range';r.min=0;r.max=30;r.step=1;r.disabled=d.category_scores?.[k]==null;r.value=r.disabled?0:((d.weights&&d.weights[k])??8);r.dataset.k=k;r.addEventListener('input',recalcPrio);row.append(node('span',k+(r.disabled?' (N/A)':'')),r,document.createElement('output'));host.append(row)})}
+function recalcPrio(){if(!lastResult)return;const ins=[...document.querySelectorAll('#prio input')].filter(i=>!i.disabled);const sum=ins.reduce((a,i)=>a+Number(i.value),0);ins.forEach(i=>i.nextElementSibling.textContent=sum?Math.round(100*i.value/sum)+'%':'0%');const cs=lastResult.category_scores||{};const p=sum?Math.round(ins.reduce((a,i)=>a+cs[i.dataset.k]*i.value,0)/sum*10):null;put('prio-score',p==null?'Choose at least one measured criterion.':'Your personal indicator benchmark: '+p+'/100 · '+band(p)+' (default: '+lastResult.score+'/100)')}
 $('prio-reset').addEventListener('click',()=>{if(lastResult){buildPriorities(lastResult);recalcPrio()}});
 function markDisagreement(d){const ok=(d.providers||[]).filter(p=>p.status==='ok'&&p.category_scores);if(ok.length<2)return;const boxes=$('metrics').children;Object.keys(d.category_scores||{}).forEach((k,i)=>{const v=ok.map(p=>p.category_scores[k]);if(boxes[i]&&Math.max(...v)-Math.min(...v)>=4){const t=node('div','Models disagree: '+v.join(' vs '));t.className='agree';boxes[i].append(t)}})}
 function cmpLabel(r){return (r[1]||'?')+' · '+(r[4]||'any month')+' · '+String(r[0]||'').slice(0,10)}
-function refreshCompare(){const rows=orangeLoad(),card=$('compare-card');card.hidden=rows.length<2;if(rows.length<2)return;const a=$('cmp-a'),b=$('cmp-b'),keep=[a.value,b.value];[a,b].forEach(s=>s.replaceChildren());rows.forEach((r,i)=>[a,b].forEach(s=>{const o=document.createElement('option');o.value=i;o.textContent=cmpLabel(r);s.append(o)}));a.value=keep[0]!==''&&rows[keep[0]]?keep[0]:rows.length-2;b.value=keep[1]!==''&&rows[keep[1]]?keep[1]:rows.length-1;renderCompare()}
+function refreshCompare(){const rows=orangeLoad(),card=$('compare-card');card.hidden=rows.length<2;syncJump();if(rows.length<2)return;const a=$('cmp-a'),b=$('cmp-b'),keep=[a.value,b.value];[a,b].forEach(s=>s.replaceChildren());rows.forEach((r,i)=>[a,b].forEach(s=>{const o=document.createElement('option');o.value=i;o.textContent=cmpLabel(r);s.append(o)}));a.value=keep[0]!==''&&rows[keep[0]]?keep[0]:rows.length-2;b.value=keep[1]!==''&&rows[keep[1]]?keep[1]:rows.length-1;renderCompare()}
 function renderCompare(){const rows=orangeLoad(),A=rows[$('cmp-a').value],B=rows[$('cmp-b').value],host=$('cmp-body');host.replaceChildren();if(!A||!B)return;const t=document.createElement('table');t.className='ml-table';const hr=t.insertRow();['Criterion',cmpLabel(A),cmpLabel(B)].forEach(x=>{const th=document.createElement('th');th.textContent=x;hr.append(th)});
 const num=(r,i)=>r[i]===''||r[i]==null?NaN:Number(r[i]);
-[['Overall score (/100)',6]].concat(ORANGE_CATS.map((c,i)=>[c+' (/10)',8+i])).forEach(([name,ix])=>{const r=t.insertRow();r.insertCell().textContent=name;const x=num(A,ix),y=num(B,ix);[x,y].forEach((v,j)=>{const c=r.insertCell();c.textContent=Number.isFinite(v)?v:'—';if(Number.isFinite(x)&&Number.isFinite(y)&&v>(j?x:y))c.style.cssText='font-weight:800;color:#0e8159'})});host.append(t)}
+[['Overall benchmark (/100)',6],['Original weight coverage (%)',7]].concat(ORANGE_CATS.map((c,i)=>[c+' (/10)',8+i])).forEach(([name,ix])=>{const r=t.insertRow();r.insertCell().textContent=name;const x=num(A,ix),y=num(B,ix);[x,y].forEach((v,j)=>{const c=r.insertCell();c.textContent=Number.isFinite(v)?v:'—';if(Number.isFinite(x)&&Number.isFinite(y)&&v>(j?x:y))c.style.cssText='font-weight:800;color:#0e8159'})});host.append(t)}
 $('cmp-a').addEventListener('change',renderCompare);$('cmp-b').addEventListener('change',renderCompare);
 $('print-btn').addEventListener('click',()=>window.print());
+// Move existing nodes so collapsing a card preserves inputs and event handlers.
+const sections=new Map();
+function setExpanded(card,open){
+  const section=sections.get(card);
+  if(!section)return;
+  section.body.hidden=!open;
+  section.toggle.setAttribute('aria-expanded',String(open));
+}
+function expandCard(card){setExpanded(card,true)}
+for(const heading of document.querySelectorAll('#result .card[id] > h2')){
+  const card=heading.parentElement;
+  const toggle=node('button',heading.textContent);
+  toggle.type='button';
+  toggle.className='section-toggle';
+  const body=node('div','');
+  body.id=card.id+'-content';
+  body.className='card-content';
+  toggle.setAttribute('aria-controls',body.id);
+  while(heading.nextSibling)body.append(heading.nextSibling);
+  heading.replaceChildren(toggle);
+  card.append(body);
+  sections.set(card,{toggle,body});
+  toggle.onclick=()=>setExpanded(card,body.hidden);
+  setExpanded(card,!['orange-export','review-panel','ml-card','sdg','tips-card','highlights-card'].includes(card.id));
+}
+
+const jump=$('jump'), more=$('more-links');
+const links=[...jump.querySelectorAll('a')].map(link=>({link,target:$(link.hash.slice(1))}));
+$('plan-link').onclick=event=>{
+  event.preventDefault();
+  expandCard($('planning'));
+  $('planning').scrollIntoView({behavior:scrollMode()});
+  $('currency').focus({preventScroll:true});
+};
+const scrollMode=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+function syncJump(){
+  const ready=$('result').style.display==='block';
+
+  for(const {link,target} of links){
+    link.hidden=(target.closest('#result')&&!ready)||target.hidden;
+  }
+  if(!jump.hidden)trackSection();
+}
+let hideTimer;
+function showJump(){
+  clearTimeout(hideTimer);
+  hideTimer=null;
+  if(!jump.hidden)return;
+  jump.hidden=false;
+  syncJump();
+}
+function hideJump(){
+  clearTimeout(hideTimer);
+  more.open=false;
+  jump.hidden=true;
+}
+document.addEventListener('pointermove',event=>{
+  if(event.pointerType==='touch')return;
+  const distance=innerHeight-event.clientY;
+  if(distance<=18)return showJump();
+  if(jump.hidden)return;
+  if(distance<=76||jump.contains(event.target)){
+    clearTimeout(hideTimer);
+    hideTimer=null;
+  }else if(!hideTimer){
+    hideTimer=setTimeout(()=>{
+      hideTimer=null;
+      if(!jump.matches(':has(:focus-visible)'))hideJump();
+    },320);
+  }
+},{passive:true});
+document.addEventListener('pointerdown',event=>{
+  if(jump.contains(event.target))return;
+  if(event.pointerType==='touch'&&innerHeight-event.clientY<=32)showJump();
+  else hideJump();
+});
+document.addEventListener('keydown',event=>{
+  if(event.altKey&&event.key.toLowerCase()==='j'){
+    event.preventDefault();
+    showJump();
+    links[0].link.focus();
+  }else if(event.key==='Escape'&&!more.open)hideJump();
+});
+for(const {link,target} of links){
+  link.onclick=event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    hideJump();
+    expandCard(target);
+    if(target.id==='explore')target.open=true;
+    if(target.id==='about-ai')$('method').open=true;
+    if(target.id==='review-panel')$('reviews').open=true;
+    const focus=sections.get(target)?.toggle||target;
+    if(focus===target)target.tabIndex=-1;
+    focus.focus({preventScroll:true});
+    target.scrollIntoView({behavior:scrollMode(),block:'start'});
+  };
+}
+document.addEventListener('click',event=>{
+  if(!more.contains(event.target))more.open=false;
+});
+document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&more.open){more.open=false;more.querySelector('summary').focus()}
+});
+jump.addEventListener('focusout',event=>{
+  if(event.relatedTarget&&!jump.contains(event.relatedTarget))hideJump();
+});
+let pending=false;
+function trackSection(){
+  if(pending)return;
+  pending=true;
+  requestAnimationFrame(()=>{
+    pending=false;
+
+    if(jump.hidden)return;
+    const point=innerHeight*.28;
+    let current=null,top=-Infinity;
+    for(const {link,target} of links){
+      if(link.hidden)continue;
+      const y=target.getBoundingClientRect().top;
+      if(y<=point&&y>top){current=link;top=y}
+    }
+    for(const {link} of links){
+      if(link===current&&!link.hasAttribute('aria-current'))link.setAttribute('aria-current','location');
+      else if(link!==current&&link.hasAttribute('aria-current'))link.removeAttribute('aria-current');
+    }
+  });
+}
+addEventListener('scroll',trackSection,{passive:true});
+addEventListener('resize',trackSection);
+syncJump();
+trackSection();
 renderOrangeCount();
-</script></body></html>
+</script><script src="/explore/explore.js"></script></body></html>

@@ -1,0 +1,49 @@
+#theme,#save-place,#saved button,#map-use{margin:0;padding:9px 14px;font-size:13px;border-radius:20px;background:#e3f4e9;color:#14553c}
+#theme{background:#ffffff16;color:#ecfff2;border:1px solid #ffffff48}
+#save-place{margin:10px 0 0 12px}
+#save-place[aria-pressed=true],#map-use{background:#126b4d;color:white}
+#saved,.map-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#map-select{flex:1;min-width:150px;margin:0}
+.toolbox{border-top:1px solid #829d8b50;padding:4px 0}
+#explore{margin-top:16px}
+.toolbox summary{font-size:.94rem}
+.toolbox .muted,#cluster-stats,#conditions,#dot-info{font-size:.87rem;line-height:1.55}
+.toolbox output{display:block;margin:14px 0;font-weight:650;line-height:1.5}
+.map-window{overflow:auto;border-radius:14px;background:#ebf6f3;margin:12px 0}
+#world{min-width:750px;width:100%;display:block}
+#world circle{fill:#145f53;stroke:#ecfff5;stroke-width:.8}
+#world circle.selected,#world circle:hover{fill:#e06c25;stroke:#102f28;stroke-width:2}
+#world circle,#projection circle{cursor:pointer}
+#projection circle:hover{stroke:currentColor;stroke-width:2}
+#projection svg{display:block;max-width:700px;width:100%;margin:12px auto;border-radius:12px;background:#5996740c}
+#dot-info{text-align:center;font-weight:700}
+.mini-bar{display:grid;grid-template-columns:6em 1fr auto;align-items:center;gap:9px;padding:6px;font-size:13px;font-variant-numeric:tabular-nums}
+#months .mini-bar{grid-template-columns:3em 1fr auto}
+.mini-bar>div{background:#71978a26;border-radius:8px;overflow:hidden}
+.mini-bar i{display:block;height:7px;background:#5caa93}
+.mini-bar.marked{font-weight:800;background:#60bd8e20;border-radius:8px}
+.mini-bar.marked i{background:#d39035}
+#mode{min-width:0}
+#comfort{accent-color:#147651;padding:0}
+#season,#carbon{margin:0}
+@media(max-width:650px){
+ header small{display:none}
+ #carbon .plan-inputs{grid-template-columns:1fr}
+ .mini-bar{font-size:12px;gap:4px}
+ #projection svg{min-width:430px}
+ #projection{overflow:auto}
+}
+@media screen{
+ html.dark{color-scheme:dark;background:#0c1d19;color:#eef8f1}
+ .dark :is(.card,.how,.form,#place,#jump-menu){background:#162d26;color:#eef8f1;border-color:#355449}
+ .dark :is(.muted,footer,.ai-note,.eyebrow,.mini,#place-type,#place-sources,#sites li div,header small){color:#b1ccbf}
+ .dark :is(.metric,.how-col,.ml-step,.provider-card,.city-link,.visa-result,.ai-chip,.notice,.chips span,.sdg-table>div,#plan-total,.orange-guide){background:#203e34;color:#e0f6ea;border-color:#426755}
+ .dark :is(.metric.planning,.ai-chip.warn){background:#423722;color:#ffe8ba}
+ .dark :is(input,select,textarea){background:#10261e;color:#eef8f1;border-color:#497265}
+ .dark :is(h2,h3,label,strong,.score,summary,.section-toggle,.fold summary,a,#sites button,#plan-link,#place-sources a,.metric a,.metric output,#budget-diff,.provider-score){color:#97e7bc}
+ .dark :is(#warning,#budget-diff.over){color:#ffc897!important}
+ .dark :is(.ml-table,.cmp-wrap) :is(th,td){color:#e1f8ed!important;background:#1b382f;border-color:#385748}
+ .dark #jump a[aria-current],.dark #jump-menu a:hover{color:#0e3326}
+ .dark .map-window{background:#153d41}
+ .dark .section-toggle:after{color:#97e7bc}
+}

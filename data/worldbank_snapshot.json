@@ -1,0 +1,6423 @@
+{
+ "countries": {
+  "ABW": {
+   "id": "ABW",
+   "iso2Code": "AW",
+   "name": "Aruba",
+   "latitude": "12.5167",
+   "longitude": "-70.0167",
+   "capitalCity": "Oranjestad"
+  },
+  "AFG": {
+   "id": "AFG",
+   "iso2Code": "AF",
+   "name": "Afghanistan",
+   "latitude": "34.5228",
+   "longitude": "69.1761",
+   "capitalCity": "Kabul"
+  },
+  "AGO": {
+   "id": "AGO",
+   "iso2Code": "AO",
+   "name": "Angola",
+   "latitude": "-8.81155",
+   "longitude": "13.242",
+   "capitalCity": "Luanda"
+  },
+  "ALB": {
+   "id": "ALB",
+   "iso2Code": "AL",
+   "name": "Albania",
+   "latitude": "41.3317",
+   "longitude": "19.8172",
+   "capitalCity": "Tirane"
+  },
+  "AND": {
+   "id": "AND",
+   "iso2Code": "AD",
+   "name": "Andorra",
+   "latitude": "42.5075",
+   "longitude": "1.5218",
+   "capitalCity": "Andorra la Vella"
+  },
+  "ARE": {
+   "id": "ARE",
+   "iso2Code": "AE",
+   "name": "United Arab Emirates",
+   "latitude": "24.4764",
+   "longitude": "54.3705",
+   "capitalCity": "Abu Dhabi"
+  },
+  "ARG": {
+   "id": "ARG",
+   "iso2Code": "AR",
+   "name": "Argentina",
+   "latitude": "-34.6118",
+   "longitude": "-58.4173",
+   "capitalCity": "Buenos Aires"
+  },
+  "ARM": {
+   "id": "ARM",
+   "iso2Code": "AM",
+   "name": "Armenia",
+   "latitude": "40.1596",
+   "longitude": "44.509",
+   "capitalCity": "Yerevan"
+  },
+  "ASM": {
+   "id": "ASM",
+   "iso2Code": "AS",
+   "name": "American Samoa",
+   "latitude": "-14.2846",
+   "longitude": "-170.691",
+   "capitalCity": "Pago Pago"
+  },
+  "ATG": {
+   "id": "ATG",
+   "iso2Code": "AG",
+   "name": "Antigua and Barbuda",
+   "latitude": "17.1175",
+   "longitude": "-61.8456",
+   "capitalCity": "Saint John's"
+  },
+  "AUS": {
+   "id": "AUS",
+   "iso2Code": "AU",
+   "name": "Australia",
+   "latitude": "-35.282",
+   "longitude": "149.129",
+   "capitalCity": "Canberra"
+  },
+  "AUT": {
+   "id": "AUT",
+   "iso2Code": "AT",
+   "name": "Austria",
+   "latitude": "48.2201",
+   "longitude": "16.3798",
+   "capitalCity": "Vienna"
+  },
+  "AZE": {
+   "id": "AZE",
+   "iso2Code": "AZ",
+   "name": "Azerbaijan",
+   "latitude": "40.3834",
+   "longitude": "49.8932",
+   "capitalCity": "Baku"
+  },
+  "BDI": {
+   "id": "BDI",
+   "iso2Code": "BI",
+   "name": "Burundi",
+   "latitude": "-3.3784",
+   "longitude": "29.3639",
+   "capitalCity": "Bujumbura"
+  },
+  "BEL": {
+   "id": "BEL",
+   "iso2Code": "BE",
+   "name": "Belgium",
+   "latitude": "50.8371",
+   "longitude": "4.36761",
+   "capitalCity": "Brussels"
+  },
+  "BEN": {
+   "id": "BEN",
+   "iso2Code": "BJ",
+   "name": "Benin",
+   "latitude": "6.4779",
+   "longitude": "2.6323",
+   "capitalCity": "Porto-Novo"
+  },
+  "BFA": {
+   "id": "BFA",
+   "iso2Code": "BF",
+   "name": "Burkina Faso",
+   "latitude": "12.3605",
+   "longitude": "-1.53395",
+   "capitalCity": "Ouagadougou"
+  },
+  "BGD": {
+   "id": "BGD",
+   "iso2Code": "BD",
+   "name": "Bangladesh",
+   "latitude": "23.7055",
+   "longitude": "90.4113",
+   "capitalCity": "Dhaka"
+  },
+  "BGR": {
+   "id": "BGR",
+   "iso2Code": "BG",
+   "name": "Bulgaria",
+   "latitude": "42.7105",
+   "longitude": "23.3238",
+   "capitalCity": "Sofia"
+  },
+  "BHR": {
+   "id": "BHR",
+   "iso2Code": "BH",
+   "name": "Bahrain",
+   "latitude": "26.1921",
+   "longitude": "50.5354",
+   "capitalCity": "Manama"
+  },
+  "BHS": {
+   "id": "BHS",
+   "iso2Code": "BS",
+   "name": "Bahamas, The",
+   "latitude": "25.0661",
+   "longitude": "-77.339",
+   "capitalCity": "Nassau"
+  },
+  "BIH": {
+   "id": "BIH",
+   "iso2Code": "BA",
+   "name": "Bosnia and Herzegovina",
+   "latitude": "43.8607",
+   "longitude": "18.4214",
+   "capitalCity": "Sarajevo"
+  },
+  "BLR": {
+   "id": "BLR",
+   "iso2Code": "BY",
+   "name": "Belarus",
+   "latitude": "53.9678",
+   "longitude": "27.5766",
+   "capitalCity": "Minsk"
+  },
+  "BLZ": {
+   "id": "BLZ",
+   "iso2Code": "BZ",
+   "name": "Belize",
+   "latitude": "17.2534",
+   "longitude": "-88.7713",
+   "capitalCity": "Belmopan"
+  },
+  "BMU": {
+   "id": "BMU",
+   "iso2Code": "BM",
+   "name": "Bermuda",
+   "latitude": "32.3293",
+   "longitude": "-64.706",
+   "capitalCity": "Hamilton"
+  },
+  "BOL": {
+   "id": "BOL",
+   "iso2Code": "BO",
+   "name": "Bolivia",
+   "latitude": "-13.9908",
+   "longitude": "-66.1936",
+   "capitalCity": "La Paz"
+  },
+  "BRA": {
+   "id": "BRA",
+   "iso2Code": "BR",
+   "name": "Brazil",
+   "latitude": "-15.7801",
+   "longitude": "-47.9292",
+   "capitalCity": "Brasilia"
+  },
+  "BRB": {
+   "id": "BRB",
+   "iso2Code": "BB",
+   "name": "Barbados",
+   "latitude": "13.0935",
+   "longitude": "-59.6105",
+   "capitalCity": "Bridgetown"
+  },
+  "BRN": {
+   "id": "BRN",
+   "iso2Code": "BN",
+   "name": "Brunei Darussalam",
+   "latitude": "4.94199",
+   "longitude": "114.946",
+   "capitalCity": "Bandar Seri Begawan"
+  },
+  "BTN": {
+   "id": "BTN",
+   "iso2Code": "BT",
+   "name": "Bhutan",
+   "latitude": "27.5768",
+   "longitude": "89.6177",
+   "capitalCity": "Thimphu"
+  },
+  "BWA": {
+   "id": "BWA",
+   "iso2Code": "BW",
+   "name": "Botswana",
+   "latitude": "-24.6544",
+   "longitude": "25.9201",
+   "capitalCity": "Gaborone"
+  },
+  "CAF": {
+   "id": "CAF",
+   "iso2Code": "CF",
+   "name": "Central African Republic",
+   "latitude": "5.63056",
+   "longitude": "21.6407",
+   "capitalCity": "Bangui"
+  },
+  "CAN": {
+   "id": "CAN",
+   "iso2Code": "CA",
+   "name": "Canada",
+   "latitude": "45.4215",
+   "longitude": "-75.6919",
+   "capitalCity": "Ottawa"
+  },
+  "CHE": {
+   "id": "CHE",
+   "iso2Code": "CH",
+   "name": "Switzerland",
+   "latitude": "46.948",
+   "longitude": "7.44821",
+   "capitalCity": "Bern"
+  },
+  "CHI": {
+   "id": "CHI",
+   "iso2Code": "JG",
+   "name": "Channel Islands",
+   "latitude": "",
+   "longitude": "",
+   "capitalCity": ""
+  },
+  "CHL": {
+   "id": "CHL",
+   "iso2Code": "CL",
+   "name": "Chile",
+   "latitude": "-33.475",
+   "longitude": "-70.6475",
+   "capitalCity": "Santiago"
+  },
+  "CHN": {
+   "id": "CHN",
+   "iso2Code": "CN",
+   "name": "China",
+   "latitude": "40.0495",
+   "longitude": "116.286",
+   "capitalCity": "Beijing"
+  },
+  "CIV": {
+   "id": "CIV",
+   "iso2Code": "CI",
+   "name": "Cote d'Ivoire",
+   "latitude": "5.332",
+   "longitude": "-4.0305",
+   "capitalCity": "Yamoussoukro"
+  },
+  "CMR": {
+   "id": "CMR",
+   "iso2Code": "CM",
+   "name": "Cameroon",
+   "latitude": "3.8721",
+   "longitude": "11.5174",
+   "capitalCity": "Yaounde"
+  },
+  "COD": {
+   "id": "COD",
+   "iso2Code": "CD",
+   "name": "Congo, Dem. Rep.",
+   "latitude": "-4.325",
+   "longitude": "15.3222",
+   "capitalCity": "Kinshasa"
+  },
+  "COG": {
+   "id": "COG",
+   "iso2Code": "CG",
+   "name": "Congo, Rep.",
+   "latitude": "-4.2767",
+   "longitude": "15.2662",
+   "capitalCity": "Brazzaville"
+  },
+  "COL": {
+   "id": "COL",
+   "iso2Code": "CO",
+   "name": "Colombia",
+   "latitude": "4.60987",
+   "longitude": "-74.082",
+   "capitalCity": "Bogota"
+  },
+  "COM": {
+   "id": "COM",
+   "iso2Code": "KM",
+   "name": "Comoros",
+   "latitude": "-11.6986",
+   "longitude": "43.2418",
+   "capitalCity": "Moroni"
+  },
+  "CPV": {
+   "id": "CPV",
+   "iso2Code": "CV",
+   "name": "Cabo Verde",
+   "latitude": "14.9218",
+   "longitude": "-23.5087",
+   "capitalCity": "Praia"
+  },
+  "CRI": {
+   "id": "CRI",
+   "iso2Code": "CR",
+   "name": "Costa Rica",
+   "latitude": "9.63701",
+   "longitude": "-84.0089",
+   "capitalCity": "San Jose"
+  },
+  "CUB": {
+   "id": "CUB",
+   "iso2Code": "CU",
+   "name": "Cuba",
+   "latitude": "23.1333",
+   "longitude": "-82.3667",
+   "capitalCity": "Havana"
+  },
+  "CUW": {
+   "id": "CUW",
+   "iso2Code": "CW",
+   "name": "Curacao",
+   "latitude": "",
+   "longitude": "",
+   "capitalCity": "Willemstad"
+  },
+  "CYM": {
+   "id": "CYM",
+   "iso2Code": "KY",
+   "name": "Cayman Islands",
+   "latitude": "19.3022",
+   "longitude": "-81.3857",
+   "capitalCity": "George Town"
+  },
+  "CYP": {
+   "id": "CYP",
+   "iso2Code": "CY",
+   "name": "Cyprus",
+   "latitude": "35.1676",
+   "longitude": "33.3736",
+   "capitalCity": "Nicosia"
+  },
+  "CZE": {
+   "id": "CZE",
+   "iso2Code": "CZ",
+   "name": "Czechia",
+   "latitude": "50.0878",
+   "longitude": "14.4205",
+   "capitalCity": "Prague"
+  },
+  "DEU": {
+   "id": "DEU",
+   "iso2Code": "DE",
+   "name": "Germany",
+   "latitude": "52.5235",
+   "longitude": "13.4115",
+   "capitalCity": "Berlin"
+  },
+  "DJI": {
+   "id": "DJI",
+   "iso2Code": "DJ",
+   "name": "Djibouti",
+   "latitude": "11.5806",
+   "longitude": "43.1425",
+   "capitalCity": "Djibouti"
+  },
+  "DMA": {
+   "id": "DMA",
+   "iso2Code": "DM",
+   "name": "Dominica",
+   "latitude": "15.2976",
+   "longitude": "-61.39",
+   "capitalCity": "Roseau"
+  },
+  "DNK": {
+   "id": "DNK",
+   "iso2Code": "DK",
+   "name": "Denmark",
+   "latitude": "55.6763",
+   "longitude": "12.5681",
+   "capitalCity": "Copenhagen"
+  },
+  "DOM": {
+   "id": "DOM",
+   "iso2Code": "DO",
+   "name": "Dominican Republic",
+   "latitude": "18.479",
+   "longitude": "-69.8908",
+   "capitalCity": "Santo Domingo"
+  },
+  "DZA": {
+   "id": "DZA",
+   "iso2Code": "DZ",
+   "name": "Algeria",
+   "latitude": "36.7397",
+   "longitude": "3.05097",
+   "capitalCity": "Algiers"
+  },
+  "ECU": {
+   "id": "ECU",
+   "iso2Code": "EC",
+   "name": "Ecuador",
+   "latitude": "-0.229498",
+   "longitude": "-78.5243",
+   "capitalCity": "Quito"
+  },
+  "EGY": {
+   "id": "EGY",
+   "iso2Code": "EG",
+   "name": "Egypt, Arab Rep.",
+   "latitude": "30.0982",
+   "longitude": "31.2461",
+   "capitalCity": "Cairo"
+  },
+  "ERI": {
+   "id": "ERI",
+   "iso2Code": "ER",
+   "name": "Eritrea",
+   "latitude": "15.3315",
+   "longitude": "38.9183",
+   "capitalCity": "Asmara"
+  },
+  "ESP": {
+   "id": "ESP",
+   "iso2Code": "ES",
+   "name": "Spain",
+   "latitude": "40.4167",
+   "longitude": "-3.70327",
+   "capitalCity": "Madrid"
+  },
+  "EST": {
+   "id": "EST",
+   "iso2Code": "EE",
+   "name": "Estonia",
+   "latitude": "59.4392",
+   "longitude": "24.7586",
+   "capitalCity": "Tallinn"
+  },
+  "ETH": {
+   "id": "ETH",
+   "iso2Code": "ET",
+   "name": "Ethiopia",
+   "latitude": "9.02274",
+   "longitude": "38.7468",
+   "capitalCity": "Addis Ababa"
+  },
+  "FIN": {
+   "id": "FIN",
+   "iso2Code": "FI",
+   "name": "Finland",
+   "latitude": "60.1608",
+   "longitude": "24.9525",
+   "capitalCity": "Helsinki"
+  },
+  "FJI": {
+   "id": "FJI",
+   "iso2Code": "FJ",
+   "name": "Fiji",
+   "latitude": "-18.1149",
+   "longitude": "178.399",
+   "capitalCity": "Suva"
+  },
+  "FRA": {
+   "id": "FRA",
+   "iso2Code": "FR",
+   "name": "France",
+   "latitude": "48.8566",
+   "longitude": "2.35097",
+   "capitalCity": "Paris"
+  },
+  "FRO": {
+   "id": "FRO",
+   "iso2Code": "FO",
+   "name": "Faroe Islands",
+   "latitude": "61.8926",
+   "longitude": "-6.91181",
+   "capitalCity": "Torshavn"
+  },
+  "FSM": {
+   "id": "FSM",
+   "iso2Code": "FM",
+   "name": "Micronesia, Fed. Sts.",
+   "latitude": "6.91771",
+   "longitude": "158.185",
+   "capitalCity": "Palikir"
+  },
+  "GAB": {
+   "id": "GAB",
+   "iso2Code": "GA",
+   "name": "Gabon",
+   "latitude": "0.38832",
+   "longitude": "9.45162",
+   "capitalCity": "Libreville"
+  },
+  "GBR": {
+   "id": "GBR",
+   "iso2Code": "GB",
+   "name": "United Kingdom",
+   "latitude": "51.5002",
+   "longitude": "-0.126236",
+   "capitalCity": "London"
+  },
+  "GEO": {
+   "id": "GEO",
+   "iso2Code": "GE",
+   "name": "Georgia",
+   "latitude": "41.71",
+   "longitude": "44.793",
+   "capitalCity": "Tbilisi"
+  },
+  "GHA": {
+   "id": "GHA",
+   "iso2Code": "GH",
+   "name": "Ghana",
+   "latitude": "5.57045",
+   "longitude": "-0.20795",
+   "capitalCity": "Accra"
+  },
+  "GIB": {
+   "id": "GIB",
+   "iso2Code": "GI",
+   "name": "Gibraltar",
+   "latitude": "",
+   "longitude": "",
+   "capitalCity": ""
+  },
+  "GIN": {
+   "id": "GIN",
+   "iso2Code": "GN",
+   "name": "Guinea",
+   "latitude": "9.51667",
+   "longitude": "-13.7",
+   "capitalCity": "Conakry"
+  },
+  "GMB": {
+   "id": "GMB",
+   "iso2Code": "GM",
+   "name": "Gambia, The",
+   "latitude": "13.4495",
+   "longitude": "-16.5885",
+   "capitalCity": "Banjul"
+  },
+  "GNB": {
+   "id": "GNB",
+   "iso2Code": "GW",
+   "name": "Guinea-Bissau",
+   "latitude": "11.8037",
+   "longitude": "-15.1804",
+   "capitalCity": "Bissau"
+  },
+  "GNQ": {
+   "id": "GNQ",
+   "iso2Code": "GQ",
+   "name": "Equatorial Guinea",
+   "latitude": "3.7523",
+   "longitude": "8.7741",
+   "capitalCity": "Malabo"
+  },
+  "GRC": {
+   "id": "GRC",
+   "iso2Code": "GR",
+   "name": "Greece",
+   "latitude": "37.9792",
+   "longitude": "23.7166",
+   "capitalCity": "Athens"
+  },
+  "GRD": {
+   "id": "GRD",
+   "iso2Code": "GD",
+   "name": "Grenada",
+   "latitude": "12.0653",
+   "longitude": "-61.7449",
+   "capitalCity": "Saint George's"
+  },
+  "GRL": {
+   "id": "GRL",
+   "iso2Code": "GL",
+   "name": "Greenland",
+   "latitude": "64.1836",
+   "longitude": "-51.7214",
+   "capitalCity": "Nuuk"
+  },
+  "GTM": {
+   "id": "GTM",
+   "iso2Code": "GT",
+   "name": "Guatemala",
+   "latitude": "14.6248",
+   "longitude": "-90.5328",
+   "capitalCity": "Guatemala City"
+  },
+  "GUM": {
+   "id": "GUM",
+   "iso2Code": "GU",
+   "name": "Guam",
+   "latitude": "13.4443",
+   "longitude": "144.794",
+   "capitalCity": "Agana"
+  },
+  "GUY": {
+   "id": "GUY",
+   "iso2Code": "GY",
+   "name": "Guyana",
+   "latitude": "6.80461",
+   "longitude": "-58.1548",
+   "capitalCity": "Georgetown"
+  },
+  "HKG": {
+   "id": "HKG",
+   "iso2Code": "HK",
+   "name": "Hong Kong SAR, China",
+   "latitude": "22.3964",
+   "longitude": "114.109",
+   "capitalCity": ""
+  },
+  "HND": {
+   "id": "HND",
+   "iso2Code": "HN",
+   "name": "Honduras",
+   "latitude": "15.1333",
+   "longitude": "-87.4667",
+   "capitalCity": "Tegucigalpa"
+  },
+  "HRV": {
+   "id": "HRV",
+   "iso2Code": "HR",
+   "name": "Croatia",
+   "latitude": "45.8069",
+   "longitude": "15.9614",
+   "capitalCity": "Zagreb"
+  },
+  "HTI": {
+   "id": "HTI",
+   "iso2Code": "HT",
+   "name": "Haiti",
+   "latitude": "18.5392",
+   "longitude": "-72.3288",
+   "capitalCity": "Port-au-Prince"
+  },
+  "HUN": {
+   "id": "HUN",
+   "iso2Code": "HU",
+   "name": "Hungary",
+   "latitude": "47.4984",
+   "longitude": "19.0408",
+   "capitalCity": "Budapest"
+  },
+  "IDN": {
+   "id": "IDN",
+   "iso2Code": "ID",
+   "name": "Indonesia",
+   "latitude": "-6.19752",
+   "longitude": "106.83",
+   "capitalCity": "Jakarta"
+  },
+  "IMN": {
+   "id": "IMN",
+   "iso2Code": "IM",
+   "name": "Isle of Man",
+   "latitude": "54.1509",
+   "longitude": "-4.47928",
+   "capitalCity": "Douglas"
+  },
+  "IND": {
+   "id": "IND",
+   "iso2Code": "IN",
+   "name": "India",
+   "latitude": "28.6353",
+   "longitude": "77.225",
+   "capitalCity": "New Delhi"
+  },
+  "IRL": {
+   "id": "IRL",
+   "iso2Code": "IE",
+   "name": "Ireland",
+   "latitude": "53.3441",
+   "longitude": "-6.26749",
+   "capitalCity": "Dublin"
+  },
+  "IRN": {
+   "id": "IRN",
+   "iso2Code": "IR",
+   "name": "Iran, Islamic Rep.",
+   "latitude": "35.6878",
+   "longitude": "51.4447",
+   "capitalCity": "Tehran"
+  },
+  "IRQ": {
+   "id": "IRQ",
+   "iso2Code": "IQ",
+   "name": "Iraq",
+   "latitude": "33.3302",
+   "longitude": "44.394",
+   "capitalCity": "Baghdad"
+  },
+  "ISL": {
+   "id": "ISL",
+   "iso2Code": "IS",
+   "name": "Iceland",
+   "latitude": "64.1353",
+   "longitude": "-21.8952",
+   "capitalCity": "Reykjavik"
+  },
+  "ISR": {
+   "id": "ISR",
+   "iso2Code": "IL",
+   "name": "Israel",
+   "latitude": "31.7717",
+   "longitude": "35.2035",
+   "capitalCity": ""
+  },
+  "ITA": {
+   "id": "ITA",
+   "iso2Code": "IT",
+   "name": "Italy",
+   "latitude": "41.8955",
+   "longitude": "12.4823",
+   "capitalCity": "Rome"
+  },
+  "JAM": {
+   "id": "JAM",
+   "iso2Code": "JM",
+   "name": "Jamaica",
+   "latitude": "17.9927",
+   "longitude": "-76.792",
+   "capitalCity": "Kingston"
+  },
+  "JOR": {
+   "id": "JOR",
+   "iso2Code": "JO",
+   "name": "Jordan",
+   "latitude": "31.9497",
+   "longitude": "35.9263",
+   "capitalCity": "Amman"
+  },
+  "JPN": {
+   "id": "JPN",
+   "iso2Code": "JP",
+   "name": "Japan",
+   "latitude": "35.67",
+   "longitude": "139.77",
+   "capitalCity": "Tokyo"
+  },
+  "KAZ": {
+   "id": "KAZ",
+   "iso2Code": "KZ",
+   "name": "Kazakhstan",
+   "latitude": "51.1879",
+   "longitude": "71.4382",
+   "capitalCity": "Astana"
+  },
+  "KEN": {
+   "id": "KEN",
+   "iso2Code": "KE",
+   "name": "Kenya",
+   "latitude": "-1.27975",
+   "longitude": "36.8126",
+   "capitalCity": "Nairobi"
+  },
+  "KGZ": {
+   "id": "KGZ",
+   "iso2Code": "KG",
+   "name": "Kyrgyz Republic",
+   "latitude": "42.8851",
+   "longitude": "74.6057",
+   "capitalCity": "Bishkek"
+  },
+  "KHM": {
+   "id": "KHM",
+   "iso2Code": "KH",
+   "name": "Cambodia",
+   "latitude": "11.5556",
+   "longitude": "104.874",
+   "capitalCity": "Phnom Penh"
+  },
+  "KIR": {
+   "id": "KIR",
+   "iso2Code": "KI",
+   "name": "Kiribati",
+   "latitude": "1.32905",
+   "longitude": "172.979",
+   "capitalCity": "Tarawa"
+  },
+  "KNA": {
+   "id": "KNA",
+   "iso2Code": "KN",
+   "name": "St. Kitts and Nevis",
+   "latitude": "17.3",
+   "longitude": "-62.7309",
+   "capitalCity": "Basseterre"
+  },
+  "KOR": {
+   "id": "KOR",
+   "iso2Code": "KR",
+   "name": "Korea, Rep.",
+   "latitude": "37.5323",
+   "longitude": "126.957",
+   "capitalCity": "Seoul"
+  },
+  "KWT": {
+   "id": "KWT",
+   "iso2Code": "KW",
+   "name": "Kuwait",
+   "latitude": "29.3721",
+   "longitude": "47.9824",
+   "capitalCity": "Kuwait City"
+  },
+  "LAO": {
+   "id": "LAO",
+   "iso2Code": "LA",
+   "name": "Lao PDR",
+   "latitude": "18.5826",
+   "longitude": "102.177",
+   "capitalCity": "Vientiane"
+  },
+  "LBN": {
+   "id": "LBN",
+   "iso2Code": "LB",
+   "name": "Lebanon",
+   "latitude": "33.8872",
+   "longitude": "35.5134",
+   "capitalCity": "Beirut"
+  },
+  "LBR": {
+   "id": "LBR",
+   "iso2Code": "LR",
+   "name": "Liberia",
+   "latitude": "6.30039",
+   "longitude": "-10.7957",
+   "capitalCity": "Monrovia"
+  },
+  "LBY": {
+   "id": "LBY",
+   "iso2Code": "LY",
+   "name": "Libya",
+   "latitude": "32.8578",
+   "longitude": "13.1072",
+   "capitalCity": "Tripoli"
+  },
+  "LCA": {
+   "id": "LCA",
+   "iso2Code": "LC",
+   "name": "St. Lucia",
+   "latitude": "14",
+   "longitude": "-60.9832",
+   "capitalCity": "Castries"
+  },
+  "LIE": {
+   "id": "LIE",
+   "iso2Code": "LI",
+   "name": "Liechtenstein",
+   "latitude": "47.1411",
+   "longitude": "9.52148",
+   "capitalCity": "Vaduz"
+  },
+  "LKA": {
+   "id": "LKA",
+   "iso2Code": "LK",
+   "name": "Sri Lanka",
+   "latitude": "6.92148",
+   "longitude": "79.8528",
+   "capitalCity": "Colombo"
+  },
+  "LSO": {
+   "id": "LSO",
+   "iso2Code": "LS",
+   "name": "Lesotho",
+   "latitude": "-29.5208",
+   "longitude": "27.7167",
+   "capitalCity": "Maseru"
+  },
+  "LTU": {
+   "id": "LTU",
+   "iso2Code": "LT",
+   "name": "Lithuania",
+   "latitude": "54.6896",
+   "longitude": "25.2799",
+   "capitalCity": "Vilnius"
+  },
+  "LUX": {
+   "id": "LUX",
+   "iso2Code": "LU",
+   "name": "Luxembourg",
+   "latitude": "49.61",
+   "longitude": "6.1296",
+   "capitalCity": "Luxembourg"
+  },
+  "LVA": {
+   "id": "LVA",
+   "iso2Code": "LV",
+   "name": "Latvia",
+   "latitude": "56.9465",
+   "longitude": "24.1048",
+   "capitalCity": "Riga"
+  },
+  "MAC": {
+   "id": "MAC",
+   "iso2Code": "MO",
+   "name": "Macao SAR, China",
+   "latitude": "22.1667",
+   "longitude": "113.55",
+   "capitalCity": ""
+  },
+  "MAF": {
+   "id": "MAF",
+   "iso2Code": "MF",
+   "name": "St. Martin (French part)",
+   "latitude": "",
+   "longitude": "",
+   "capitalCity": "Marigot"
+  },
+  "MAR": {
+   "id": "MAR",
+   "iso2Code": "MA",
+   "name": "Morocco",
+   "latitude": "33.9905",
+   "longitude": "-6.8704",
+   "capitalCity": "Rabat"
+  },
+  "MCO": {
+   "id": "MCO",
+   "iso2Code": "MC",
+   "name": "Monaco",
+   "latitude": "43.7325",
+   "longitude": "7.41891",
+   "capitalCity": "Monaco"
+  },
+  "MDA": {
+   "id": "MDA",
+   "iso2Code": "MD",
+   "name": "Moldova",
+   "latitude": "47.0167",
+   "longitude": "28.8497",
+   "capitalCity": "Chisinau"
+  },
+  "MDG": {
+   "id": "MDG",
+   "iso2Code": "MG",
+   "name": "Madagascar",
+   "latitude": "-20.4667",
+   "longitude": "45.7167",
+   "capitalCity": "Antananarivo"
+  },
+  "MDV": {
+   "id": "MDV",
+   "iso2Code": "MV",
+   "name": "Maldives",
+   "latitude": "4.1742",
+   "longitude": "73.5109",
+   "capitalCity": "Male"
+  },
+  "MEX": {
+   "id": "MEX",
+   "iso2Code": "MX",
+   "name": "Mexico",
+   "latitude": "19.427",
+   "longitude": "-99.1276",
+   "capitalCity": "Mexico City"
+  },
+  "MHL": {
+   "id": "MHL",
+   "iso2Code": "MH",
+   "name": "Marshall Islands",
+   "latitude": "7.11046",
+   "longitude": "171.135",
+   "capitalCity": "Majuro"
+  },
+  "MKD": {
+   "id": "MKD",
+   "iso2Code": "MK",
+   "name": "North Macedonia",
+   "latitude": "42.0024",
+   "longitude": "21.4361",
+   "capitalCity": "Skopje"
+  },
+  "MLI": {
+   "id": "MLI",
+   "iso2Code": "ML",
+   "name": "Mali",
+   "latitude": "13.5667",
+   "longitude": "-7.50034",
+   "capitalCity": "Bamako"
+  },
+  "MLT": {
+   "id": "MLT",
+   "iso2Code": "MT",
+   "name": "Malta",
+   "latitude": "35.9042",
+   "longitude": "14.5189",
+   "capitalCity": "Valletta"
+  },
+  "MMR": {
+   "id": "MMR",
+   "iso2Code": "MM",
+   "name": "Myanmar",
+   "latitude": "21.914",
+   "longitude": "95.9562",
+   "capitalCity": "Naypyidaw"
+  },
+  "MNE": {
+   "id": "MNE",
+   "iso2Code": "ME",
+   "name": "Montenegro",
+   "latitude": "42.4602",
+   "longitude": "19.2595",
+   "capitalCity": "Podgorica"
+  },
+  "MNG": {
+   "id": "MNG",
+   "iso2Code": "MN",
+   "name": "Mongolia",
+   "latitude": "47.9129",
+   "longitude": "106.937",
+   "capitalCity": "Ulaanbaatar"
+  },
+  "MNP": {
+   "id": "MNP",
+   "iso2Code": "MP",
+   "name": "Northern Mariana Islands",
+   "latitude": "15.1935",
+   "longitude": "145.765",
+   "capitalCity": "Saipan"
+  },
+  "MOZ": {
+   "id": "MOZ",
+   "iso2Code": "MZ",
+   "name": "Mozambique",
+   "latitude": "-25.9664",
+   "longitude": "32.5713",
+   "capitalCity": "Maputo"
+  },
+  "MRT": {
+   "id": "MRT",
+   "iso2Code": "MR",
+   "name": "Mauritania",
+   "latitude": "18.2367",
+   "longitude": "-15.9824",
+   "capitalCity": "Nouakchott"
+  },
+  "MUS": {
+   "id": "MUS",
+   "iso2Code": "MU",
+   "name": "Mauritius",
+   "latitude": "-20.1605",
+   "longitude": "57.4977",
+   "capitalCity": "Port Louis"
+  },
+  "MWI": {
+   "id": "MWI",
+   "iso2Code": "MW",
+   "name": "Malawi",
+   "latitude": "-13.9899",
+   "longitude": "33.7703",
+   "capitalCity": "Lilongwe"
+  },
+  "MYS": {
+   "id": "MYS",
+   "iso2Code": "MY",
+   "name": "Malaysia",
+   "latitude": "3.12433",
+   "longitude": "101.684",
+   "capitalCity": "Kuala Lumpur"
+  },
+  "NAM": {
+   "id": "NAM",
+   "iso2Code": "NA",
+   "name": "Namibia",
+   "latitude": "-22.5648",
+   "longitude": "17.0931",
+   "capitalCity": "Windhoek"
+  },
+  "NCL": {
+   "id": "NCL",
+   "iso2Code": "NC",
+   "name": "New Caledonia",
+   "latitude": "-22.2677",
+   "longitude": "166.464",
+   "capitalCity": "Noum'ea"
+  },
+  "NER": {
+   "id": "NER",
+   "iso2Code": "NE",
+   "name": "Niger",
+   "latitude": "13.514",
+   "longitude": "2.1073",
+   "capitalCity": "Niamey"
+  },
+  "NGA": {
+   "id": "NGA",
+   "iso2Code": "NG",
+   "name": "Nigeria",
+   "latitude": "9.05804",
+   "longitude": "7.48906",
+   "capitalCity": "Abuja"
+  },
+  "NIC": {
+   "id": "NIC",
+   "iso2Code": "NI",
+   "name": "Nicaragua",
+   "latitude": "12.1475",
+   "longitude": "-86.2734",
+   "capitalCity": "Managua"
+  },
+  "NLD": {
+   "id": "NLD",
+   "iso2Code": "NL",
+   "name": "Netherlands",
+   "latitude": "52.3738",
+   "longitude": "4.89095",
+   "capitalCity": "Amsterdam"
+  },
+  "NOR": {
+   "id": "NOR",
+   "iso2Code": "NO",
+   "name": "Norway",
+   "latitude": "59.9138",
+   "longitude": "10.7387",
+   "capitalCity": "Oslo"
+  },
+  "NPL": {
+   "id": "NPL",
+   "iso2Code": "NP",
+   "name": "Nepal",
+   "latitude": "27.6939",
+   "longitude": "85.3157",
+   "capitalCity": "Kathmandu"
+  },
+  "NRU": {
+   "id": "NRU",
+   "iso2Code": "NR",
+   "name": "Naoero",
+   "latitude": "-0.5477",
+   "longitude": "166.920867",
+   "capitalCity": "Yaren District"
+  },
+  "NZL": {
+   "id": "NZL",
+   "iso2Code": "NZ",
+   "name": "New Zealand",
+   "latitude": "-41.2865",
+   "longitude": "174.776",
+   "capitalCity": "Wellington"
+  },
+  "OMN": {
+   "id": "OMN",
+   "iso2Code": "OM",
+   "name": "Oman",
+   "latitude": "23.6105",
+   "longitude": "58.5874",
+   "capitalCity": "Muscat"
+  },
+  "PAK": {
+   "id": "PAK",
+   "iso2Code": "PK",
+   "name": "Pakistan",
+   "latitude": "30.5167",
+   "longitude": "72.8",
+   "capitalCity": "Islamabad"
+  },
+  "PAN": {
+   "id": "PAN",
+   "iso2Code": "PA",
+   "name": "Panama",
+   "latitude": "8.99427",
+   "longitude": "-79.5188",
+   "capitalCity": "Panama City"
+  },
+  "PER": {
+   "id": "PER",
+   "iso2Code": "PE",
+   "name": "Peru",
+   "latitude": "-12.0931",
+   "longitude": "-77.0465",
+   "capitalCity": "Lima"
+  },
+  "PHL": {
+   "id": "PHL",
+   "iso2Code": "PH",
+   "name": "Philippines",
+   "latitude": "14.5515",
+   "longitude": "121.035",
+   "capitalCity": "Manila"
+  },
+  "PLW": {
+   "id": "PLW",
+   "iso2Code": "PW",
+   "name": "Palau",
+   "latitude": "7.34194",
+   "longitude": "134.479",
+   "capitalCity": "Koror"
+  },
+  "PNG": {
+   "id": "PNG",
+   "iso2Code": "PG",
+   "name": "Papua New Guinea",
+   "latitude": "-9.47357",
+   "longitude": "147.194",
+   "capitalCity": "Port Moresby"
+  },
+  "POL": {
+   "id": "POL",
+   "iso2Code": "PL",
+   "name": "Poland",
+   "latitude": "52.26",
+   "longitude": "21.02",
+   "capitalCity": "Warsaw"
+  },
+  "PRI": {
+   "id": "PRI",
+   "iso2Code": "PR",
+   "name": "Puerto Rico (US)",
+   "latitude": "18.23",
+   "longitude": "-66",
+   "capitalCity": "San Juan"
+  },
+  "PRK": {
+   "id": "PRK",
+   "iso2Code": "KP",
+   "name": "Korea, Dem. People's Rep.",
+   "latitude": "39.0319",
+   "longitude": "125.754",
+   "capitalCity": "Pyongyang"
+  },
+  "PRT": {
+   "id": "PRT",
+   "iso2Code": "PT",
+   "name": "Portugal",
+   "latitude": "38.7072",
+   "longitude": "-9.13552",
+   "capitalCity": "Lisbon"
+  },
+  "PRY": {
+   "id": "PRY",
+   "iso2Code": "PY",
+   "name": "Paraguay",
+   "latitude": "-25.3005",
+   "longitude": "-57.6362",
+   "capitalCity": "Asuncion"
+  },
+  "PSE": {
+   "id": "PSE",
+   "iso2Code": "PS",
+   "name": "West Bank and Gaza",
+   "latitude": "",
+   "longitude": "",
+   "capitalCity": ""
+  },
+  "PYF": {
+   "id": "PYF",
+   "iso2Code": "PF",
+   "name": "French Polynesia",
+   "latitude": "-17.535",
+   "longitude": "-149.57",
+   "capitalCity": "Papeete"
+  },
+  "QAT": {
+   "id": "QAT",
+   "iso2Code": "QA",
+   "name": "Qatar",
+   "latitude": "25.2948",
+   "longitude": "51.5082",
+   "capitalCity": "Doha"
+  },
+  "ROU": {
+   "id": "ROU",
+   "iso2Code": "RO",
+   "name": "Romania",
+   "latitude": "44.4479",
+   "longitude": "26.0979",
+   "capitalCity": "Bucharest"
+  },
+  "RUS": {
+   "id": "RUS",
+   "iso2Code": "RU",
+   "name": "Russian Federation",
+   "latitude": "55.7558",
+   "longitude": "37.6176",
+   "capitalCity": "Moscow"
+  },
+  "RWA": {
+   "id": "RWA",
+   "iso2Code": "RW",
+   "name": "Rwanda",
+   "latitude": "-1.95325",
+   "longitude": "30.0587",
+   "capitalCity": "Kigali"
+  },
+  "SAU": {
+   "id": "SAU",
+   "iso2Code": "SA",
+   "name": "Saudi Arabia",
+   "latitude": "24.6748",
+   "longitude": "46.6977",
+   "capitalCity": "Riyadh"
+  },
+  "SDN": {
+   "id": "SDN",
+   "iso2Code": "SD",
+   "name": "Sudan",
+   "latitude": "15.5932",
+   "longitude": "32.5363",
+   "capitalCity": "Khartoum"
+  },
+  "SEN": {
+   "id": "SEN",
+   "iso2Code": "SN",
+   "name": "Senegal",
+   "latitude": "14.7247",
+   "longitude": "-17.4734",
+   "capitalCity": "Dakar"
+  },
+  "SGP": {
+   "id": "SGP",
+   "iso2Code": "SG",
+   "name": "Singapore",
+   "latitude": "1.28941",
+   "longitude": "103.85",
+   "capitalCity": "Singapore"
+  },
+  "SLB": {
+   "id": "SLB",
+   "iso2Code": "SB",
+   "name": "Solomon Islands",
+   "latitude": "-9.42676",
+   "longitude": "159.949",
+   "capitalCity": "Honiara"
+  },
+  "SLE": {
+   "id": "SLE",
+   "iso2Code": "SL",
+   "name": "Sierra Leone",
+   "latitude": "8.4821",
+   "longitude": "-13.2134",
+   "capitalCity": "Freetown"
+  },
+  "SLV": {
+   "id": "SLV",
+   "iso2Code": "SV",
+   "name": "El Salvador",
+   "latitude": "13.7034",
+   "longitude": "-89.2073",
+   "capitalCity": "San Salvador"
+  },
+  "SMR": {
+   "id": "SMR",
+   "iso2Code": "SM",
+   "name": "San Marino",
+   "latitude": "43.9322",
+   "longitude": "12.4486",
+   "capitalCity": "San Marino"
+  },
+  "SOM": {
+   "id": "SOM",
+   "iso2Code": "SO",
+   "name": "Somalia, Fed. Rep.",
+   "latitude": "2.07515",
+   "longitude": "45.3254",
+   "capitalCity": "Mogadishu"
+  },
+  "SRB": {
+   "id": "SRB",
+   "iso2Code": "RS",
+   "name": "Serbia",
+   "latitude": "44.8024",
+   "longitude": "20.4656",
+   "capitalCity": "Belgrade"
+  },
+  "SSD": {
+   "id": "SSD",
+   "iso2Code": "SS",
+   "name": "South Sudan",
+   "latitude": "4.85",
+   "longitude": "31.6",
+   "capitalCity": "Juba"
+  },
+  "STP": {
+   "id": "STP",
+   "iso2Code": "ST",
+   "name": "Sao Tome and Principe",
+   "latitude": "0.20618",
+   "longitude": "6.6071",
+   "capitalCity": "Sao Tome"
+  },
+  "SUR": {
+   "id": "SUR",
+   "iso2Code": "SR",
+   "name": "Suriname",
+   "latitude": "5.8232",
+   "longitude": "-55.1679",
+   "capitalCity": "Paramaribo"
+  },
+  "SVK": {
+   "id": "SVK",
+   "iso2Code": "SK",
+   "name": "Slovak Republic",
+   "latitude": "48.1484",
+   "longitude": "17.1073",
+   "capitalCity": "Bratislava"
+  },
+  "SVN": {
+   "id": "SVN",
+   "iso2Code": "SI",
+   "name": "Slovenia",
+   "latitude": "46.0546",
+   "longitude": "14.5044",
+   "capitalCity": "Ljubljana"
+  },
+  "SWE": {
+   "id": "SWE",
+   "iso2Code": "SE",
+   "name": "Sweden",
+   "latitude": "59.3327",
+   "longitude": "18.0645",
+   "capitalCity": "Stockholm"
+  },
+  "SWZ": {
+   "id": "SWZ",
+   "iso2Code": "SZ",
+   "name": "Eswatini",
+   "latitude": "-26.5225",
+   "longitude": "31.4659",
+   "capitalCity": "Mbabane"
+  },
+  "SXM": {
+   "id": "SXM",
+   "iso2Code": "SX",
+   "name": "Sint Maarten (Dutch part)",
+   "latitude": "",
+   "longitude": "",
+   "capitalCity": "Philipsburg"
+  },
+  "SYC": {
+   "id": "SYC",
+   "iso2Code": "SC",
+   "name": "Seychelles",
+   "latitude": "-4.6309",
+   "longitude": "55.4466",
+   "capitalCity": "Victoria"
+  },
+  "SYR": {
+   "id": "SYR",
+   "iso2Code": "SY",
+   "name": "Syrian Arab Republic",
+   "latitude": "33.5146",
+   "longitude": "36.3119",
+   "capitalCity": "Damascus"
+  },
+  "TCA": {
+   "id": "TCA",
+   "iso2Code": "TC",
+   "name": "Turks and Caicos Islands",
+   "latitude": "21.4602778",
+   "longitude": "-71.141389",
+   "capitalCity": "Grand Turk"
+  },
+  "TCD": {
+   "id": "TCD",
+   "iso2Code": "TD",
+   "name": "Chad",
+   "latitude": "12.1048",
+   "longitude": "15.0445",
+   "capitalCity": "N'Djamena"
+  },
+  "TGO": {
+   "id": "TGO",
+   "iso2Code": "TG",
+   "name": "Togo",
+   "latitude": "6.1228",
+   "longitude": "1.2255",
+   "capitalCity": "Lome"
+  },
+  "THA": {
+   "id": "THA",
+   "iso2Code": "TH",
+   "name": "Thailand",
+   "latitude": "13.7308",
+   "longitude": "100.521",
+   "capitalCity": "Bangkok"
+  },
+  "TJK": {
+   "id": "TJK",
+   "iso2Code": "TJ",
+   "name": "Tajikistan",
+   "latitude": "38.5878",
+   "longitude": "68.7864",
+   "capitalCity": "Dushanbe"
+  },
+  "TKM": {
+   "id": "TKM",
+   "iso2Code": "TM",
+   "name": "Turkmenistan",
+   "latitude": "37.9509",
+   "longitude": "58.3794",
+   "capitalCity": "Ashgabat"
+  },
+  "TLS": {
+   "id": "TLS",
+   "iso2Code": "TL",
+   "name": "Timor-Leste",
+   "latitude": "-8.56667",
+   "longitude": "125.567",
+   "capitalCity": "Dili"
+  },
+  "TON": {
+   "id": "TON",
+   "iso2Code": "TO",
+   "name": "Tonga",
+   "latitude": "-21.136",
+   "longitude": "-175.216",
+   "capitalCity": "Nuku'alofa"
+  },
+  "TTO": {
+   "id": "TTO",
+   "iso2Code": "TT",
+   "name": "Trinidad and Tobago",
+   "latitude": "10.6596",
+   "longitude": "-61.4789",
+   "capitalCity": "Port-of-Spain"
+  },
+  "TUN": {
+   "id": "TUN",
+   "iso2Code": "TN",
+   "name": "Tunisia",
+   "latitude": "36.7899",
+   "longitude": "10.21",
+   "capitalCity": "Tunis"
+  },
+  "TUR": {
+   "id": "TUR",
+   "iso2Code": "TR",
+   "name": "Turkiye",
+   "latitude": "39.7153",
+   "longitude": "32.3606",
+   "capitalCity": "Ankara"
+  },
+  "TUV": {
+   "id": "TUV",
+   "iso2Code": "TV",
+   "name": "Tuvalu",
+   "latitude": "-8.6314877",
+   "longitude": "179.089567",
+   "capitalCity": "Funafuti"
+  },
+  "TZA": {
+   "id": "TZA",
+   "iso2Code": "TZ",
+   "name": "Tanzania",
+   "latitude": "-6.17486",
+   "longitude": "35.7382",
+   "capitalCity": "Dodoma"
+  },
+  "UGA": {
+   "id": "UGA",
+   "iso2Code": "UG",
+   "name": "Uganda",
+   "latitude": "0.314269",
+   "longitude": "32.5729",
+   "capitalCity": "Kampala"
+  },
+  "UKR": {
+   "id": "UKR",
+   "iso2Code": "UA",
+   "name": "Ukraine",
+   "latitude": "50.4536",
+   "longitude": "30.5038",
+   "capitalCity": "Kiev"
+  },
+  "URY": {
+   "id": "URY",
+   "iso2Code": "UY",
+   "name": "Uruguay",
+   "latitude": "-34.8941",
+   "longitude": "-56.0675",
+   "capitalCity": "Montevideo"
+  },
+  "USA": {
+   "id": "USA",
+   "iso2Code": "US",
+   "name": "United States",
+   "latitude": "38.8895",
+   "longitude": "-77.032",
+   "capitalCity": "Washington D.C."
+  },
+  "UZB": {
+   "id": "UZB",
+   "iso2Code": "UZ",
+   "name": "Uzbekistan",
+   "latitude": "41.3052",
+   "longitude": "69.269",
+   "capitalCity": "Tashkent"
+  },
+  "VCT": {
+   "id": "VCT",
+   "iso2Code": "VC",
+   "name": "St. Vincent and the Grenadines",
+   "latitude": "13.2035",
+   "longitude": "-61.2653",
+   "capitalCity": "Kingstown"
+  },
+  "VEN": {
+   "id": "VEN",
+   "iso2Code": "VE",
+   "name": "Venezuela, RB",
+   "latitude": "9.08165",
+   "longitude": "-69.8371",
+   "capitalCity": "Caracas"
+  },
+  "VGB": {
+   "id": "VGB",
+   "iso2Code": "VG",
+   "name": "British Virgin Islands",
+   "latitude": "18.431389",
+   "longitude": "-64.623056",
+   "capitalCity": "Road Town"
+  },
+  "VIR": {
+   "id": "VIR",
+   "iso2Code": "VI",
+   "name": "Virgin Islands (U.S.)",
+   "latitude": "18.3358",
+   "longitude": "-64.8963",
+   "capitalCity": "Charlotte Amalie"
+  },
+  "VNM": {
+   "id": "VNM",
+   "iso2Code": "VN",
+   "name": "Viet Nam",
+   "latitude": "21.0069",
+   "longitude": "105.825",
+   "capitalCity": "Hanoi"
+  },
+  "VUT": {
+   "id": "VUT",
+   "iso2Code": "VU",
+   "name": "Vanuatu",
+   "latitude": "-17.7404",
+   "longitude": "168.321",
+   "capitalCity": "Port-Vila"
+  },
+  "WSM": {
+   "id": "WSM",
+   "iso2Code": "WS",
+   "name": "Samoa",
+   "latitude": "-13.8314",
+   "longitude": "-171.752",
+   "capitalCity": "Apia"
+  },
+  "XKX": {
+   "id": "XKX",
+   "iso2Code": "XK",
+   "name": "Kosovo",
+   "latitude": "42.565",
+   "longitude": "20.926",
+   "capitalCity": "Pristina"
+  },
+  "YEM": {
+   "id": "YEM",
+   "iso2Code": "YE",
+   "name": "Yemen, Rep.",
+   "latitude": "15.352",
+   "longitude": "44.2075",
+   "capitalCity": "Sana'a"
+  },
+  "ZAF": {
+   "id": "ZAF",
+   "iso2Code": "ZA",
+   "name": "South Africa",
+   "latitude": "-25.746",
+   "longitude": "28.1871",
+   "capitalCity": "Pretoria"
+  },
+  "ZMB": {
+   "id": "ZMB",
+   "iso2Code": "ZM",
+   "name": "Zambia",
+   "latitude": "-15.3982",
+   "longitude": "28.2937",
+   "capitalCity": "Lusaka"
+  },
+  "ZWE": {
+   "id": "ZWE",
+   "iso2Code": "ZW",
+   "name": "Zimbabwe",
+   "latitude": "-17.8312",
+   "longitude": "31.0672",
+   "capitalCity": "Harare"
+  }
+ },
+ "data": {
+  "LP.LPI.INFR.XQ": {
+   "AFG": {
+    "value": 1.7,
+    "year": "2022"
+   },
+   "ALB": {
+    "value": 2.7,
+    "year": "2022"
+   },
+   "DZA": {
+    "value": 2.1,
+    "year": "2022"
+   },
+   "AGO": {
+    "value": 2.1,
+    "year": "2022"
+   },
+   "ATG": {
+    "value": 2.7,
+    "year": "2022"
+   },
+   "ARG": {
+    "value": 2.8,
+    "year": "2022"
+   },
+   "ARM": {
+    "value": 2.6,
+    "year": "2022"
+   },
+   "AUS": {
+    "value": 4.1,
+    "year": "2022"
+   },
+   "AUT": {
+    "value": 3.9,
+    "year": "2022"
+   },
+   "AZE": {
+    "value": 2.714286,
+    "year": "2014"
+   },
+   "BHS": {
+    "value": 2.5,
+    "year": "2022"
+   },
+   "BHR": {
+    "value": 3.6,
+    "year": "2022"
+   },
+   "BGD": {
+    "value": 2.3,
+    "year": "2022"
+   },
+   "BLR": {
+    "value": 2.7,
+    "year": "2022"
+   },
+   "BEL": {
+    "value": 4.1,
+    "year": "2022"
+   },
+   "BEN": {
+    "value": 2.5,
+    "year": "2022"
+   },
+   "BTN": {
+    "value": 2.2,
+    "year": "2022"
+   },
+   "BOL": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "BIH": {
+    "value": 2.6,
+    "year": "2022"
+   },
+   "BWA": {
+    "value": 3.1,
+    "year": "2022"
+   },
+   "BRA": {
+    "value": 3.2,
+    "year": "2022"
+   },
+   "BRN": {
+    "value": 2.46,
+    "year": "2018"
+   },
+   "BGR": {
+    "value": 3.1,
+    "year": "2022"
+   },
+   "BFA": {
+    "value": 2.3,
+    "year": "2022"
+   },
+   "BDI": {
+    "value": 1.95,
+    "year": "2018"
+   },
+   "KHM": {
+    "value": 2.1,
+    "year": "2022"
+   },
+   "CMR": {
+    "value": 2.1,
+    "year": "2022"
+   },
+   "CAN": {
+    "value": 4.3,
+    "year": "2022"
+   },
+   "CAF": {
+    "value": 2.6,
+    "year": "2022"
+   },
+   "TCD": {
+    "value": 2.37,
+    "year": "2018"
+   },
+   "CHL": {
+    "value": 2.8,
+    "year": "2022"
+   },
+   "CHN": {
+    "value": 4.0,
+    "year": "2022"
+   },
+   "COL": {
+    "value": 2.9,
+    "year": "2022"
+   },
+   "COM": {
+    "value": 2.25,
+    "year": "2018"
+   },
+   "COD": {
+    "value": 2.3,
+    "year": "2022"
+   },
+   "COG": {
+    "value": 2.1,
+    "year": "2022"
+   },
+   "CRI": {
+    "value": 2.7,
+    "year": "2022"
+   },
+   "CIV": {
+    "value": 2.89,
+    "year": "2018"
+   },
+   "HRV": {
+    "value": 3.0,
+    "year": "2022"
+   },
+   "CUB": {
+    "value": 2.2,
+    "year": "2022"
+   },
+   "CYP": {
+    "value": 2.8,
+    "year": "2022"
+   },
+   "CZE": {
+    "value": 3.0,
+    "year": "2022"
+   },
+   "DNK": {
+    "value": 4.1,
+    "year": "2022"
+   },
+   "DJI": {
+    "value": 2.3,
+    "year": "2022"
+   },
+   "DOM": {
+    "value": 2.7,
+    "year": "2022"
+   },
+   "ECU": {
+    "value": 2.72,
+    "year": "2018"
+   },
+   "EGY": {
+    "value": 3.0,
+    "year": "2022"
+   },
+   "SLV": {
+    "value": 2.2,
+    "year": "2022"
+   },
+   "GNQ": {
+    "value": 1.88,
+    "year": "2018"
+   },
+   "ERI": {
+    "value": 1.86,
+    "year": "2018"
+   },
+   "EST": {
+    "value": 3.5,
+    "year": "2022"
+   },
+   "ETH": {
+    "value": 2.117674,
+    "year": "2016"
+   },
+   "FJI": {
+    "value": 2.2,
+    "year": "2022"
+   },
+   "FIN": {
+    "value": 4.2,
+    "year": "2022"
+   },
+   "FRA": {
+    "value": 3.8,
+    "year": "2022"
+   },
+   "GAB": {
+    "value": 2.2,
+    "year": "2022"
+   },
+   "GMB": {
+    "value": 2.3,
+    "year": "2022"
+   },
+   "GEO": {
+    "value": 2.3,
+    "year": "2022"
+   },
+   "DEU": {
+    "value": 4.3,
+    "year": "2022"
+   },
+   "GHA": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "GRC": {
+    "value": 3.7,
+    "year": "2022"
+   },
+   "GRD": {
+    "value": 2.5,
+    "year": "2022"
+   },
+   "GTM": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "GIN": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "GNB": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "GUY": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "HTI": {
+    "value": 1.8,
+    "year": "2022"
+   },
+   "HND": {
+    "value": 2.7,
+    "year": "2022"
+   },
+   "HKG": {
+    "value": 4.0,
+    "year": "2022"
+   },
+   "HUN": {
+    "value": 3.1,
+    "year": "2022"
+   },
+   "ISL": {
+    "value": 3.6,
+    "year": "2022"
+   },
+   "IND": {
+    "value": 3.2,
+    "year": "2022"
+   },
+   "IDN": {
+    "value": 2.9,
+    "year": "2022"
+   },
+   "IRN": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "IRQ": {
+    "value": 2.2,
+    "year": "2022"
+   },
+   "IRL": {
+    "value": 3.5,
+    "year": "2022"
+   },
+   "ISR": {
+    "value": 3.7,
+    "year": "2022"
+   },
+   "ITA": {
+    "value": 3.8,
+    "year": "2022"
+   },
+   "JAM": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "JPN": {
+    "value": 4.2,
+    "year": "2022"
+   },
+   "JOR": {
+    "value": 2.72,
+    "year": "2018"
+   },
+   "KAZ": {
+    "value": 2.5,
+    "year": "2022"
+   },
+   "KEN": {
+    "value": 2.55,
+    "year": "2018"
+   },
+   "KOR": {
+    "value": 4.1,
+    "year": "2022"
+   },
+   "KWT": {
+    "value": 3.6,
+    "year": "2022"
+   },
+   "KGZ": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "LAO": {
+    "value": 2.3,
+    "year": "2022"
+   },
+   "LVA": {
+    "value": 3.3,
+    "year": "2022"
+   },
+   "LBN": {
+    "value": 2.64,
+    "year": "2018"
+   },
+   "LSO": {
+    "value": 1.96,
+    "year": "2018"
+   },
+   "LBR": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "LBY": {
+    "value": 1.7,
+    "year": "2022"
+   },
+   "LTU": {
+    "value": 3.5,
+    "year": "2022"
+   },
+   "LUX": {
+    "value": 3.6,
+    "year": "2022"
+   },
+   "MDG": {
+    "value": 1.8,
+    "year": "2022"
+   },
+   "MWI": {
+    "value": 2.18,
+    "year": "2018"
+   },
+   "MYS": {
+    "value": 3.6,
+    "year": "2022"
+   },
+   "MDV": {
+    "value": 2.72,
+    "year": "2018"
+   },
+   "MLI": {
+    "value": 2.0,
+    "year": "2022"
+   },
+   "MLT": {
+    "value": 3.7,
+    "year": "2022"
+   },
+   "MRT": {
+    "value": 2.0,
+    "year": "2022"
+   },
+   "MUS": {
+    "value": 2.5,
+    "year": "2022"
+   },
+   "MEX": {
+    "value": 2.8,
+    "year": "2022"
+   },
+   "MDA": {
+    "value": 1.9,
+    "year": "2022"
+   },
+   "MNG": {
+    "value": 2.3,
+    "year": "2022"
+   },
+   "MNE": {
+    "value": 2.5,
+    "year": "2022"
+   },
+   "MAR": {
+    "value": 2.43,
+    "year": "2018"
+   },
+   "MOZ": {
+    "value": 2.238017,
+    "year": "2016"
+   },
+   "MMR": {
+    "value": 1.99,
+    "year": "2018"
+   },
+   "NAM": {
+    "value": 2.8,
+    "year": "2022"
+   },
+   "NPL": {
+    "value": 2.19,
+    "year": "2018"
+   },
+   "NLD": {
+    "value": 4.2,
+    "year": "2022"
+   },
+   "NZL": {
+    "value": 3.8,
+    "year": "2022"
+   },
+   "NIC": {
+    "value": 1.9,
+    "year": "2022"
+   },
+   "NER": {
+    "value": 2.0,
+    "year": "2018"
+   },
+   "NGA": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "MKD": {
+    "value": 3.0,
+    "year": "2022"
+   },
+   "NOR": {
+    "value": 3.9,
+    "year": "2022"
+   },
+   "OMN": {
+    "value": 3.2,
+    "year": "2022"
+   },
+   "PAK": {
+    "value": 2.2,
+    "year": "2018"
+   },
+   "PAN": {
+    "value": 3.3,
+    "year": "2022"
+   },
+   "PNG": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "PRY": {
+    "value": 2.5,
+    "year": "2022"
+   },
+   "PER": {
+    "value": 2.5,
+    "year": "2022"
+   },
+   "PHL": {
+    "value": 3.2,
+    "year": "2022"
+   },
+   "POL": {
+    "value": 3.5,
+    "year": "2022"
+   },
+   "PRT": {
+    "value": 3.6,
+    "year": "2022"
+   },
+   "QAT": {
+    "value": 3.8,
+    "year": "2022"
+   },
+   "ROU": {
+    "value": 2.9,
+    "year": "2022"
+   },
+   "RUS": {
+    "value": 2.7,
+    "year": "2022"
+   },
+   "RWA": {
+    "value": 2.9,
+    "year": "2022"
+   },
+   "STP": {
+    "value": 2.33,
+    "year": "2018"
+   },
+   "SAU": {
+    "value": 3.6,
+    "year": "2022"
+   },
+   "SEN": {
+    "value": 2.22,
+    "year": "2018"
+   },
+   "SRB": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "SLE": {
+    "value": 1.82,
+    "year": "2018"
+   },
+   "SGP": {
+    "value": 4.6,
+    "year": "2022"
+   },
+   "SVK": {
+    "value": 3.3,
+    "year": "2022"
+   },
+   "SVN": {
+    "value": 3.6,
+    "year": "2022"
+   },
+   "SLB": {
+    "value": 2.6,
+    "year": "2022"
+   },
+   "SOM": {
+    "value": 1.9,
+    "year": "2022"
+   },
+   "ZAF": {
+    "value": 3.6,
+    "year": "2022"
+   },
+   "ESP": {
+    "value": 3.8,
+    "year": "2022"
+   },
+   "LKA": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "SDN": {
+    "value": 2.3,
+    "year": "2022"
+   },
+   "SWE": {
+    "value": 4.2,
+    "year": "2022"
+   },
+   "CHE": {
+    "value": 4.4,
+    "year": "2022"
+   },
+   "SYR": {
+    "value": 2.2,
+    "year": "2022"
+   },
+   "TJK": {
+    "value": 2.5,
+    "year": "2022"
+   },
+   "TZA": {
+    "value": 2.811586,
+    "year": "2016"
+   },
+   "THA": {
+    "value": 3.7,
+    "year": "2022"
+   },
+   "TLS": {
+    "value": 1.67,
+    "year": "2007"
+   },
+   "TGO": {
+    "value": 2.3,
+    "year": "2022"
+   },
+   "TTO": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "TUN": {
+    "value": 2.1,
+    "year": "2018"
+   },
+   "TUR": {
+    "value": 3.4,
+    "year": "2022"
+   },
+   "TKM": {
+    "value": 2.23,
+    "year": "2018"
+   },
+   "UGA": {
+    "value": 2.19,
+    "year": "2018"
+   },
+   "UKR": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "ARE": {
+    "value": 4.1,
+    "year": "2022"
+   },
+   "GBR": {
+    "value": 3.7,
+    "year": "2022"
+   },
+   "USA": {
+    "value": 3.9,
+    "year": "2022"
+   },
+   "URY": {
+    "value": 2.7,
+    "year": "2022"
+   },
+   "UZB": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "VEN": {
+    "value": 2.4,
+    "year": "2022"
+   },
+   "VNM": {
+    "value": 3.2,
+    "year": "2022"
+   },
+   "YEM": {
+    "value": 1.9,
+    "year": "2022"
+   },
+   "ZMB": {
+    "value": 2.3,
+    "year": "2018"
+   },
+   "ZWE": {
+    "value": 2.4,
+    "year": "2022"
+   }
+  },
+  "SH.MED.PHYS.ZS": {
+   "AFG": {
+    "value": 0.317,
+    "year": "2023"
+   },
+   "ALB": {
+    "value": 1.879,
+    "year": "2020"
+   },
+   "DZA": {
+    "value": 1.66,
+    "year": "2022"
+   },
+   "ASM": {
+    "value": 0.781,
+    "year": "1999"
+   },
+   "AND": {
+    "value": 5.068,
+    "year": "2023"
+   },
+   "AGO": {
+    "value": 0.244,
+    "year": "2022"
+   },
+   "ATG": {
+    "value": 2.917,
+    "year": "2017"
+   },
+   "ARG": {
+    "value": 5.106,
+    "year": "2023"
+   },
+   "ARM": {
+    "value": 3.36,
+    "year": "2022"
+   },
+   "ABW": {
+    "value": 1.12,
+    "year": "1995"
+   },
+   "AUS": {
+    "value": 4.086,
+    "year": "2022"
+   },
+   "AUT": {
+    "value": 5.515,
+    "year": "2023"
+   },
+   "AZE": {
+    "value": 3.185,
+    "year": "2022"
+   },
+   "BHS": {
+    "value": 1.895,
+    "year": "2017"
+   },
+   "BHR": {
+    "value": 0.741,
+    "year": "2020"
+   },
+   "BGD": {
+    "value": 0.722,
+    "year": "2023"
+   },
+   "BRB": {
+    "value": 2.958,
+    "year": "2022"
+   },
+   "BLR": {
+    "value": 4.717,
+    "year": "2023"
+   },
+   "BEL": {
+    "value": 3.574,
+    "year": "2022"
+   },
+   "BLZ": {
+    "value": 1.086,
+    "year": "2018"
+   },
+   "BEN": {
+    "value": 0.216,
+    "year": "2023"
+   },
+   "BMU": {
+    "value": 1.766,
+    "year": "1997"
+   },
+   "BTN": {
+    "value": 0.553,
+    "year": "2022"
+   },
+   "BOL": {
+    "value": 1.284,
+    "year": "2021"
+   },
+   "BIH": {
+    "value": 2.584,
+    "year": "2019"
+   },
+   "BWA": {
+    "value": 0.379,
+    "year": "2023"
+   },
+   "BRA": {
+    "value": 2.357,
+    "year": "2023"
+   },
+   "BRN": {
+    "value": 1.886,
+    "year": "2021"
+   },
+   "BGR": {
+    "value": 4.328,
+    "year": "2022"
+   },
+   "BFA": {
+    "value": 0.148,
+    "year": "2022"
+   },
+   "BDI": {
+    "value": 0.078,
+    "year": "2022"
+   },
+   "CPV": {
+    "value": 0.73,
+    "year": "2023"
+   },
+   "KHM": {
+    "value": 0.211,
+    "year": "2019"
+   },
+   "CMR": {
+    "value": 0.136,
+    "year": "2022"
+   },
+   "CAN": {
+    "value": 2.819,
+    "year": "2023"
+   },
+   "CYM": {
+    "value": 1.939,
+    "year": "1997"
+   },
+   "CAF": {
+    "value": 0.074,
+    "year": "2023"
+   },
+   "TCD": {
+    "value": 0.085,
+    "year": "2023"
+   },
+   "CHI": {
+    "value": 1.522,
+    "year": "1981"
+   },
+   "CHL": {
+    "value": 3.334,
+    "year": "2023"
+   },
+   "CHN": {
+    "value": 3.112,
+    "year": "2022"
+   },
+   "COL": {
+    "value": 2.535,
+    "year": "2023"
+   },
+   "COM": {
+    "value": 0.424,
+    "year": "2022"
+   },
+   "COD": {
+    "value": 0.208,
+    "year": "2022"
+   },
+   "COG": {
+    "value": 0.173,
+    "year": "2022"
+   },
+   "CRI": {
+    "value": 2.687,
+    "year": "2022"
+   },
+   "CIV": {
+    "value": 0.166,
+    "year": "2023"
+   },
+   "HRV": {
+    "value": 3.909,
+    "year": "2022"
+   },
+   "CUB": {
+    "value": 9.542,
+    "year": "2021"
+   },
+   "CYP": {
+    "value": 3.556,
+    "year": "2022"
+   },
+   "CZE": {
+    "value": 4.352,
+    "year": "2022"
+   },
+   "DNK": {
+    "value": 4.498,
+    "year": "2021"
+   },
+   "DJI": {
+    "value": 0.211,
+    "year": "2022"
+   },
+   "DMA": {
+    "value": 1.158,
+    "year": "2018"
+   },
+   "DOM": {
+    "value": 2.426,
+    "year": "2023"
+   },
+   "ECU": {
+    "value": 2.313,
+    "year": "2020"
+   },
+   "EGY": {
+    "value": 0.671,
+    "year": "2020"
+   },
+   "SLV": {
+    "value": 1.616,
+    "year": "2023"
+   },
+   "GNQ": {
+    "value": 0.153,
+    "year": "2022"
+   },
+   "ERI": {
+    "value": 0.088,
+    "year": "2022"
+   },
+   "EST": {
+    "value": 3.469,
+    "year": "2022"
+   },
+   "SWZ": {
+    "value": 0.557,
+    "year": "2023"
+   },
+   "ETH": {
+    "value": 0.143,
+    "year": "2023"
+   },
+   "FJI": {
+    "value": 0.813,
+    "year": "2015"
+   },
+   "FIN": {
+    "value": 3.609,
+    "year": "2021"
+   },
+   "FRA": {
+    "value": 3.281,
+    "year": "2022"
+   },
+   "PYF": {
+    "value": 1.697,
+    "year": "2000"
+   },
+   "GAB": {
+    "value": 0.521,
+    "year": "2022"
+   },
+   "GMB": {
+    "value": 0.09,
+    "year": "2023"
+   },
+   "GEO": {
+    "value": 5.642,
+    "year": "2023"
+   },
+   "DEU": {
+    "value": 4.534,
+    "year": "2022"
+   },
+   "GHA": {
+    "value": 0.266,
+    "year": "2023"
+   },
+   "GRC": {
+    "value": 6.576,
+    "year": "2022"
+   },
+   "GRL": {
+    "value": 1.135,
+    "year": "1980"
+   },
+   "GRD": {
+    "value": 1.383,
+    "year": "2018"
+   },
+   "GUM": {
+    "value": 1.084,
+    "year": "1999"
+   },
+   "GTM": {
+    "value": 1.281,
+    "year": "2020"
+   },
+   "GIN": {
+    "value": 0.21,
+    "year": "2022"
+   },
+   "GNB": {
+    "value": 0.252,
+    "year": "2022"
+   },
+   "GUY": {
+    "value": 1.387,
+    "year": "2020"
+   },
+   "HTI": {
+    "value": 0.292,
+    "year": "2022"
+   },
+   "HND": {
+    "value": 0.489,
+    "year": "2020"
+   },
+   "HKG": {
+    "value": 1.319,
+    "year": "1995"
+   },
+   "HUN": {
+    "value": 3.456,
+    "year": "2022"
+   },
+   "ISL": {
+    "value": 4.373,
+    "year": "2023"
+   },
+   "IND": {
+    "value": 0.723,
+    "year": "2020"
+   },
+   "IDN": {
+    "value": 0.524,
+    "year": "2023"
+   },
+   "IRN": {
+    "value": 1.811,
+    "year": "2023"
+   },
+   "IRQ": {
+    "value": 1.022,
+    "year": "2022"
+   },
+   "IRL": {
+    "value": 3.875,
+    "year": "2023"
+   },
+   "IMN": {
+    "value": 1.449,
+    "year": "2010"
+   },
+   "ISR": {
+    "value": 3.797,
+    "year": "2023"
+   },
+   "ITA": {
+    "value": 4.191,
+    "year": "2022"
+   },
+   "JAM": {
+    "value": 0.46,
+    "year": "2023"
+   },
+   "JPN": {
+    "value": 2.649,
+    "year": "2022"
+   },
+   "JOR": {
+    "value": 2.851,
+    "year": "2022"
+   },
+   "KAZ": {
+    "value": 3.754,
+    "year": "2023"
+   },
+   "KEN": {
+    "value": 0.289,
+    "year": "2023"
+   },
+   "KIR": {
+    "value": 0.193,
+    "year": "2013"
+   },
+   "PRK": {
+    "value": 3.628,
+    "year": "2017"
+   },
+   "KOR": {
+    "value": 2.61,
+    "year": "2022"
+   },
+   "KWT": {
+    "value": 2.273,
+    "year": "2020"
+   },
+   "KGZ": {
+    "value": 1.568,
+    "year": "2023"
+   },
+   "LAO": {
+    "value": 0.331,
+    "year": "2022"
+   },
+   "LVA": {
+    "value": 3.398,
+    "year": "2022"
+   },
+   "LBN": {
+    "value": 2.68,
+    "year": "2020"
+   },
+   "LSO": {
+    "value": 0.235,
+    "year": "2022"
+   },
+   "LBR": {
+    "value": 0.178,
+    "year": "2022"
+   },
+   "LBY": {
+    "value": 2.042,
+    "year": "2017"
+   },
+   "LTU": {
+    "value": 4.466,
+    "year": "2022"
+   },
+   "LUX": {
+    "value": 2.984,
+    "year": "2017"
+   },
+   "MAC": {
+    "value": 1.562,
+    "year": "1987"
+   },
+   "MDG": {
+    "value": 0.172,
+    "year": "2022"
+   },
+   "MWI": {
+    "value": 0.054,
+    "year": "2022"
+   },
+   "MYS": {
+    "value": 2.341,
+    "year": "2023"
+   },
+   "MDV": {
+    "value": 2.235,
+    "year": "2019"
+   },
+   "MLI": {
+    "value": 0.188,
+    "year": "2023"
+   },
+   "MLT": {
+    "value": 4.513,
+    "year": "2022"
+   },
+   "MHL": {
+    "value": 0.467,
+    "year": "2012"
+   },
+   "MRT": {
+    "value": 0.261,
+    "year": "2022"
+   },
+   "MUS": {
+    "value": 1.436,
+    "year": "2022"
+   },
+   "MEX": {
+    "value": 2.588,
+    "year": "2022"
+   },
+   "FSM": {
+    "value": 0.974,
+    "year": "2020"
+   },
+   "MDA": {
+    "value": 4.016,
+    "year": "2023"
+   },
+   "MCO": {
+    "value": 8.609,
+    "year": "2020"
+   },
+   "MNG": {
+    "value": 4.13,
+    "year": "2022"
+   },
+   "MNE": {
+    "value": 2.783,
+    "year": "2023"
+   },
+   "MAR": {
+    "value": 0.74,
+    "year": "2021"
+   },
+   "MOZ": {
+    "value": 0.175,
+    "year": "2022"
+   },
+   "MMR": {
+    "value": 0.757,
+    "year": "2019"
+   },
+   "NAM": {
+    "value": 0.553,
+    "year": "2022"
+   },
+   "NRU": {
+    "value": 1.273,
+    "year": "2015"
+   },
+   "NPL": {
+    "value": 1.011,
+    "year": "2023"
+   },
+   "NLD": {
+    "value": 3.876,
+    "year": "2022"
+   },
+   "NCL": {
+    "value": 1.982,
+    "year": "1999"
+   },
+   "NZL": {
+    "value": 3.611,
+    "year": "2022"
+   },
+   "NIC": {
+    "value": 0.682,
+    "year": "2018"
+   },
+   "NER": {
+    "value": 0.038,
+    "year": "2023"
+   },
+   "NGA": {
+    "value": 0.38,
+    "year": "2023"
+   },
+   "MKD": {
+    "value": 2.944,
+    "year": "2022"
+   },
+   "MNP": {
+    "value": 0.445,
+    "year": "1999"
+   },
+   "NOR": {
+    "value": 4.975,
+    "year": "2023"
+   },
+   "OMN": {
+    "value": 1.992,
+    "year": "2022"
+   },
+   "PAK": {
+    "value": 1.16,
+    "year": "2021"
+   },
+   "PLW": {
+    "value": 1.808,
+    "year": "2023"
+   },
+   "PAN": {
+    "value": 1.625,
+    "year": "2022"
+   },
+   "PNG": {
+    "value": 0.061,
+    "year": "2023"
+   },
+   "PRY": {
+    "value": 3.893,
+    "year": "2022"
+   },
+   "PER": {
+    "value": 1.688,
+    "year": "2023"
+   },
+   "PHL": {
+    "value": 0.792,
+    "year": "2021"
+   },
+   "POL": {
+    "value": 4.031,
+    "year": "2023"
+   },
+   "PRT": {
+    "value": 5.851,
+    "year": "2022"
+   },
+   "PRI": {
+    "value": 1.75,
+    "year": "1995"
+   },
+   "QAT": {
+    "value": 3.022,
+    "year": "2023"
+   },
+   "ROU": {
+    "value": 3.625,
+    "year": "2022"
+   },
+   "RUS": {
+    "value": 5.111,
+    "year": "2022"
+   },
+   "RWA": {
+    "value": 0.09,
+    "year": "2022"
+   },
+   "WSM": {
+    "value": 0.561,
+    "year": "2021"
+   },
+   "SMR": {
+    "value": 4.629,
+    "year": "2023"
+   },
+   "STP": {
+    "value": 0.464,
+    "year": "2022"
+   },
+   "SAU": {
+    "value": 3.406,
+    "year": "2023"
+   },
+   "SEN": {
+    "value": 0.109,
+    "year": "2023"
+   },
+   "SRB": {
+    "value": 3.099,
+    "year": "2022"
+   },
+   "SYC": {
+    "value": 6.598,
+    "year": "2022"
+   },
+   "SLE": {
+    "value": 0.134,
+    "year": "2022"
+   },
+   "SGP": {
+    "value": 2.834,
+    "year": "2022"
+   },
+   "SVK": {
+    "value": 3.697,
+    "year": "2022"
+   },
+   "SVN": {
+    "value": 3.367,
+    "year": "2022"
+   },
+   "SLB": {
+    "value": 0.238,
+    "year": "2023"
+   },
+   "SOM": {
+    "value": 0.048,
+    "year": "2014"
+   },
+   "ZAF": {
+    "value": 0.794,
+    "year": "2022"
+   },
+   "SSD": {
+    "value": 0.041,
+    "year": "2022"
+   },
+   "ESP": {
+    "value": 4.294,
+    "year": "2022"
+   },
+   "LKA": {
+    "value": 1.136,
+    "year": "2023"
+   },
+   "KNA": {
+    "value": 3.085,
+    "year": "2018"
+   },
+   "LCA": {
+    "value": 4.234,
+    "year": "2020"
+   },
+   "VCT": {
+    "value": 0.938,
+    "year": "2012"
+   },
+   "SDN": {
+    "value": 0.25,
+    "year": "2017"
+   },
+   "SUR": {
+    "value": 1.355,
+    "year": "2023"
+   },
+   "SWE": {
+    "value": 4.408,
+    "year": "2021"
+   },
+   "CHE": {
+    "value": 4.477,
+    "year": "2022"
+   },
+   "SYR": {
+    "value": 1.521,
+    "year": "2021"
+   },
+   "TJK": {
+    "value": 1.87,
+    "year": "2023"
+   },
+   "TZA": {
+    "value": 0.134,
+    "year": "2022"
+   },
+   "THA": {
+    "value": 0.541,
+    "year": "2021"
+   },
+   "TLS": {
+    "value": 0.752,
+    "year": "2020"
+   },
+   "TGO": {
+    "value": 0.08,
+    "year": "2022"
+   },
+   "TON": {
+    "value": 1.014,
+    "year": "2021"
+   },
+   "TTO": {
+    "value": 4.157,
+    "year": "2021"
+   },
+   "TUN": {
+    "value": 1.315,
+    "year": "2021"
+   },
+   "TUR": {
+    "value": 2.236,
+    "year": "2022"
+   },
+   "TKM": {
+    "value": 1.93,
+    "year": "2023"
+   },
+   "TUV": {
+    "value": 1.346,
+    "year": "2020"
+   },
+   "UGA": {
+    "value": 0.191,
+    "year": "2022"
+   },
+   "UKR": {
+    "value": 3.531,
+    "year": "2023"
+   },
+   "ARE": {
+    "value": 2.992,
+    "year": "2023"
+   },
+   "GBR": {
+    "value": 3.301,
+    "year": "2023"
+   },
+   "USA": {
+    "value": 3.681,
+    "year": "2022"
+   },
+   "URY": {
+    "value": 4.674,
+    "year": "2022"
+   },
+   "UZB": {
+    "value": 2.805,
+    "year": "2021"
+   },
+   "VUT": {
+    "value": 0.164,
+    "year": "2019"
+   },
+   "VEN": {
+    "value": 1.664,
+    "year": "2017"
+   },
+   "VNM": {
+    "value": 1.107,
+    "year": "2021"
+   },
+   "VIR": {
+    "value": 1.645,
+    "year": "1995"
+   },
+   "PSE": {
+    "value": 2.168,
+    "year": "2018"
+   },
+   "YEM": {
+    "value": 0.098,
+    "year": "2023"
+   },
+   "ZMB": {
+    "value": 0.324,
+    "year": "2022"
+   },
+   "ZWE": {
+    "value": 0.136,
+    "year": "2023"
+   }
+  },
+  "EG.FEC.RNEW.ZS": {
+   "AFG": {
+    "value": 20.0,
+    "year": "2022"
+   },
+   "ALB": {
+    "value": 41.9,
+    "year": "2021"
+   },
+   "DZA": {
+    "value": 0.1,
+    "year": "2021"
+   },
+   "ASM": {
+    "value": 0.4,
+    "year": "2022"
+   },
+   "AND": {
+    "value": 18.7,
+    "year": "2022"
+   },
+   "AGO": {
+    "value": 52.9,
+    "year": "2021"
+   },
+   "ATG": {
+    "value": 0.9,
+    "year": "2022"
+   },
+   "ARG": {
+    "value": 9.2,
+    "year": "2021"
+   },
+   "ARM": {
+    "value": 9.1,
+    "year": "2021"
+   },
+   "ABW": {
+    "value": 8.8,
+    "year": "2022"
+   },
+   "AUS": {
+    "value": 12.3,
+    "year": "2021"
+   },
+   "AUT": {
+    "value": 36.0,
+    "year": "2021"
+   },
+   "AZE": {
+    "value": 1.3,
+    "year": "2021"
+   },
+   "BHS": {
+    "value": 1.1,
+    "year": "2022"
+   },
+   "BHR": {
+    "value": 0.0,
+    "year": "2021"
+   },
+   "BGD": {
+    "value": 25.0,
+    "year": "2021"
+   },
+   "BRB": {
+    "value": 5.5,
+    "year": "2022"
+   },
+   "BLR": {
+    "value": 8.2,
+    "year": "2021"
+   },
+   "BEL": {
+    "value": 11.7,
+    "year": "2021"
+   },
+   "BLZ": {
+    "value": 30.8,
+    "year": "2022"
+   },
+   "BEN": {
+    "value": 54.5,
+    "year": "2021"
+   },
+   "BMU": {
+    "value": 0.9,
+    "year": "2022"
+   },
+   "BTN": {
+    "value": 82.5,
+    "year": "2022"
+   },
+   "BOL": {
+    "value": 12.8,
+    "year": "2021"
+   },
+   "BIH": {
+    "value": 36.6,
+    "year": "2021"
+   },
+   "BWA": {
+    "value": 27.4,
+    "year": "2021"
+   },
+   "BRA": {
+    "value": 46.5,
+    "year": "2021"
+   },
+   "VGB": {
+    "value": 1.3,
+    "year": "2022"
+   },
+   "BRN": {
+    "value": 0.0,
+    "year": "2021"
+   },
+   "BGR": {
+    "value": 20.4,
+    "year": "2021"
+   },
+   "BFA": {
+    "value": 71.4,
+    "year": "2022"
+   },
+   "BDI": {
+    "value": 83.0,
+    "year": "2022"
+   },
+   "CPV": {
+    "value": 21.8,
+    "year": "2022"
+   },
+   "KHM": {
+    "value": 52.4,
+    "year": "2021"
+   },
+   "CMR": {
+    "value": 79.2,
+    "year": "2021"
+   },
+   "CAN": {
+    "value": 23.8,
+    "year": "2021"
+   },
+   "CYM": {
+    "value": 0.0,
+    "year": "2022"
+   },
+   "CAF": {
+    "value": 90.9,
+    "year": "2022"
+   },
+   "TCD": {
+    "value": 70.0,
+    "year": "2022"
+   },
+   "CHL": {
+    "value": 24.2,
+    "year": "2021"
+   },
+   "CHN": {
+    "value": 15.2,
+    "year": "2021"
+   },
+   "COL": {
+    "value": 29.7,
+    "year": "2021"
+   },
+   "COM": {
+    "value": 39.3,
+    "year": "2022"
+   },
+   "COD": {
+    "value": 96.3,
+    "year": "2021"
+   },
+   "COG": {
+    "value": 71.4,
+    "year": "2021"
+   },
+   "CRI": {
+    "value": 34.2,
+    "year": "2021"
+   },
+   "CIV": {
+    "value": 58.2,
+    "year": "2021"
+   },
+   "HRV": {
+    "value": 34.1,
+    "year": "2021"
+   },
+   "CUB": {
+    "value": 20.9,
+    "year": "2021"
+   },
+   "CUW": {
+    "value": 2.8,
+    "year": "2021"
+   },
+   "CYP": {
+    "value": 15.6,
+    "year": "2021"
+   },
+   "CZE": {
+    "value": 17.2,
+    "year": "2021"
+   },
+   "DNK": {
+    "value": 39.5,
+    "year": "2021"
+   },
+   "DJI": {
+    "value": 26.9,
+    "year": "2022"
+   },
+   "DMA": {
+    "value": 8.9,
+    "year": "2022"
+   },
+   "DOM": {
+    "value": 14.8,
+    "year": "2021"
+   },
+   "ECU": {
+    "value": 18.9,
+    "year": "2021"
+   },
+   "EGY": {
+    "value": 6.1,
+    "year": "2021"
+   },
+   "SLV": {
+    "value": 21.9,
+    "year": "2021"
+   },
+   "GNQ": {
+    "value": 4.2,
+    "year": "2022"
+   },
+   "ERI": {
+    "value": 80.7,
+    "year": "2021"
+   },
+   "EST": {
+    "value": 38.0,
+    "year": "2021"
+   },
+   "SWZ": {
+    "value": 64.7,
+    "year": "2022"
+   },
+   "ETH": {
+    "value": 90.6,
+    "year": "2021"
+   },
+   "FRO": {
+    "value": 7.9,
+    "year": "2022"
+   },
+   "FJI": {
+    "value": 28.4,
+    "year": "2022"
+   },
+   "FIN": {
+    "value": 50.2,
+    "year": "2021"
+   },
+   "FRA": {
+    "value": 16.2,
+    "year": "2021"
+   },
+   "PYF": {
+    "value": 7.0,
+    "year": "2022"
+   },
+   "GAB": {
+    "value": 91.3,
+    "year": "2021"
+   },
+   "GMB": {
+    "value": 47.7,
+    "year": "2022"
+   },
+   "GEO": {
+    "value": 25.2,
+    "year": "2021"
+   },
+   "DEU": {
+    "value": 17.6,
+    "year": "2021"
+   },
+   "GHA": {
+    "value": 39.0,
+    "year": "2021"
+   },
+   "GIB": {
+    "value": 0.0,
+    "year": "2021"
+   },
+   "GRC": {
+    "value": 21.5,
+    "year": "2021"
+   },
+   "GRL": {
+    "value": 11.7,
+    "year": "2022"
+   },
+   "GRD": {
+    "value": 10.0,
+    "year": "2022"
+   },
+   "GUM": {
+    "value": 6.7,
+    "year": "2022"
+   },
+   "GTM": {
+    "value": 62.1,
+    "year": "2021"
+   },
+   "GIN": {
+    "value": 66.6,
+    "year": "2022"
+   },
+   "GNB": {
+    "value": 87.4,
+    "year": "2022"
+   },
+   "GUY": {
+    "value": 12.1,
+    "year": "2022"
+   },
+   "HTI": {
+    "value": 76.7,
+    "year": "2021"
+   },
+   "HND": {
+    "value": 45.9,
+    "year": "2021"
+   },
+   "HKG": {
+    "value": 0.4,
+    "year": "2021"
+   },
+   "HUN": {
+    "value": 15.3,
+    "year": "2021"
+   },
+   "ISL": {
+    "value": 82.4,
+    "year": "2021"
+   },
+   "IND": {
+    "value": 34.9,
+    "year": "2021"
+   },
+   "IDN": {
+    "value": 20.2,
+    "year": "2021"
+   },
+   "IRN": {
+    "value": 0.9,
+    "year": "2021"
+   },
+   "IRQ": {
+    "value": 1.1,
+    "year": "2021"
+   },
+   "IRL": {
+    "value": 12.7,
+    "year": "2021"
+   },
+   "IMN": {
+    "value": 2.7,
+    "year": "2022"
+   },
+   "ISR": {
+    "value": 6.2,
+    "year": "2021"
+   },
+   "ITA": {
+    "value": 17.5,
+    "year": "2021"
+   },
+   "JAM": {
+    "value": 10.5,
+    "year": "2021"
+   },
+   "JPN": {
+    "value": 8.8,
+    "year": "2021"
+   },
+   "JOR": {
+    "value": 11.5,
+    "year": "2021"
+   },
+   "KAZ": {
+    "value": 2.0,
+    "year": "2021"
+   },
+   "KEN": {
+    "value": 67.7,
+    "year": "2021"
+   },
+   "KIR": {
+    "value": 41.9,
+    "year": "2022"
+   },
+   "PRK": {
+    "value": 14.7,
+    "year": "2021"
+   },
+   "KOR": {
+    "value": 3.6,
+    "year": "2021"
+   },
+   "KWT": {
+    "value": 0.1,
+    "year": "2021"
+   },
+   "KGZ": {
+    "value": 27.6,
+    "year": "2021"
+   },
+   "LAO": {
+    "value": 49.2,
+    "year": "2022"
+   },
+   "LVA": {
+    "value": 44.0,
+    "year": "2021"
+   },
+   "LBN": {
+    "value": 6.8,
+    "year": "2021"
+   },
+   "LSO": {
+    "value": 34.9,
+    "year": "2022"
+   },
+   "LBR": {
+    "value": 92.8,
+    "year": "2022"
+   },
+   "LBY": {
+    "value": 3.1,
+    "year": "2021"
+   },
+   "LIE": {
+    "value": 56.9,
+    "year": "2022"
+   },
+   "LTU": {
+    "value": 33.2,
+    "year": "2021"
+   },
+   "LUX": {
+    "value": 20.5,
+    "year": "2021"
+   },
+   "MAC": {
+    "value": 11.0,
+    "year": "2022"
+   },
+   "MDG": {
+    "value": 83.1,
+    "year": "2022"
+   },
+   "MWI": {
+    "value": 62.9,
+    "year": "2022"
+   },
+   "MYS": {
+    "value": 7.5,
+    "year": "2021"
+   },
+   "MDV": {
+    "value": 1.2,
+    "year": "2022"
+   },
+   "MLI": {
+    "value": 71.1,
+    "year": "2022"
+   },
+   "MLT": {
+    "value": 8.6,
+    "year": "2021"
+   },
+   "MHL": {
+    "value": 12.2,
+    "year": "2022"
+   },
+   "MRT": {
+    "value": 19.6,
+    "year": "2022"
+   },
+   "MUS": {
+    "value": 8.6,
+    "year": "2021"
+   },
+   "MEX": {
+    "value": 13.0,
+    "year": "2021"
+   },
+   "FSM": {
+    "value": 2.0,
+    "year": "2022"
+   },
+   "MDA": {
+    "value": 21.4,
+    "year": "2021"
+   },
+   "MNG": {
+    "value": 3.0,
+    "year": "2021"
+   },
+   "MNE": {
+    "value": 39.6,
+    "year": "2021"
+   },
+   "MAR": {
+    "value": 10.9,
+    "year": "2021"
+   },
+   "MOZ": {
+    "value": 76.9,
+    "year": "2021"
+   },
+   "MMR": {
+    "value": 62.9,
+    "year": "2021"
+   },
+   "NAM": {
+    "value": 30.0,
+    "year": "2021"
+   },
+   "NRU": {
+    "value": 1.9,
+    "year": "2022"
+   },
+   "NPL": {
+    "value": 73.7,
+    "year": "2021"
+   },
+   "NLD": {
+    "value": 12.2,
+    "year": "2021"
+   },
+   "NCL": {
+    "value": 9.6,
+    "year": "2022"
+   },
+   "NZL": {
+    "value": 28.9,
+    "year": "2021"
+   },
+   "NIC": {
+    "value": 50.4,
+    "year": "2021"
+   },
+   "NER": {
+    "value": 79.6,
+    "year": "2021"
+   },
+   "NGA": {
+    "value": 80.3,
+    "year": "2021"
+   },
+   "MKD": {
+    "value": 19.5,
+    "year": "2021"
+   },
+   "MNP": {
+    "value": 0.5,
+    "year": "2022"
+   },
+   "NOR": {
+    "value": 61.4,
+    "year": "2021"
+   },
+   "OMN": {
+    "value": 0.1,
+    "year": "2021"
+   },
+   "PAK": {
+    "value": 41.6,
+    "year": "2021"
+   },
+   "PLW": {
+    "value": 0.9,
+    "year": "2022"
+   },
+   "PAN": {
+    "value": 28.0,
+    "year": "2021"
+   },
+   "PNG": {
+    "value": 54.6,
+    "year": "2022"
+   },
+   "PRY": {
+    "value": 58.8,
+    "year": "2021"
+   },
+   "PER": {
+    "value": 30.6,
+    "year": "2021"
+   },
+   "PHL": {
+    "value": 28.0,
+    "year": "2021"
+   },
+   "POL": {
+    "value": 15.2,
+    "year": "2021"
+   },
+   "PRT": {
+    "value": 32.3,
+    "year": "2021"
+   },
+   "PRI": {
+    "value": 2.5,
+    "year": "2022"
+   },
+   "QAT": {
+    "value": 0.0,
+    "year": "2021"
+   },
+   "ROU": {
+    "value": 23.6,
+    "year": "2021"
+   },
+   "RUS": {
+    "value": 3.5,
+    "year": "2021"
+   },
+   "RWA": {
+    "value": 79.9,
+    "year": "2022"
+   },
+   "WSM": {
+    "value": 35.9,
+    "year": "2022"
+   },
+   "STP": {
+    "value": 42.5,
+    "year": "2022"
+   },
+   "SAU": {
+    "value": 0.1,
+    "year": "2021"
+   },
+   "SEN": {
+    "value": 35.4,
+    "year": "2021"
+   },
+   "SRB": {
+    "value": 27.2,
+    "year": "2021"
+   },
+   "SYC": {
+    "value": 1.9,
+    "year": "2022"
+   },
+   "SLE": {
+    "value": 71.6,
+    "year": "2022"
+   },
+   "SGP": {
+    "value": 1.1,
+    "year": "2021"
+   },
+   "SXM": {
+    "value": 0.0,
+    "year": "2022"
+   },
+   "SVK": {
+    "value": 17.9,
+    "year": "2021"
+   },
+   "SVN": {
+    "value": 23.4,
+    "year": "2021"
+   },
+   "SLB": {
+    "value": 50.1,
+    "year": "2022"
+   },
+   "SOM": {
+    "value": 95.4,
+    "year": "2022"
+   },
+   "ZAF": {
+    "value": 9.7,
+    "year": "2021"
+   },
+   "SSD": {
+    "value": 32.4,
+    "year": "2021"
+   },
+   "ESP": {
+    "value": 19.0,
+    "year": "2021"
+   },
+   "LKA": {
+    "value": 48.8,
+    "year": "2021"
+   },
+   "KNA": {
+    "value": 1.5,
+    "year": "2022"
+   },
+   "LCA": {
+    "value": 9.7,
+    "year": "2022"
+   },
+   "VCT": {
+    "value": 5.1,
+    "year": "2022"
+   },
+   "SDN": {
+    "value": 61.0,
+    "year": "2021"
+   },
+   "SUR": {
+    "value": 14.5,
+    "year": "2021"
+   },
+   "SWE": {
+    "value": 57.9,
+    "year": "2021"
+   },
+   "CHE": {
+    "value": 27.7,
+    "year": "2021"
+   },
+   "SYR": {
+    "value": 1.1,
+    "year": "2021"
+   },
+   "TJK": {
+    "value": 34.9,
+    "year": "2021"
+   },
+   "TZA": {
+    "value": 78.3,
+    "year": "2021"
+   },
+   "THA": {
+    "value": 19.0,
+    "year": "2021"
+   },
+   "TLS": {
+    "value": 11.4,
+    "year": "2022"
+   },
+   "TGO": {
+    "value": 75.1,
+    "year": "2021"
+   },
+   "TON": {
+    "value": 2.3,
+    "year": "2022"
+   },
+   "TTO": {
+    "value": 0.5,
+    "year": "2021"
+   },
+   "TUN": {
+    "value": 11.6,
+    "year": "2021"
+   },
+   "TUR": {
+    "value": 12.0,
+    "year": "2021"
+   },
+   "TKM": {
+    "value": 0.1,
+    "year": "2021"
+   },
+   "TCA": {
+    "value": 0.8,
+    "year": "2022"
+   },
+   "TUV": {
+    "value": 5.2,
+    "year": "2022"
+   },
+   "UGA": {
+    "value": 90.9,
+    "year": "2022"
+   },
+   "UKR": {
+    "value": 8.9,
+    "year": "2021"
+   },
+   "ARE": {
+    "value": 1.0,
+    "year": "2021"
+   },
+   "GBR": {
+    "value": 12.2,
+    "year": "2021"
+   },
+   "USA": {
+    "value": 10.9,
+    "year": "2021"
+   },
+   "URY": {
+    "value": 57.8,
+    "year": "2021"
+   },
+   "UZB": {
+    "value": 1.0,
+    "year": "2021"
+   },
+   "VUT": {
+    "value": 25.0,
+    "year": "2022"
+   },
+   "VEN": {
+    "value": 33.7,
+    "year": "2021"
+   },
+   "VNM": {
+    "value": 24.2,
+    "year": "2021"
+   },
+   "VIR": {
+    "value": 5.9,
+    "year": "2022"
+   },
+   "PSE": {
+    "value": 15.4,
+    "year": "2022"
+   },
+   "YEM": {
+    "value": 3.7,
+    "year": "2021"
+   },
+   "ZMB": {
+    "value": 83.0,
+    "year": "2021"
+   },
+   "ZWE": {
+    "value": 82.4,
+    "year": "2021"
+   }
+  },
+  "EN.ATM.PM25.MC.M3": {
+   "AFG": {
+    "value": 37.9483109911724,
+    "year": "2023"
+   },
+   "ALB": {
+    "value": 15.5141032036885,
+    "year": "2023"
+   },
+   "DZA": {
+    "value": 16.5394687279881,
+    "year": "2023"
+   },
+   "ASM": {
+    "value": 4.32593683167305,
+    "year": "2023"
+   },
+   "AND": {
+    "value": 8.88302187970813,
+    "year": "2023"
+   },
+   "AGO": {
+    "value": 19.9075690536367,
+    "year": "2023"
+   },
+   "ATG": {
+    "value": 8.4161129524253,
+    "year": "2023"
+   },
+   "ARG": {
+    "value": 14.3465949932455,
+    "year": "2023"
+   },
+   "ARM": {
+    "value": 28.5532304553511,
+    "year": "2023"
+   },
+   "AUS": {
+    "value": 6.41473930057816,
+    "year": "2023"
+   },
+   "AUT": {
+    "value": 10.0337620235066,
+    "year": "2023"
+   },
+   "AZE": {
+    "value": 23.7138875571912,
+    "year": "2023"
+   },
+   "BHS": {
+    "value": 5.28191362280586,
+    "year": "2023"
+   },
+   "BHR": {
+    "value": 56.5654845582004,
+    "year": "2023"
+   },
+   "BGD": {
+    "value": 69.2525518340174,
+    "year": "2023"
+   },
+   "BRB": {
+    "value": 10.9080492042776,
+    "year": "2023"
+   },
+   "BLR": {
+    "value": 11.9843753055171,
+    "year": "2023"
+   },
+   "BEL": {
+    "value": 8.44918716609445,
+    "year": "2023"
+   },
+   "BLZ": {
+    "value": 16.7646615164655,
+    "year": "2023"
+   },
+   "BEN": {
+    "value": 39.6565559870988,
+    "year": "2023"
+   },
+   "BMU": {
+    "value": 4.6349320219719,
+    "year": "2023"
+   },
+   "BTN": {
+    "value": 30.0727424508173,
+    "year": "2023"
+   },
+   "BOL": {
+    "value": 28.1374394437756,
+    "year": "2023"
+   },
+   "BIH": {
+    "value": 26.0886959562752,
+    "year": "2023"
+   },
+   "BWA": {
+    "value": 13.2435593608353,
+    "year": "2023"
+   },
+   "BRA": {
+    "value": 13.3827173243912,
+    "year": "2023"
+   },
+   "BRN": {
+    "value": 7.56922294285959,
+    "year": "2023"
+   },
+   "BGR": {
+    "value": 19.6823426211069,
+    "year": "2023"
+   },
+   "BFA": {
+    "value": 37.3246424541393,
+    "year": "2023"
+   },
+   "BDI": {
+    "value": 35.6918123934643,
+    "year": "2023"
+   },
+   "CPV": {
+    "value": 20.1930112407691,
+    "year": "2023"
+   },
+   "KHM": {
+    "value": 19.4262068786841,
+    "year": "2023"
+   },
+   "CMR": {
+    "value": 55.603592684544,
+    "year": "2023"
+   },
+   "CAN": {
+    "value": 6.55039237938261,
+    "year": "2023"
+   },
+   "CAF": {
+    "value": 33.2858847106909,
+    "year": "2023"
+   },
+   "TCD": {
+    "value": 42.9595249298994,
+    "year": "2023"
+   },
+   "CHL": {
+    "value": 23.1032480114662,
+    "year": "2023"
+   },
+   "CHN": {
+    "value": 31.991575365069,
+    "year": "2023"
+   },
+   "COL": {
+    "value": 18.3566187713727,
+    "year": "2023"
+   },
+   "COM": {
+    "value": 10.1727579725379,
+    "year": "2023"
+   },
+   "COD": {
+    "value": 35.8125021813766,
+    "year": "2023"
+   },
+   "COG": {
+    "value": 36.5403519085882,
+    "year": "2023"
+   },
+   "CRI": {
+    "value": 17.6979830088429,
+    "year": "2023"
+   },
+   "CIV": {
+    "value": 20.3873194822538,
+    "year": "2023"
+   },
+   "HRV": {
+    "value": 15.7786705432032,
+    "year": "2023"
+   },
+   "CUB": {
+    "value": 9.44801581673589,
+    "year": "2023"
+   },
+   "CYP": {
+    "value": 16.0691610763589,
+    "year": "2023"
+   },
+   "CZE": {
+    "value": 12.7487592084261,
+    "year": "2023"
+   },
+   "DNK": {
+    "value": 7.50264703002735,
+    "year": "2023"
+   },
+   "DJI": {
+    "value": 40.2974292106183,
+    "year": "2023"
+   },
+   "DMA": {
+    "value": 11.5165760747608,
+    "year": "2023"
+   },
+   "DOM": {
+    "value": 13.5127642846618,
+    "year": "2023"
+   },
+   "ECU": {
+    "value": 18.6084478897872,
+    "year": "2023"
+   },
+   "EGY": {
+    "value": 43.1460553382462,
+    "year": "2023"
+   },
+   "SLV": {
+    "value": 29.5862475987305,
+    "year": "2023"
+   },
+   "GNQ": {
+    "value": 42.2208052713627,
+    "year": "2023"
+   },
+   "ERI": {
+    "value": 33.6567997168068,
+    "year": "2023"
+   },
+   "EST": {
+    "value": 5.91844561892566,
+    "year": "2023"
+   },
+   "SWZ": {
+    "value": 16.7458644287773,
+    "year": "2023"
+   },
+   "ETH": {
+    "value": 23.8032820424199,
+    "year": "2023"
+   },
+   "FJI": {
+    "value": 6.44872096526468,
+    "year": "2023"
+   },
+   "FIN": {
+    "value": 4.56663882609005,
+    "year": "2023"
+   },
+   "FRA": {
+    "value": 8.22738625697416,
+    "year": "2023"
+   },
+   "GAB": {
+    "value": 31.3215918230835,
+    "year": "2023"
+   },
+   "GMB": {
+    "value": 38.265175638788,
+    "year": "2023"
+   },
+   "GEO": {
+    "value": 18.5711667549529,
+    "year": "2023"
+   },
+   "DEU": {
+    "value": 8.81223056430691,
+    "year": "2023"
+   },
+   "GHA": {
+    "value": 28.143601284493,
+    "year": "2023"
+   },
+   "GRC": {
+    "value": 14.118664022908,
+    "year": "2023"
+   },
+   "GRL": {
+    "value": 1.63628490009227,
+    "year": "2023"
+   },
+   "GRD": {
+    "value": 11.0315429587203,
+    "year": "2023"
+   },
+   "GUM": {
+    "value": 3.47075894957671,
+    "year": "2023"
+   },
+   "GTM": {
+    "value": 29.6792763049113,
+    "year": "2023"
+   },
+   "GIN": {
+    "value": 27.2639917651602,
+    "year": "2023"
+   },
+   "GNB": {
+    "value": 32.2919342603912,
+    "year": "2023"
+   },
+   "GUY": {
+    "value": 16.9462260034022,
+    "year": "2023"
+   },
+   "HTI": {
+    "value": 15.8127594459366,
+    "year": "2023"
+   },
+   "HND": {
+    "value": 30.7188969730187,
+    "year": "2023"
+   },
+   "HUN": {
+    "value": 13.7155825810085,
+    "year": "2023"
+   },
+   "ISL": {
+    "value": 4.93296364385632,
+    "year": "2023"
+   },
+   "IND": {
+    "value": 54.0522242217331,
+    "year": "2023"
+   },
+   "IDN": {
+    "value": 20.8444642120249,
+    "year": "2023"
+   },
+   "IRN": {
+    "value": 40.2453897732326,
+    "year": "2023"
+   },
+   "IRQ": {
+    "value": 49.4713662187955,
+    "year": "2023"
+   },
+   "IRL": {
+    "value": 7.51222073505132,
+    "year": "2023"
+   },
+   "ISR": {
+    "value": 21.9008483431459,
+    "year": "2023"
+   },
+   "ITA": {
+    "value": 14.291805636343,
+    "year": "2023"
+   },
+   "JAM": {
+    "value": 21.6535070203861,
+    "year": "2023"
+   },
+   "JPN": {
+    "value": 11.4519383176575,
+    "year": "2023"
+   },
+   "JOR": {
+    "value": 32.6320116469358,
+    "year": "2023"
+   },
+   "KAZ": {
+    "value": 19.5961413356991,
+    "year": "2023"
+   },
+   "KEN": {
+    "value": 20.252365609383,
+    "year": "2023"
+   },
+   "KIR": {
+    "value": 3.86704654760796,
+    "year": "2023"
+   },
+   "PRK": {
+    "value": 21.7761196310643,
+    "year": "2023"
+   },
+   "KOR": {
+    "value": 21.8940234142942,
+    "year": "2023"
+   },
+   "KWT": {
+    "value": 62.3484361793193,
+    "year": "2023"
+   },
+   "KGZ": {
+    "value": 20.1239014514257,
+    "year": "2023"
+   },
+   "LAO": {
+    "value": 25.9762899979383,
+    "year": "2023"
+   },
+   "LVA": {
+    "value": 13.0121664059875,
+    "year": "2023"
+   },
+   "LBN": {
+    "value": 26.6948532836253,
+    "year": "2023"
+   },
+   "LSO": {
+    "value": 26.4379773450967,
+    "year": "2023"
+   },
+   "LBR": {
+    "value": 17.9178293051068,
+    "year": "2023"
+   },
+   "LBY": {
+    "value": 20.014492731108,
+    "year": "2023"
+   },
+   "LTU": {
+    "value": 10.7455249948656,
+    "year": "2023"
+   },
+   "LUX": {
+    "value": 7.42989857852829,
+    "year": "2023"
+   },
+   "MDG": {
+    "value": 12.3865755564591,
+    "year": "2023"
+   },
+   "MWI": {
+    "value": 16.7211601349048,
+    "year": "2023"
+   },
+   "MYS": {
+    "value": 15.8650142432827,
+    "year": "2023"
+   },
+   "MDV": {
+    "value": 11.1624191226985,
+    "year": "2023"
+   },
+   "MLI": {
+    "value": 35.5240450338273,
+    "year": "2023"
+   },
+   "MLT": {
+    "value": 10.8087176501156,
+    "year": "2023"
+   },
+   "MHL": {
+    "value": 4.10159681023633,
+    "year": "2023"
+   },
+   "MRT": {
+    "value": 46.5013986975929,
+    "year": "2023"
+   },
+   "MUS": {
+    "value": 14.0610818595338,
+    "year": "2023"
+   },
+   "MEX": {
+    "value": 16.6099613756465,
+    "year": "2023"
+   },
+   "FSM": {
+    "value": 3.51665334908193,
+    "year": "2023"
+   },
+   "MDA": {
+    "value": 14.9450916480619,
+    "year": "2023"
+   },
+   "MCO": {
+    "value": 11.3779821797819,
+    "year": "2023"
+   },
+   "MNG": {
+    "value": 42.6916874423772,
+    "year": "2023"
+   },
+   "MNE": {
+    "value": 18.4546520922672,
+    "year": "2023"
+   },
+   "MAR": {
+    "value": 18.7206508843713,
+    "year": "2023"
+   },
+   "MOZ": {
+    "value": 13.7216828951578,
+    "year": "2023"
+   },
+   "MMR": {
+    "value": 35.0665284656219,
+    "year": "2023"
+   },
+   "NAM": {
+    "value": 14.2253008498779,
+    "year": "2023"
+   },
+   "NRU": {
+    "value": 4.83857913426453,
+    "year": "2023"
+   },
+   "NPL": {
+    "value": 53.2003436952498,
+    "year": "2023"
+   },
+   "NLD": {
+    "value": 8.58757364083248,
+    "year": "2023"
+   },
+   "NZL": {
+    "value": 6.88138507182829,
+    "year": "2023"
+   },
+   "NIC": {
+    "value": 20.4180839334698,
+    "year": "2023"
+   },
+   "NER": {
+    "value": 65.2302894952218,
+    "year": "2023"
+   },
+   "NGA": {
+    "value": 65.740618883028,
+    "year": "2023"
+   },
+   "MKD": {
+    "value": 21.8117148685703,
+    "year": "2023"
+   },
+   "MNP": {
+    "value": 2.67817942323547,
+    "year": "2023"
+   },
+   "NOR": {
+    "value": 5.52141079375347,
+    "year": "2023"
+   },
+   "OMN": {
+    "value": 46.8557577090985,
+    "year": "2023"
+   },
+   "PAK": {
+    "value": 58.3745179541935,
+    "year": "2023"
+   },
+   "PLW": {
+    "value": 4.94109970714801,
+    "year": "2023"
+   },
+   "PAN": {
+    "value": 15.1210531361735,
+    "year": "2023"
+   },
+   "PNG": {
+    "value": 14.1117516188413,
+    "year": "2023"
+   },
+   "PRY": {
+    "value": 15.327993717276,
+    "year": "2023"
+   },
+   "PER": {
+    "value": 31.0938536450575,
+    "year": "2023"
+   },
+   "PHL": {
+    "value": 22.2053003753671,
+    "year": "2023"
+   },
+   "POL": {
+    "value": 16.522574789688,
+    "year": "2023"
+   },
+   "PRT": {
+    "value": 8.76550462748695,
+    "year": "2023"
+   },
+   "PRI": {
+    "value": 7.83963023115694,
+    "year": "2023"
+   },
+   "QAT": {
+    "value": 107.758571527846,
+    "year": "2023"
+   },
+   "ROU": {
+    "value": 16.007729806639,
+    "year": "2023"
+   },
+   "RUS": {
+    "value": 11.5661567768194,
+    "year": "2023"
+   },
+   "RWA": {
+    "value": 36.0064247681194,
+    "year": "2023"
+   },
+   "WSM": {
+    "value": 4.57949918534889,
+    "year": "2023"
+   },
+   "SMR": {
+    "value": 12.7360737522911,
+    "year": "2023"
+   },
+   "STP": {
+    "value": 15.1195335259737,
+    "year": "2023"
+   },
+   "SAU": {
+    "value": 73.5179752363051,
+    "year": "2023"
+   },
+   "SEN": {
+    "value": 41.6483649398667,
+    "year": "2023"
+   },
+   "SRB": {
+    "value": 19.3375514552379,
+    "year": "2023"
+   },
+   "SYC": {
+    "value": 9.25996565809024,
+    "year": "2023"
+   },
+   "SLE": {
+    "value": 22.461260523478,
+    "year": "2023"
+   },
+   "SGP": {
+    "value": 15.1427300261359,
+    "year": "2023"
+   },
+   "SVK": {
+    "value": 13.7166673872216,
+    "year": "2023"
+   },
+   "SVN": {
+    "value": 12.5550625384956,
+    "year": "2023"
+   },
+   "SLB": {
+    "value": 9.76639967800624,
+    "year": "2023"
+   },
+   "SOM": {
+    "value": 18.5402586086237,
+    "year": "2023"
+   },
+   "ZAF": {
+    "value": 27.7247110277789,
+    "year": "2023"
+   },
+   "SSD": {
+    "value": 23.674692498997,
+    "year": "2023"
+   },
+   "ESP": {
+    "value": 10.0808338779581,
+    "year": "2023"
+   },
+   "LKA": {
+    "value": 22.6820308390395,
+    "year": "2023"
+   },
+   "KNA": {
+    "value": 8.87073187526288,
+    "year": "2023"
+   },
+   "LCA": {
+    "value": 10.4259042064551,
+    "year": "2023"
+   },
+   "VCT": {
+    "value": 10.6030079678565,
+    "year": "2023"
+   },
+   "SDN": {
+    "value": 37.6123871383607,
+    "year": "2023"
+   },
+   "SUR": {
+    "value": 15.670163102049,
+    "year": "2023"
+   },
+   "SWE": {
+    "value": 5.25938129137927,
+    "year": "2023"
+   },
+   "CHE": {
+    "value": 8.32022270668715,
+    "year": "2023"
+   },
+   "SYR": {
+    "value": 32.0552019474512,
+    "year": "2023"
+   },
+   "TJK": {
+    "value": 33.3455362132125,
+    "year": "2023"
+   },
+   "TZA": {
+    "value": 20.1699588964355,
+    "year": "2023"
+   },
+   "THA": {
+    "value": 23.4870743016258,
+    "year": "2023"
+   },
+   "TLS": {
+    "value": 11.9874398587491,
+    "year": "2023"
+   },
+   "TGO": {
+    "value": 34.3346739146749,
+    "year": "2023"
+   },
+   "TON": {
+    "value": 4.68916248431247,
+    "year": "2023"
+   },
+   "TTO": {
+    "value": 13.7770653891863,
+    "year": "2023"
+   },
+   "TUN": {
+    "value": 18.874792802061,
+    "year": "2023"
+   },
+   "TUR": {
+    "value": 26.4041601035213,
+    "year": "2023"
+   },
+   "TKM": {
+    "value": 31.2475628480692,
+    "year": "2023"
+   },
+   "TUV": {
+    "value": 5.22404813151427,
+    "year": "2023"
+   },
+   "UGA": {
+    "value": 31.2148242708861,
+    "year": "2023"
+   },
+   "UKR": {
+    "value": 14.854701604932,
+    "year": "2023"
+   },
+   "ARE": {
+    "value": 57.1867315267375,
+    "year": "2023"
+   },
+   "GBR": {
+    "value": 9.46282991802458,
+    "year": "2023"
+   },
+   "USA": {
+    "value": 6.96804491055748,
+    "year": "2023"
+   },
+   "URY": {
+    "value": 10.8548023885457,
+    "year": "2023"
+   },
+   "UZB": {
+    "value": 32.7713715610547,
+    "year": "2023"
+   },
+   "VUT": {
+    "value": 6.9939431918878,
+    "year": "2023"
+   },
+   "VEN": {
+    "value": 19.1983096563552,
+    "year": "2023"
+   },
+   "VNM": {
+    "value": 24.7845479100313,
+    "year": "2023"
+   },
+   "VIR": {
+    "value": 6.7926382310921,
+    "year": "2023"
+   },
+   "PSE": {
+    "value": 22.394098975674,
+    "year": "2023"
+   },
+   "YEM": {
+    "value": 46.8359781444582,
+    "year": "2023"
+   },
+   "ZMB": {
+    "value": 20.2430489112714,
+    "year": "2023"
+   },
+   "ZWE": {
+    "value": 15.0254734850511,
+    "year": "2023"
+   }
+  },
+  "VC.IHR.PSRC.P5": {
+   "AFG": {
+    "value": 4.0324584656778,
+    "year": "2021"
+   },
+   "ALB": {
+    "value": 1.38708340817063,
+    "year": "2023"
+   },
+   "DZA": {
+    "value": 1.16107238811947,
+    "year": "2023"
+   },
+   "ASM": {
+    "value": 25.5360106858383,
+    "year": "2018"
+   },
+   "AND": {
+    "value": 2.58464719565779,
+    "year": "2020"
+   },
+   "AGO": {
+    "value": 4.09826656345614,
+    "year": "2016"
+   },
+   "ATG": {
+    "value": 10.7163332993983,
+    "year": "2023"
+   },
+   "ARG": {
+    "value": 4.49291137824536,
+    "year": "2023"
+   },
+   "ARM": {
+    "value": 2.20833575400906,
+    "year": "2023"
+   },
+   "ABW": {
+    "value": 1.93475053810249,
+    "year": "2014"
+   },
+   "AUS": {
+    "value": 0.854406035826682,
+    "year": "2023"
+   },
+   "AUT": {
+    "value": 0.876191031111463,
+    "year": "2023"
+   },
+   "AZE": {
+    "value": 2.16122820563689,
+    "year": "2023"
+   },
+   "BHS": {
+    "value": 32.1981392997156,
+    "year": "2022"
+   },
+   "BHR": {
+    "value": 0.195636140255462,
+    "year": "2022"
+   },
+   "BGD": {
+    "value": 2.34217668208578,
+    "year": "2018"
+   },
+   "BRB": {
+    "value": 7.43794627677661,
+    "year": "2023"
+   },
+   "BLR": {
+    "value": 2.38463165310244,
+    "year": "2019"
+   },
+   "BEL": {
+    "value": 1.08030153549307,
+    "year": "2021"
+   },
+   "BLZ": {
+    "value": 28.0582917218107,
+    "year": "2022"
+   },
+   "BEN": {
+    "value": 1.1274974068,
+    "year": "2017"
+   },
+   "BMU": {
+    "value": 6.18257133141674,
+    "year": "2023"
+   },
+   "BTN": {
+    "value": 2.46751324015657,
+    "year": "2020"
+   },
+   "BOL": {
+    "value": 4.41843313132273,
+    "year": "2023"
+   },
+   "BIH": {
+    "value": 1.22446173133237,
+    "year": "2023"
+   },
+   "BWA": {
+    "value": 11.3681767255945,
+    "year": "2021"
+   },
+   "BRA": {
+    "value": 19.2752957673079,
+    "year": "2023"
+   },
+   "VGB": {
+    "value": 8.16559833421794,
+    "year": "2006"
+   },
+   "BRN": {
+    "value": 0.486378957300791,
+    "year": "2013"
+   },
+   "BGR": {
+    "value": 1.08890737415431,
+    "year": "2023"
+   },
+   "BFA": {
+    "value": 1.25044051977478,
+    "year": "2017"
+   },
+   "BDI": {
+    "value": 5.64974214487878,
+    "year": "2016"
+   },
+   "CPV": {
+    "value": 6.99464423976475,
+    "year": "2020"
+   },
+   "KHM": {
+    "value": 1.82033262639221,
+    "year": "2011"
+   },
+   "CMR": {
+    "value": 6.76008919336955,
+    "year": "2022"
+   },
+   "CAN": {
+    "value": 1.97968887560784,
+    "year": "2023"
+   },
+   "CYM": {
+    "value": 4.3677976836113,
+    "year": "2020"
+   },
+   "CAF": {
+    "value": 20.120400654,
+    "year": "2016"
+   },
+   "CHI": {
+    "value": 0.0,
+    "year": "2010"
+   },
+   "CHL": {
+    "value": 6.34829073035101,
+    "year": "2023"
+   },
+   "CHN": {
+    "value": 0.5018560705357,
+    "year": "2020"
+   },
+   "COL": {
+    "value": 24.9134420347488,
+    "year": "2023"
+   },
+   "CRI": {
+    "value": 17.7454798727379,
+    "year": "2023"
+   },
+   "HRV": {
+    "value": 0.667347104040825,
+    "year": "2023"
+   },
+   "CUB": {
+    "value": 4.46315139638841,
+    "year": "2019"
+   },
+   "CUW": {
+    "value": 16.9198131011414,
+    "year": "2007"
+   },
+   "CYP": {
+    "value": 0.81785876397005,
+    "year": "2023"
+   },
+   "CZE": {
+    "value": 0.767827757917044,
+    "year": "2023"
+   },
+   "DNK": {
+    "value": 0.840599404536194,
+    "year": "2023"
+   },
+   "DMA": {
+    "value": 27.063396005142,
+    "year": "2023"
+   },
+   "DOM": {
+    "value": 10.9166976980638,
+    "year": "2023"
+   },
+   "ECU": {
+    "value": 45.7228145164847,
+    "year": "2023"
+   },
+   "EGY": {
+    "value": 1.31152527182627,
+    "year": "2017"
+   },
+   "SLV": {
+    "value": 7.89768799960639,
+    "year": "2022"
+   },
+   "ERI": {
+    "value": 15.6075665087306,
+    "year": "2012"
+   },
+   "EST": {
+    "value": 1.53599045052794,
+    "year": "2023"
+   },
+   "SWZ": {
+    "value": 12.5145709802017,
+    "year": "2021"
+   },
+   "ETH": {
+    "value": 8.51054794891045,
+    "year": "2012"
+   },
+   "FJI": {
+    "value": 2.0559533103824,
+    "year": "2023"
+   },
+   "FIN": {
+    "value": 0.98193498501344,
+    "year": "2023"
+   },
+   "FRA": {
+    "value": 1.33506280409367,
+    "year": "2023"
+   },
+   "PYF": {
+    "value": 0.37108298714383,
+    "year": "2009"
+   },
+   "GEO": {
+    "value": 2.02806499553233,
+    "year": "2019"
+   },
+   "DEU": {
+    "value": 0.910722780231795,
+    "year": "2023"
+   },
+   "GHA": {
+    "value": 1.83111773115644,
+    "year": "2022"
+   },
+   "GIB": {
+    "value": 3.20020481310804,
+    "year": "2010"
+   },
+   "GRC": {
+    "value": 0.839605274224601,
+    "year": "2023"
+   },
+   "GRL": {
+    "value": 5.35131374752502,
+    "year": "2016"
+   },
+   "GRD": {
+    "value": 13.6657527694502,
+    "year": "2023"
+   },
+   "GUM": {
+    "value": 4.32611490161179,
+    "year": "2019"
+   },
+   "GTM": {
+    "value": 23.3657267272051,
+    "year": "2023"
+   },
+   "GNB": {
+    "value": 1.11876398954435,
+    "year": "2017"
+   },
+   "GUY": {
+    "value": 19.1201580922439,
+    "year": "2023"
+   },
+   "HTI": {
+    "value": 41.1518089717388,
+    "year": "2023"
+   },
+   "HND": {
+    "value": 31.4424316507577,
+    "year": "2023"
+   },
+   "HKG": {
+    "value": 0.376205815214825,
+    "year": "2023"
+   },
+   "HUN": {
+    "value": 0.722657964901225,
+    "year": "2023"
+   },
+   "ISL": {
+    "value": 1.29013114183057,
+    "year": "2023"
+   },
+   "IND": {
+    "value": 2.81530423021647,
+    "year": "2022"
+   },
+   "IDN": {
+    "value": 0.303768746039586,
+    "year": "2022"
+   },
+   "IRN": {
+    "value": 2.37540050451863,
+    "year": "2014"
+   },
+   "IRQ": {
+    "value": 9.46375217111484,
+    "year": "2013"
+   },
+   "IRL": {
+    "value": 0.654270171245596,
+    "year": "2023"
+   },
+   "IMN": {
+    "value": 1.19627241515438,
+    "year": "2015"
+   },
+   "ISR": {
+    "value": 1.62581066709758,
+    "year": "2022"
+   },
+   "ITA": {
+    "value": 0.568072449338316,
+    "year": "2023"
+   },
+   "JAM": {
+    "value": 49.4403451527686,
+    "year": "2023"
+   },
+   "JPN": {
+    "value": 0.229153196964695,
+    "year": "2023"
+   },
+   "JOR": {
+    "value": 0.987830151085125,
+    "year": "2023"
+   },
+   "KAZ": {
+    "value": 2.55058633787163,
+    "year": "2022"
+   },
+   "KEN": {
+    "value": 4.87166844718499,
+    "year": "2022"
+   },
+   "KIR": {
+    "value": 7.12479070927292,
+    "year": "2012"
+   },
+   "KOR": {
+    "value": 0.477306316584835,
+    "year": "2023"
+   },
+   "XKX": {
+    "value": 1.89497747704421,
+    "year": "2021"
+   },
+   "KWT": {
+    "value": 0.249991818449578,
+    "year": "2020"
+   },
+   "KGZ": {
+    "value": 1.74734308054439,
+    "year": "2020"
+   },
+   "LVA": {
+    "value": 2.49681788529087,
+    "year": "2023"
+   },
+   "LBN": {
+    "value": 2.24466989542556,
+    "year": "2020"
+   },
+   "LSO": {
+    "value": 38.2397413122181,
+    "year": "2008"
+   },
+   "LBR": {
+    "value": 3.08709483452429,
+    "year": "2012"
+   },
+   "LIE": {
+    "value": 5.12242598094458,
+    "year": "2021"
+   },
+   "LTU": {
+    "value": 2.62779952622526,
+    "year": "2023"
+   },
+   "LUX": {
+    "value": 1.5306610542428,
+    "year": "2022"
+   },
+   "MAC": {
+    "value": 0.560293537784445,
+    "year": "2023"
+   },
+   "MWI": {
+    "value": 1.77598671180007,
+    "year": "2012"
+   },
+   "MYS": {
+    "value": 0.734492430713877,
+    "year": "2023"
+   },
+   "MDV": {
+    "value": 0.615093155858455,
+    "year": "2019"
+   },
+   "MLT": {
+    "value": 0.562898250512237,
+    "year": "2023"
+   },
+   "MHL": {
+    "value": 4.19186150089601,
+    "year": "1994"
+   },
+   "MRT": {
+    "value": 0.999971522550119,
+    "year": "2020"
+   },
+   "MUS": {
+    "value": 2.27249663925174,
+    "year": "2022"
+   },
+   "MEX": {
+    "value": 24.8589948436701,
+    "year": "2023"
+   },
+   "FSM": {
+    "value": 0.906766290056401,
+    "year": "2019"
+   },
+   "MDA": {
+    "value": 2.54314378217647,
+    "year": "2023"
+   },
+   "MCO": {
+    "value": 3.08194902456313,
+    "year": "2001"
+   },
+   "MNG": {
+    "value": 5.91503475082916,
+    "year": "2023"
+   },
+   "MNE": {
+    "value": 0.789201202111271,
+    "year": "2023"
+   },
+   "MAR": {
+    "value": 1.70500474577332,
+    "year": "2023"
+   },
+   "MOZ": {
+    "value": 3.58999788532633,
+    "year": "2011"
+   },
+   "MMR": {
+    "value": 2.57510107248619,
+    "year": "2023"
+   },
+   "NAM": {
+    "value": 11.2077806904171,
+    "year": "2021"
+   },
+   "NPL": {
+    "value": 2.13004129984372,
+    "year": "2020"
+   },
+   "NLD": {
+    "value": 0.690893081283378,
+    "year": "2023"
+   },
+   "NCL": {
+    "value": 3.10982139906977,
+    "year": "2009"
+   },
+   "NZL": {
+    "value": 1.46149415952832,
+    "year": "2022"
+   },
+   "NIC": {
+    "value": 11.3473196321723,
+    "year": "2021"
+   },
+   "NER": {
+    "value": 4.41784034939735,
+    "year": "2012"
+   },
+   "NGA": {
+    "value": 15.7466808233499,
+    "year": "2023"
+   },
+   "MKD": {
+    "value": 1.52854990019388,
+    "year": "2023"
+   },
+   "NOR": {
+    "value": 0.724747049690651,
+    "year": "2023"
+   },
+   "OMN": {
+    "value": 0.138633928990513,
+    "year": "2023"
+   },
+   "PAK": {
+    "value": 4.33487075793336,
+    "year": "2023"
+   },
+   "PLW": {
+    "value": 11.2268096213758,
+    "year": "2018"
+   },
+   "PAN": {
+    "value": 11.7072934419645,
+    "year": "2023"
+   },
+   "PNG": {
+    "value": 9.34037927179888,
+    "year": "2010"
+   },
+   "PRY": {
+    "value": 6.7795163925492,
+    "year": "2023"
+   },
+   "PER": {
+    "value": 8.60480803979216,
+    "year": "2021"
+   },
+   "PHL": {
+    "value": 4.34759149828352,
+    "year": "2023"
+   },
+   "POL": {
+    "value": 0.802314721828908,
+    "year": "2023"
+   },
+   "PRT": {
+    "value": 0.719971949892832,
+    "year": "2022"
+   },
+   "PRI": {
+    "value": 14.5896581532053,
+    "year": "2023"
+   },
+   "QAT": {
+    "value": 0.0691454145354033,
+    "year": "2022"
+   },
+   "ROU": {
+    "value": 1.10887485110282,
+    "year": "2023"
+   },
+   "RUS": {
+    "value": 6.76512531955806,
+    "year": "2021"
+   },
+   "RWA": {
+    "value": 3.61247427164444,
+    "year": "2020"
+   },
+   "WSM": {
+    "value": 6.26258538794308,
+    "year": "2018"
+   },
+   "SMR": {
+    "value": 3.63762026882014,
+    "year": "2002"
+   },
+   "STP": {
+    "value": 3.23189666549062,
+    "year": "2011"
+   },
+   "SAU": {
+    "value": 0.935259944754359,
+    "year": "2019"
+   },
+   "SEN": {
+    "value": 0.267518151792543,
+    "year": "2015"
+   },
+   "SRB": {
+    "value": 1.31400205013848,
+    "year": "2023"
+   },
+   "SYC": {
+    "value": 7.96669919735506,
+    "year": "2022"
+   },
+   "SLE": {
+    "value": 2.22431228940123,
+    "year": "2020"
+   },
+   "SGP": {
+    "value": 0.0690954942050905,
+    "year": "2023"
+   },
+   "SVK": {
+    "value": 1.12358440823663,
+    "year": "2023"
+   },
+   "SVN": {
+    "value": 0.566466326409227,
+    "year": "2023"
+   },
+   "SLB": {
+    "value": 3.73435012480591,
+    "year": "2008"
+   },
+   "ZAF": {
+    "value": 43.7202551331462,
+    "year": "2022"
+   },
+   "SSD": {
+    "value": 13.9825812737537,
+    "year": "2012"
+   },
+   "ESP": {
+    "value": 0.690855954769765,
+    "year": "2023"
+   },
+   "LKA": {
+    "value": 3.31094038448808,
+    "year": "2019"
+   },
+   "KNA": {
+    "value": 64.1601437187219,
+    "year": "2023"
+   },
+   "LCA": {
+    "value": 39.0440891432332,
+    "year": "2023"
+   },
+   "MAF": {
+    "value": 26.8997982515131,
+    "year": "2016"
+   },
+   "VCT": {
+    "value": 51.3212761232698,
+    "year": "2023"
+   },
+   "SDN": {
+    "value": 5.1480839388,
+    "year": "2008"
+   },
+   "SUR": {
+    "value": 6.51946457704576,
+    "year": "2023"
+   },
+   "SWE": {
+    "value": 1.14675703743944,
+    "year": "2023"
+   },
+   "CHE": {
+    "value": 0.597481940544685,
+    "year": "2023"
+   },
+   "SYR": {
+    "value": 2.05938679956635,
+    "year": "2010"
+   },
+   "TJK": {
+    "value": 0.892370798940089,
+    "year": "2020"
+   },
+   "TZA": {
+    "value": 3.74921291744897,
+    "year": "2020"
+   },
+   "THA": {
+    "value": 4.79225300638159,
+    "year": "2011"
+   },
+   "TLS": {
+    "value": 4.06594633033822,
+    "year": "2015"
+   },
+   "TON": {
+    "value": 0.946346864516251,
+    "year": "2019"
+   },
+   "TTO": {
+    "value": 40.4432986623964,
+    "year": "2022"
+   },
+   "TUN": {
+    "value": 4.69348024650292,
+    "year": "2020"
+   },
+   "TUR": {
+    "value": 3.22789482308636,
+    "year": "2023"
+   },
+   "TKM": {
+    "value": 1.01355101620555,
+    "year": "2015"
+   },
+   "TCA": {
+    "value": 76.3400403511642,
+    "year": "2022"
+   },
+   "TUV": {
+    "value": 18.2907311719786,
+    "year": "2012"
+   },
+   "UGA": {
+    "value": 8.97308867739149,
+    "year": "2023"
+   },
+   "UKR": {
+    "value": 3.77663964401616,
+    "year": "2021"
+   },
+   "ARE": {
+    "value": 0.693218125037315,
+    "year": "2022"
+   },
+   "GBR": {
+    "value": 1.11868407522333,
+    "year": "2021"
+   },
+   "USA": {
+    "value": 5.76340794073065,
+    "year": "2023"
+   },
+   "URY": {
+    "value": 11.2453054170348,
+    "year": "2023"
+   },
+   "UZB": {
+    "value": 1.39879762685076,
+    "year": "2021"
+   },
+   "VUT": {
+    "value": 0.3346065111081,
+    "year": "2020"
+   },
+   "VEN": {
+    "value": 12.6466448562847,
+    "year": "2022"
+   },
+   "VNM": {
+    "value": 1.53501286347562,
+    "year": "2011"
+   },
+   "VIR": {
+    "value": 49.8571401177396,
+    "year": "2012"
+   },
+   "PSE": {
+    "value": 0.622023007311598,
+    "year": "2022"
+   },
+   "YEM": {
+    "value": 5.80971851623815,
+    "year": "2013"
+   },
+   "ZMB": {
+    "value": 5.20150860823759,
+    "year": "2015"
+   },
+   "ZWE": {
+    "value": 6.75833125350771,
+    "year": "2022"
+   }
+  },
+  "PPP_RATIO": {
+   "ALB": {
+    "year": "2025",
+    "value": 0.46058758412767536
+   },
+   "DZA": {
+    "year": "2025",
+    "value": 0.3255632377628248
+   },
+   "AND": {
+    "year": "2025",
+    "value": 0.6806656043995993
+   },
+   "AGO": {
+    "year": "2025",
+    "value": 0.3541320479893154
+   },
+   "ATG": {
+    "year": "2025",
+    "value": 0.6926466094654259
+   },
+   "ARG": {
+    "year": "2025",
+    "value": 0.45718406726303745
+   },
+   "ARM": {
+    "year": "2025",
+    "value": 0.38272334551568316
+   },
+   "ABW": {
+    "year": "2024",
+    "value": 0.7462571695178212
+   },
+   "AUS": {
+    "year": "2025",
+    "value": 0.9013820263769701
+   },
+   "AUT": {
+    "year": "2025",
+    "value": 0.8196411784898028
+   },
+   "AZE": {
+    "year": "2025",
+    "value": 0.2837994871740641
+   },
+   "BHS": {
+    "year": "2024",
+    "value": 0.956315655509349
+   },
+   "BHR": {
+    "year": "2025",
+    "value": 0.4309572712156409
+   },
+   "BGD": {
+    "year": "2025",
+    "value": 0.2535745027671743
+   },
+   "BRB": {
+    "year": "2025",
+    "value": 1.09542608652096
+   },
+   "BLR": {
+    "year": "2025",
+    "value": 0.2960957849980239
+   },
+   "BEL": {
+    "year": "2025",
+    "value": 0.8135223198015674
+   },
+   "BLZ": {
+    "year": "2025",
+    "value": 0.525565258175875
+   },
+   "BEN": {
+    "year": "2025",
+    "value": 0.34426326412026015
+   },
+   "BMU": {
+    "year": "2024",
+    "value": 1.19812062185577
+   },
+   "BTN": {
+    "year": "2025",
+    "value": 0.2292938324109229
+   },
+   "BOL": {
+    "year": "2025",
+    "value": 0.39989085906923155
+   },
+   "BIH": {
+    "year": "2025",
+    "value": 0.4018868040921054
+   },
+   "BWA": {
+    "year": "2025",
+    "value": 0.37579227766707995
+   },
+   "BRA": {
+    "year": "2025",
+    "value": 0.45718229661505233
+   },
+   "BRN": {
+    "year": "2025",
+    "value": 0.3487467907268419
+   },
+   "BGR": {
+    "year": "2025",
+    "value": 0.23380967324452182
+   },
+   "BFA": {
+    "year": "2025",
+    "value": 0.373603920281876
+   },
+   "BDI": {
+    "year": "2025",
+    "value": 0.3396416304190321
+   },
+   "CPV": {
+    "year": "2025",
+    "value": 0.47647592779977577
+   },
+   "KHM": {
+    "year": "2025",
+    "value": 0.336243860900798
+   },
+   "CMR": {
+    "year": "2025",
+    "value": 0.3407794050622353
+   },
+   "CAN": {
+    "year": "2025",
+    "value": 0.8344741275744272
+   },
+   "CYM": {
+    "year": "2024",
+    "value": 1.1311461154250295
+   },
+   "CAF": {
+    "year": "2025",
+    "value": 0.42327522349935565
+   },
+   "TCD": {
+    "year": "2025",
+    "value": 0.35219667519951775
+   },
+   "CHL": {
+    "year": "2025",
+    "value": 0.476373942805514
+   },
+   "CHN": {
+    "year": "2025",
+    "value": 0.472567178053175
+   },
+   "COL": {
+    "year": "2025",
+    "value": 0.3781564117330556
+   },
+   "COM": {
+    "year": "2025",
+    "value": 0.48615942478928315
+   },
+   "COD": {
+    "year": "2025",
+    "value": 0.4176583047698584
+   },
+   "COG": {
+    "year": "2025",
+    "value": 0.34693429377716095
+   },
+   "CRI": {
+    "year": "2025",
+    "value": 0.5905732645792606
+   },
+   "CIV": {
+    "year": "2025",
+    "value": 0.3715599755895221
+   },
+   "HRV": {
+    "year": "2025",
+    "value": 0.532010809580869
+   },
+   "CUW": {
+    "year": "2024",
+    "value": 0.6973841157409553
+   },
+   "CYP": {
+    "year": "2025",
+    "value": 0.6470512529750483
+   },
+   "CZE": {
+    "year": "2025",
+    "value": 0.5937986929896718
+   },
+   "DNK": {
+    "year": "2025",
+    "value": 0.9249211392513759
+   },
+   "DJI": {
+    "year": "2025",
+    "value": 0.4620941274754261
+   },
+   "DMA": {
+    "year": "2025",
+    "value": 0.4838189935849333
+   },
+   "DOM": {
+    "year": "2025",
+    "value": 0.3850552233901769
+   },
+   "ECU": {
+    "year": "2025",
+    "value": 0.425220703426529
+   },
+   "EGY": {
+    "year": "2025",
+    "value": 0.15405353381623213
+   },
+   "SLV": {
+    "year": "2025",
+    "value": 0.408953489712557
+   },
+   "GNQ": {
+    "year": "2025",
+    "value": 0.41004209665272995
+   },
+   "EST": {
+    "year": "2025",
+    "value": 0.6605372927980383
+   },
+   "SWZ": {
+    "year": "2025",
+    "value": 0.3278921326395229
+   },
+   "FRO": {
+    "year": "2024",
+    "value": 0.903592706477721
+   },
+   "FJI": {
+    "year": "2025",
+    "value": 0.40654776675037163
+   },
+   "FIN": {
+    "year": "2025",
+    "value": 0.8522276322019595
+   },
+   "FRA": {
+    "year": "2025",
+    "value": 0.7656969135003912
+   },
+   "GAB": {
+    "year": "2025",
+    "value": 0.37190144799390884
+   },
+   "GMB": {
+    "year": "2025",
+    "value": 0.24959581864228916
+   },
+   "GEO": {
+    "year": "2025",
+    "value": 0.3294320915825137
+   },
+   "DEU": {
+    "year": "2025",
+    "value": 0.8022688177376459
+   },
+   "GHA": {
+    "year": "2025",
+    "value": 0.3782874852340588
+   },
+   "GRC": {
+    "year": "2025",
+    "value": 0.5953564754917638
+   },
+   "GRL": {
+    "year": "2023",
+    "value": 0.7413794338707741
+   },
+   "GRD": {
+    "year": "2025",
+    "value": 0.5671741154452999
+   },
+   "GTM": {
+    "year": "2025",
+    "value": 0.43417415213276583
+   },
+   "GNB": {
+    "year": "2025",
+    "value": 0.3412493990383388
+   },
+   "GUY": {
+    "year": "2025",
+    "value": 0.3310941810343194
+   },
+   "HTI": {
+    "year": "2025",
+    "value": 0.860160793101101
+   },
+   "HND": {
+    "year": "2025",
+    "value": 0.45714303096903725
+   },
+   "HKG": {
+    "year": "2025",
+    "value": 0.708543530721999
+   },
+   "HUN": {
+    "year": "2025",
+    "value": 0.519837911309962
+   },
+   "ISL": {
+    "year": "2025",
+    "value": 1.178497605958436
+   },
+   "IND": {
+    "year": "2025",
+    "value": 0.23048401137914248
+   },
+   "IDN": {
+    "year": "2025",
+    "value": 0.28650540884662634
+   },
+   "IRQ": {
+    "year": "2025",
+    "value": 0.37917965564067846
+   },
+   "IRL": {
+    "year": "2025",
+    "value": 0.8484941679164694
+   },
+   "ISR": {
+    "year": "2025",
+    "value": 1.0103802021596873
+   },
+   "ITA": {
+    "year": "2025",
+    "value": 0.6896004590882343
+   },
+   "JAM": {
+    "year": "2025",
+    "value": 0.6021193459399956
+   },
+   "JPN": {
+    "year": "2025",
+    "value": 0.6486796390727627
+   },
+   "JOR": {
+    "year": "2025",
+    "value": 0.42336399494540566
+   },
+   "KAZ": {
+    "year": "2025",
+    "value": 0.33169965107995625
+   },
+   "KEN": {
+    "year": "2025",
+    "value": 0.33678485400019603
+   },
+   "KIR": {
+    "year": "2025",
+    "value": 0.6499665531574808
+   },
+   "KOR": {
+    "year": "2025",
+    "value": 0.5738933071029917
+   },
+   "XKX": {
+    "year": "2025",
+    "value": 0.4090699887674411
+   },
+   "KWT": {
+    "year": "2025",
+    "value": 0.572226600452973
+   },
+   "KGZ": {
+    "year": "2025",
+    "value": 0.33417608282706096
+   },
+   "LAO": {
+    "year": "2025",
+    "value": 0.2239009668488464
+   },
+   "LVA": {
+    "year": "2025",
+    "value": 0.5703047493388227
+   },
+   "LBN": {
+    "year": "2024",
+    "value": 0.37535473052313295
+   },
+   "LSO": {
+    "year": "2025",
+    "value": 0.3419983238505285
+   },
+   "LBY": {
+    "year": "2025",
+    "value": 0.390517477834859
+   },
+   "LTU": {
+    "year": "2025",
+    "value": 0.5798723165619599
+   },
+   "LUX": {
+    "year": "2025",
+    "value": 0.9406555925909791
+   },
+   "MAC": {
+    "year": "2025",
+    "value": 0.5539032884078388
+   },
+   "MDG": {
+    "year": "2025",
+    "value": 0.30692451855537717
+   },
+   "MYS": {
+    "year": "2025",
+    "value": 0.31627205814609904
+   },
+   "MDV": {
+    "year": "2025",
+    "value": 0.5118114236596255
+   },
+   "MLI": {
+    "year": "2025",
+    "value": 0.3406672335772715
+   },
+   "MLT": {
+    "year": "2025",
+    "value": 0.6634354653592784
+   },
+   "MHL": {
+    "year": "2025",
+    "value": 0.946982695755452
+   },
+   "MUS": {
+    "year": "2025",
+    "value": 0.385880275536154
+   },
+   "MEX": {
+    "year": "2025",
+    "value": 0.5369172982814399
+   },
+   "FSM": {
+    "year": "2025",
+    "value": 0.95865080658499
+   },
+   "MDA": {
+    "year": "2025",
+    "value": 0.4309949860578333
+   },
+   "MNG": {
+    "year": "2025",
+    "value": 0.34177842385221563
+   },
+   "MNE": {
+    "year": "2025",
+    "value": 0.417261526132365
+   },
+   "MAR": {
+    "year": "2025",
+    "value": 0.42050057549201525
+   },
+   "NAM": {
+    "year": "2025",
+    "value": 0.4068112285087413
+   },
+   "NRU": {
+    "year": "2025",
+    "value": 1.0263357614262894
+   },
+   "NPL": {
+    "year": "2025",
+    "value": 0.24366957894836974
+   },
+   "NLD": {
+    "year": "2025",
+    "value": 0.8438363774247047
+   },
+   "NZL": {
+    "year": "2025",
+    "value": 0.8563164141793411
+   },
+   "NIC": {
+    "year": "2025",
+    "value": 0.34180994855144536
+   },
+   "NER": {
+    "year": "2025",
+    "value": 0.3561160044773486
+   },
+   "NGA": {
+    "year": "2025",
+    "value": 0.12844111930897348
+   },
+   "MKD": {
+    "year": "2025",
+    "value": 0.3742243582886159
+   },
+   "NOR": {
+    "year": "2025",
+    "value": 0.9091778116232494
+   },
+   "OMN": {
+    "year": "2025",
+    "value": 0.4716234438886137
+   },
+   "PAK": {
+    "year": "2025",
+    "value": 0.24128934824090748
+   },
+   "PLW": {
+    "year": "2025",
+    "value": 0.847328995677767
+   },
+   "PAN": {
+    "year": "2025",
+    "value": 0.45076892365416
+   },
+   "PNG": {
+    "year": "2025",
+    "value": 0.5790345719263342
+   },
+   "PRY": {
+    "year": "2025",
+    "value": 0.3481726048020173
+   },
+   "PER": {
+    "year": "2025",
+    "value": 0.5146874163176924
+   },
+   "PHL": {
+    "year": "2025",
+    "value": 0.33161547729719987
+   },
+   "POL": {
+    "year": "2025",
+    "value": 0.5237434323512801
+   },
+   "PRT": {
+    "year": "2025",
+    "value": 0.6036573316180384
+   },
+   "PRI": {
+    "year": "2025",
+    "value": 0.778230137047568
+   },
+   "QAT": {
+    "year": "2025",
+    "value": 0.562719238700934
+   },
+   "ROU": {
+    "year": "2025",
+    "value": 0.44282835288326927
+   },
+   "RUS": {
+    "year": "2025",
+    "value": 0.3539913736546989
+   },
+   "RWA": {
+    "year": "2025",
+    "value": 0.2698417223508018
+   },
+   "WSM": {
+    "year": "2025",
+    "value": 0.6283846649040193
+   },
+   "SMR": {
+    "year": "2023",
+    "value": 0.7597955203870241
+   },
+   "STP": {
+    "year": "2025",
+    "value": 0.6377200587878084
+   },
+   "SAU": {
+    "year": "2025",
+    "value": 0.468080625205712
+   },
+   "SEN": {
+    "year": "2025",
+    "value": 0.3577949186033222
+   },
+   "SRB": {
+    "year": "2025",
+    "value": 0.450078271292878
+   },
+   "SYC": {
+    "year": "2025",
+    "value": 0.5424601997541321
+   },
+   "SGP": {
+    "year": "2025",
+    "value": 0.604907040592763
+   },
+   "SXM": {
+    "year": "2025",
+    "value": 0.7608028001847988
+   },
+   "SVK": {
+    "year": "2025",
+    "value": 0.5788768014180383
+   },
+   "SVN": {
+    "year": "2025",
+    "value": 0.6308786253945089
+   },
+   "SLB": {
+    "year": "2025",
+    "value": 0.7483774859410097
+   },
+   "ZAF": {
+    "year": "2025",
+    "value": 0.4148024319600824
+   },
+   "ESP": {
+    "year": "2025",
+    "value": 0.6452102015243129
+   },
+   "LKA": {
+    "year": "2025",
+    "value": 0.2932132208366247
+   },
+   "KNA": {
+    "year": "2025",
+    "value": 0.685832058075937
+   },
+   "LCA": {
+    "year": "2025",
+    "value": 0.5142602623318037
+   },
+   "VCT": {
+    "year": "2025",
+    "value": 0.5509692743229111
+   },
+   "SUR": {
+    "year": "2025",
+    "value": 0.3121026375620609
+   },
+   "SWE": {
+    "year": "2025",
+    "value": 0.8704560805369677
+   },
+   "CHE": {
+    "year": "2025",
+    "value": 1.1195518966507527
+   },
+   "SYR": {
+    "year": "2022",
+    "value": 0.3224415938242341
+   },
+   "TJK": {
+    "year": "2025",
+    "value": 0.2764011184447254
+   },
+   "THA": {
+    "year": "2025",
+    "value": 0.30691586009977456
+   },
+   "TLS": {
+    "year": "2025",
+    "value": 0.278816251223677
+   },
+   "TGO": {
+    "year": "2025",
+    "value": 0.33924401654077874
+   },
+   "TON": {
+    "year": "2025",
+    "value": 0.7500107243622938
+   },
+   "TTO": {
+    "year": "2025",
+    "value": 0.510951610497429
+   },
+   "TUN": {
+    "year": "2025",
+    "value": 0.3056061047913811
+   },
+   "TUR": {
+    "year": "2025",
+    "value": 0.4106881956286406
+   },
+   "TCA": {
+    "year": "2024",
+    "value": 0.986773622391009
+   },
+   "TUV": {
+    "year": "2025",
+    "value": 0.893800826590836
+   },
+   "UGA": {
+    "year": "2025",
+    "value": 0.35290558334260447
+   },
+   "UKR": {
+    "year": "2025",
+    "value": 0.3102827126490781
+   },
+   "ARE": {
+    "year": "2024",
+    "value": 0.6336163094514309
+   },
+   "GBR": {
+    "year": "2025",
+    "value": 0.8915815920441156
+   },
+   "USA": {
+    "year": "2025",
+    "value": 1.0
+   },
+   "URY": {
+    "year": "2025",
+    "value": 0.6581136795150081
+   },
+   "UZB": {
+    "year": "2025",
+    "value": 0.29175699497653995
+   },
+   "VUT": {
+    "year": "2025",
+    "value": 0.8924968275992573
+   },
+   "ZMB": {
+    "year": "2025",
+    "value": 0.29915673600976744
+   },
+   "ZWE": {
+    "year": "2025",
+    "value": 0.5582673374138503
+   }
+  }
+ },
+ "fetched_at": 1797438548.2445662
+}
