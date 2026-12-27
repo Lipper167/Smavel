@@ -67,10 +67,20 @@ with sync_playwright() as pw, TestClient(main.app) as client, \
         page.wait_for_function("code=>document.getElementById('official-advice').textContent.includes(code)",arg='IND' if country=='India' else 'JPN')
         assert page.locator('#metrics .metric').count() == 12
         assert page.locator('#metrics .bar').count() == 6
+        assert country in page.inner_text('#model-title')
+        assert 'clusters' in page.inner_text('#group-result')
+        assert page.locator('.model-source a').is_visible()
+        for link in page.locator('.model-steps a').all():
+            href = link.get_attribute('href')
+            assert 'github.com/Lipper167/Smavel/blob/' in href and 'ml_engine.py#L' in href
+            start,end = href.split('#L')[1].split('-L')
+            lines = Path('ml_engine.py').read_text(encoding='utf-8').splitlines()
+            assert link.inner_text().split()[0] in '\n'.join(lines[int(start)-1:int(end)])
         if country == 'India':
             page.click('#save-place')
             assert page.inner_text('#saved-count')=='(1)'
-            page.click('#ml-card .section-toggle')
+            page.click('#model-chart')
+            assert page.locator('#projection').is_visible()
             assert page.locator('#projection circle').count()>=5
             page.click('#ml-card .section-toggle')
             page.click('#season summary')

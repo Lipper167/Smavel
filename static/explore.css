@@ -47,3 +47,14 @@
  .dark .map-window{background:#153d41}
  .dark .section-toggle:after{color:#97e7bc}
 }
+.model-run{margin:18px 0;padding:clamp(16px,3vw,26px);background:#103d34;color:#deeee9;border-radius:20px}
+.model-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px}
+.model-run h2{color:#fff;margin:0;font-size:20px}
+.model-run a,.dark .model-run a{color:#a5f3cd;text-underline-offset:4px;font-weight:700}
+.model-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.model-steps>div{border:1px solid #ffffff30;border-radius:13px;padding:16px;background:#ffffff08;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.model-steps a{font:600 14px monospace}
+.model-steps strong,.dark .model-steps strong{display:block;color:white;font-size:21px;margin:9px 0 3px}
+.model-links a,.model-source a{color:inherit;font-size:14px;font-weight:700;text-underline-offset:3px}
+@media(max-width:800px){.model-steps{grid-template-columns:1fr}.model-steps>div{padding:12px}}
+@media print{.model-run{break-inside:avoid}.model-run,.model-run *{color:black!important;background:white!important}}
