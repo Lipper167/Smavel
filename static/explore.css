@@ -58,3 +58,8 @@
 .model-links a,.model-source a{color:inherit;font-size:14px;font-weight:700;text-underline-offset:3px}
 @media(max-width:800px){.model-steps{grid-template-columns:1fr}.model-steps>div{padding:12px}}
 @media print{.model-run{break-inside:avoid}.model-run,.model-run *{color:black!important;background:white!important}}
+.personal-summary{padding:16px;margin:14px 0 20px;border:1px solid #54977e;border-radius:14px}
+.personal-summary progress{display:block;width:100%;height:12px;accent-color:#18815a;margin:10px 0}
+.personal-summary p{margin:0;font-size:14px;line-height:1.5}
+.metric .personal-rating{display:block;margin-top:16px;padding-top:12px;border-top:1px solid #9c936e70;font-size:14px}
+.metric .personal-rating select{width:100%;margin-top:6px}

@@ -67,6 +67,24 @@ with sync_playwright() as pw, TestClient(main.app) as client, \
         page.wait_for_function("code=>document.getElementById('official-advice').textContent.includes(code)",arg='IND' if country=='India' else 'JPN')
         assert page.locator('#metrics .metric').count() == 12
         assert page.locator('#metrics .bar').count() == 6
+        ratings = page.locator('#metrics select[data-factor]')
+        assert ratings.count() == 6 and all(not item.input_value() for item in ratings.all())
+        assert page.locator('#prio input:enabled').count() == 12
+        assert '6 more' in page.inner_text('#fit-score')
+        assert ('IND' if country=='India' else 'JPN') in page.inner_text('#regional-warning')
+        if country == 'India':
+            original = page.inner_text('#score')
+            for rating in ratings.all():
+                rating.select_option('0')
+            assert 'across 12 factors' in page.inner_text('#fit-score')
+            low = page.inner_text('#fit-score')
+            for rating in ratings.all():
+                rating.select_option('10')
+            assert low != page.inner_text('#fit-score')
+            assert original == page.inner_text('#score')
+            ratings.first.select_option('')
+            assert 'pending' in page.inner_text('#fit-score')
+            ratings.first.select_option('8')
         assert country in page.inner_text('#model-title')
         assert 'clusters' in page.inner_text('#group-result')
         assert page.locator('.model-source a').is_visible()
@@ -83,7 +101,7 @@ with sync_playwright() as pw, TestClient(main.app) as client, \
             assert page.locator('#projection').is_visible()
             assert page.locator('#projection circle').count()>=5
             page.click('#ml-card .section-toggle')
-            page.click('#season summary')
+            page.get_by_role('button',name='Explore seasonal weather').click()
             page.wait_for_selector('#months .mini-bar')
             assert 'February' in page.inner_text('#best-month')
             assert '70' in page.inner_text('#conditions')
@@ -128,7 +146,7 @@ with sync_playwright() as pw, TestClient(main.app) as client, \
             assert page.locator('#sites button').first.inner_text() == 'Taj Mahal'
             assert page.locator('#suggestions').evaluate('e=>e.scrollHeight>e.clientHeight')
             assert page.locator('#metrics .planning').count() == 6
-            for label in ['Scams /','Accessibility /']:
+            for label in ['Scams /','Accessibility /','Climate & disasters /','Conflict risk /','Language access /']:
                 card = page.locator('.metric').filter(has_text=label)
                 card.locator('input').first.check()
                 assert card.locator('output').inner_text() == '1 of 3 checks completed'

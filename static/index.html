@@ -129,7 +129,12 @@ footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
 <div><a href="https://github.com/Lipper167/Smavel/blob/4785cd648d3c3a70025e248d65f63d67da1089fe/ml_engine.py#L295-L301" target="_blank" rel="noopener noreferrer">KMeans &#8599;</a><strong id="group-result"></strong><span id="group-note"></span></div>
 </div>
 <div class="model-head"><span id="model-note"></span><a href="#ml-card" id="model-chart">Explore the cluster chart &darr;</a></div>
-</section><div class="card" id="assessment"><h2>12-factor travel assessment</h2><p class="muted" id="factor-count"></p><div id="metrics" class="grid"></div><details class="noprint" style="margin-top:16px"><summary style="cursor:pointer;font-weight:800">Adjust what matters to you</summary><p class="muted" style="font-size:13px">Move a slider to change how much a criterion counts. Your personal score updates instantly; no new API request is made. Missing categories are ignored.</p><div id="prio"></div><p id="prio-score" style="font-weight:800;margin:12px 0 0"></p><button type="button" id="prio-reset" style="background:#6b7b74;padding:9px 16px;margin-top:10px">Reset to default</button></details></div><div class="grid"><div class="card" id="places"><h2>World Heritage sites</h2><p class="muted">UNESCO listings, 2026. Text similarity measures shared interests. Check access before visiting.</p>
+</section><div class="card" id="assessment"><h2>12-factor travel assessment</h2><p class="muted" id="factor-count"></p>
+<div class="personal-summary">
+<strong id="fit-score" aria-live="polite"></strong>
+<progress id="fit-progress" max="12" value="0" aria-label="Factors with a rating"></progress>
+<p>Rate each remaining factor for your trip from 0 (poor fit) to 10 (excellent fit). Checklists do not assign ratings. Ratings apply only to this report. Saved comparisons and exports use measured data only.</p>
+</div><div id="metrics" class="grid"></div><details class="noprint" style="margin-top:16px"><summary style="cursor:pointer;font-weight:800">Adjust what matters to you</summary><p class="muted" style="font-size:13px">Move a slider to change how much a criterion counts. Your personal score updates instantly; no new API request is made. Factors start with equal weights. Set a weight to zero to exclude a factor. A personal rating cannot override an official travel warning.</p><div id="prio"></div><p id="prio-score" style="font-weight:800;margin:12px 0 0"></p><button type="button" id="prio-reset" style="background:#6b7b74;padding:9px 16px;margin-top:10px">Reset to default</button></details></div><div class="grid"><div class="card" id="places"><h2>World Heritage sites</h2><p class="muted">UNESCO listings, 2026. Text similarity measures shared interests. Check access before visiting.</p>
 <div id="suggestions" class="scroll-list" tabindex="0" aria-label="Places to explore">
 <ol id="sites"></ol><h3>City suggestions</h3><p class="muted">Select a place for a photo and overview. AI suggestions are unverified.</p><div id="cities"></div></div></div><div class="card" id="planning"><h2>Practical trip planning</h2><p id="plan-context" class="muted"></p>
 <details id="season" class="fold toolbox">
@@ -300,6 +305,9 @@ async function showPlace(place){
 }
 
 const planLabels={
+  'Conflict risk':'Conflict risk / Regional advice',
+  'Language access':'Language access / Communication',
+  'Climate & disasters':'Climate & disasters / Seasonal conditions',
   'Scams':'Scams / Visitor checklist',
   'Visa ease':'Visa ease / Entry requirements',
   'Accessibility':'Accessibility / Venue checklist'
@@ -330,8 +338,38 @@ function addPlan(box,key,report){
     resource('Check rules with IATA','https://www.iata.org/travel-centre');
     return;
   }
+  if(key==='Conflict risk'){
+    const status=node('p','');
+    status.id='regional-warning';
+    status.setAttribute('aria-live','polite');
+    box.append(status);
+    resource('Read official advice for '+report.country,
+      'https://www.gov.uk'+(report.advice_path||'/foreign-travel-advice'));
+  }
+  if(key==='Climate & disasters'){
+    const button=node('button','Explore seasonal weather');
+    button.type='button';
+    button.onclick=()=>{
+      expandCard($('planning'));
+      $('season').open=true;
+      $('season').scrollIntoView({block:'start'});
+    };
+    box.append(button);
+  }
   const venue=report.attractions?.[0]?.name;
-  const tasks=key==='Scams'?[
+  const tasks=key==='Conflict risk'?[
+    'Review current regional warnings for '+report.country,
+    'Check each stop and transit route against the advisory',
+    'Review cancellation and insurance restrictions'
+  ]:key==='Language access'?[
+    'Confirm languages used at your accommodation in '+report.country,
+    'Save addresses and directions in the local language',
+    'Check offline translation and language support for your route'
+  ]:key==='Climate & disasters'?[
+    'Review seasonal conditions for '+report.country,
+    'Check local hazard alerts for your travel dates',
+    'Check weather-related transport disruptions'
+  ]:key==='Scams'?[
     'Read local visitor warnings',
     'Verify booking contacts with the operator',
     'Confirm transport prices before departure'
@@ -357,7 +395,7 @@ function addPlan(box,key,report){
   if(key==='Scams'){
     resource(report.advice_path?'UK travel advice for '+report.country:'UK travel advice directory',
       'https://www.gov.uk'+(report.advice_path||'/foreign-travel-advice'));
-  }else{
+  }else if(key==='Accessibility'){
     resource('Accessible travel guide','https://www.gov.uk/government/publications/disabled-travellers/disability-and-travel-abroad');
     if(venue)resource('UNESCO site details',report.attractions[0].url);
   }
@@ -383,6 +421,8 @@ async function showAdvice(report){
   link.rel='noopener noreferrer';
   const message=node('strong',report.advice_path?'Checking official warnings... ':'No linked advisory. ');
   host.replaceChildren(message,link);
+  const regional=$('regional-warning');
+  if(regional)regional.textContent=message.textContent;
   if(!report.advice_path)return;
   try{
     const r=await fetch('/api/advice/'+encodeURIComponent(report.code),{cache:'no-store'});
@@ -392,7 +432,7 @@ async function showAdvice(report){
     message.textContent=data.title+' ('+data.updated.slice(0,10)+') - '+(flags||'Check regional guidance')+'. ';
   }catch{
     message.textContent='Live warnings unavailable. ';
-  }
+  }finally{if(regional)regional.textContent=message.textContent}
 }
 let activeSearch;
 function clearReport(){
@@ -412,11 +452,11 @@ $('search').addEventListener('submit',async e=>{
   e.preventDefault();
   clearReport();
   const request=activeSearch=new AbortController();
-let b=$('go');b.disabled=true;put('status','Fetching data, running scikit-learn and requesting optional AI reviews...');$('result').style.display='none';syncJump();try{let payload=Object.fromEntries(new FormData(e.target));let r=await fetch('/api/analyze',{signal:request.signal,cache:'no-store',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let d;try{d=await r.json()}catch(_){throw Error('Server error ('+r.status+'). Check the Command Prompt window.')}if(!r.ok){let m=d.detail;if(Array.isArray(m))m=m.map(x=>(x.loc||[]).slice(-1)+': '+x.msg).join('; ');throw Error(m||'Request failed')}if(activeSearch!==request)return;lastResult=d;showAdvice(d);window.updateExplore?.(d);renderProviderResults(d);recordForOrange(d,payload);renderML(d);put('score',d.score==null?'—':d.score);put('country',d.country);put('summary',d.summary);put('recommendation',d.recommendation);put('warning',d.warning);startPlan(d,payload);put('visa','Visa: '+d.visa_note);put('disclaimer',d.disclaimer);let m=$('metrics');m.replaceChildren();
+let b=$('go');b.disabled=true;put('status','Fetching data, running scikit-learn and requesting optional AI reviews...');$('result').style.display='none';syncJump();try{let payload=Object.fromEntries(new FormData(e.target));let r=await fetch('/api/analyze',{signal:request.signal,cache:'no-store',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let d;try{d=await r.json()}catch(_){throw Error('Server error ('+r.status+'). Check the Command Prompt window.')}if(!r.ok){let m=d.detail;if(Array.isArray(m))m=m.map(x=>(x.loc||[]).slice(-1)+': '+x.msg).join('; ');throw Error(m||'Request failed')}if(activeSearch!==request)return;lastResult=d;window.updateExplore?.(d);renderProviderResults(d);recordForOrange(d,payload);renderML(d);put('score',d.score==null?'—':d.score);put('country',d.country);put('summary',d.summary);put('recommendation',d.recommendation);put('warning',d.warning);startPlan(d,payload);put('visa','Visa: '+d.visa_note);put('disclaimer',d.disclaimer);let m=$('metrics');m.replaceChildren();
 const factors=Object.keys(d.weights||d.category_scores);
 const measured=factors.filter(k=>d.category_scores?.[k]!=null).length;
-put('factor-count',measured+' scored / '+factors.length+' factors. Planning checks have no numeric score and are excluded from the benchmark.');
-factors.forEach(k=>{const v=d.category_scores?.[k];let box=node('div','');box.className='metric';box.append(node('strong',v==null?(planLabels[k]||k+' / Planning check'):(k==='Public safety'?'Historical homicide rate (lower is better)':k)+' / '+v+'/10'));let bar=node('div','');bar.className='bar';let inner=node('i','');inner.style.width=(v==null?0:Math.max(0,Math.min(100,Number(v)*10)))+'%';bar.append(inner);if(v!=null)box.append(bar);else box.classList.add('planning');const note=node('small',d.evidence?.[k]||'');note.className='muted';box.append(note);if(v==null)addPlan(box,k,d);m.append(box)});
+put('factor-count',measured+' measured factors. Add ratings for the remaining '+(factors.length-measured)+' to see your personal trip fit.');
+factors.forEach(k=>{const v=d.category_scores?.[k];let box=node('div','');box.className='metric';box.append(node('strong',v==null?(planLabels[k]||k+' / Planning check'):(k==='Public safety'?'Historical homicide rate (lower is better)':k)+' / '+v+'/10'));let bar=node('div','');bar.className='bar';let inner=node('i','');inner.style.width=(v==null?0:Math.max(0,Math.min(100,Number(v)*10)))+'%';bar.append(inner);if(v!=null)box.append(bar);else box.classList.add('planning');const note=node('small',d.evidence?.[k]||'');note.className='muted';box.append(note);if(v==null){addPlan(box,k,d);addPersonalRating(box,k);}m.append(box)});
 if($('visa-destination').dataset.report!==d.country||$('passport-country').dataset.report!==payload.nationality){
   document.querySelectorAll('#visa-docs input').forEach(x=>x.checked=false);
   $('visa-result').hidden=true;
@@ -425,6 +465,7 @@ $('visa-destination').value=d.country;
 $('visa-destination').dataset.report=d.country;
 $('passport-country').dataset.report=payload.nationality;
 syncDocuments();
+showAdvice(d);
 markDisagreement(d);buildPriorities(d);recalcPrio();renderSites(d.attractions);renderCities(d.cities);fill('precautions',d.precautions);fill('travel-tips',d.travel_tips);fill('sources',d.sources_to_check);let h=$('highlights');h.replaceChildren();(d.highlights||[]).forEach(x=>h.append(node('span',x)));$('result').style.display='block';syncJump();$('result').scrollIntoView({behavior:scrollMode()});put('status','Report ready')}catch(err){if(activeSearch===request)put('status','Error: '+err.message)}finally{if(activeSearch===request){activeSearch=null;b.disabled=false}}});
 
 
@@ -708,8 +749,61 @@ $('orange-clear').addEventListener('click',()=>{if(confirm('Delete all saved ana
 
 /* ---- Personal priorities, model disagreement, compare, print ---- */
 let lastResult=null;
-function buildPriorities(d){const host=$('prio');host.replaceChildren();ORANGE_CATS.forEach(k=>{const row=document.createElement('label');row.className='prio-row';const r=document.createElement('input');r.type='range';r.min=0;r.max=30;r.step=1;r.disabled=d.category_scores?.[k]==null;r.value=r.disabled?0:((d.weights&&d.weights[k])??8);r.dataset.k=k;r.addEventListener('input',recalcPrio);row.append(node('span',k+(r.disabled?' (N/A)':'')),r,document.createElement('output'));host.append(row)})}
-function recalcPrio(){if(!lastResult)return;if(lastResult.score==null){put('prio-score','Insufficient data for an overall benchmark.');return;}const ins=[...document.querySelectorAll('#prio input')].filter(i=>!i.disabled);const sum=ins.reduce((a,i)=>a+Number(i.value),0);ins.forEach(i=>i.nextElementSibling.textContent=sum?Math.round(100*i.value/sum)+'%':'0%');const cs=lastResult.category_scores||{};const p=sum?Math.round(ins.reduce((a,i)=>a+Math.round(cs[i.dataset.k]*10)*i.value,0)/sum):null;put('prio-score',p==null?'Choose at least one measured criterion.':'Your personal indicator benchmark: '+p+'/100 · '+band(p)+' (default: '+lastResult.score+'/100)')}
+function addPersonalRating(box,key){
+  const label=node('label','Your trip fit / 10');
+  label.className='personal-rating';
+  const select=document.createElement('select');
+  select.dataset.factor=key;
+  select.setAttribute('aria-label','Your trip fit for '+key);
+  select.add(new Option('Not rated',''));
+  for(let i=0;i<=10;i++)select.add(new Option(i+' / 10',String(i)));
+  select.onchange=recalcPrio;
+  label.append(select);
+  box.append(label);
+}
+function buildPriorities(d){
+  const host=$('prio');
+  host.replaceChildren();
+  ORANGE_CATS.forEach(k=>{
+    const row=node('label','');
+    row.className='prio-row';
+    const r=document.createElement('input');
+    r.type='range';
+    r.min=0;
+    r.max=30;
+    r.step=1;
+    r.value=10;
+    r.dataset.k=k;
+    r.addEventListener('input',recalcPrio);
+    row.append(node('span',k+(d.category_scores[k]==null?' (yours)':'')),r,document.createElement('output'));
+    host.append(row);
+  });
+}
+function recalcPrio(){
+  if(!lastResult)return;
+  const scores={...lastResult.category_scores};
+  for(const input of document.querySelectorAll('#metrics select[data-factor]')){
+    if(input.value!=='')scores[input.dataset.factor]=Number(input.value);
+  }
+  const sliders=[...document.querySelectorAll('#prio input')];
+  const total=sliders.reduce((sum,r)=>sum+Number(r.value),0);
+  let missing=0, points=0, rated=0, included=0;
+  for(const r of sliders){
+    const weight=Number(r.value),score=scores[r.dataset.k];
+    r.nextElementSibling.textContent=total?Math.round(100*weight/total)+'%':'0%';
+    if(score!=null)rated++;
+    if(!weight)continue;
+    included++;
+    if(score==null)missing++;
+    else points+=Math.round(score*10)*weight;
+  }
+  $('fit-progress').value=rated;
+  const result=!total?'Choose at least one factor.':missing?
+    'Personal trip fit pending. '+missing+' more ratings needed.':
+    'Personal trip fit '+Math.round(points/total)+'/100 across '+included+' factors.';
+  put('fit-score',result);
+  put('prio-score',result+' The measured benchmark stays separate.');
+}
 $('prio-reset').addEventListener('click',()=>{if(lastResult){buildPriorities(lastResult);recalcPrio()}});
 function markDisagreement(d){const ok=(d.providers||[]).filter(p=>p.status==='ok'&&p.category_scores);if(ok.length<2)return;const boxes=$('metrics').children;Object.keys(d.category_scores||{}).forEach((k,i)=>{const v=ok.map(p=>p.category_scores[k]);if(boxes[i]&&Math.max(...v)-Math.min(...v)>=4){const t=node('div','Models disagree: '+v.join(' vs '));t.className='agree';boxes[i].append(t)}})}
 function cmpLabel(r){return (r[1]||'?')+' · '+(r[4]||'any month')+' · '+String(r[0]||'').slice(0,10)}
