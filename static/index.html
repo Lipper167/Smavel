@@ -116,11 +116,11 @@ footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
 <div class="ml-step"><b>1. Data acquisition</b> — Enter a destination. FastAPI requests the latest available non-empty historical indicator values from the World Bank for countries worldwide. Data is cached on disk for six hours; stale data is labelled. A dated World Bank snapshot supports offline analysis. If no World Bank data is available, a bundled Gapminder 2007 dataset supports historical clustering without a travel score.</div>
 <div class="ml-step"><b>2. Data preprocessing</b> — Invalid observations are excluded. NumPy constructs numerical feature arrays, and scikit-learn fits a QuantileTransformer separately for each usable indicator. Price level, homicide and PM2.5 ranks are reversed because lower values are preferable under the project’s scoring rules. Missing data is not replaced with zero.</div>
 <div class="ml-step"><b>3. Model training &amp; inference</b> — When the destination has at least two measured features and at least five comparable profiles are available, NearestNeighbors is fitted and queried using the destination’s normalized feature vector. K-Means is fitted when enough distinct profiles exist. The models learn from the data without labelled examples.</div>
-<div class="ml-step"><b>4. Score calculation</b> — Normalized values are converted to relative scores out of 10 and averaged within each supported category. The overall benchmark is 10 × Σ(weight × category score) ÷ Σ(available weights), rounded to an integer out of 100. This weighted calculation is separate from the clustering and recommendation models; missing categories are excluded.</div>
+<div class="ml-step"><b>4. Score calculation</b> — Normalized values are converted to relative scores out of 10 and averaged within each supported category. At least four measured categories are required. Each has equal weight. Historical homicide rates do not measure current conflict. The overall benchmark is 10 × Σ(weight × category score) ÷ Σ(available weights), rounded to an integer out of 100. This weighted calculation is separate from the clustering and recommendation models; missing categories are excluded.</div>
 <div class="ml-step"><b>5. Model evaluation</b> — The silhouette score ranges from −1 to +1. Values nearer +1 generally indicate better cluster separation, values near 0 indicate overlap, and negative values can indicate poor assignments. This is an unsupervised clustering metric, not prediction accuracy. The report also shows sample size and cluster size when available.</div>
 <div class="ml-step"><b>6. Deployment &amp; presentation</b> — FastAPI returns the computed benchmark, available indicator values, data coverage, similar destinations and model evaluation to this website. The ML report below shows the actual results after you analyse a country.</div>
 <p class="ai-note" style="margin:12px 0 0"><b>Limitations:</b> The current dataset supports up to six of the original 12 categories (60% of the original score weights). Country-level historical indicators do not establish personal safety, travel quality or visa eligibility. Budget, month and interests also guide optional AI suggestions; they are not country clustering features. AI agreement is not independent verification. Recommendations and clustering require sufficient shared data.</p>
-</details></section><div class="notice">⚠️ Historical country statistics are not live travel advisories. Always confirm conflict conditions, visa rules and safety notices using official sources before booking.</div><section id="result" class="result"><div class="noprint" style="text-align:right"><button type="button" id="print-btn" style="background:#6b7b74;margin:0 0 12px">Save report as PDF</button></div><div class="top"><div class="card"><div class="muted">Smavel indicator benchmark</div><div class="score" id="score">—</div><div class="muted">out of 100</div></div><div class="card"><h2 id="country"></h2><p id="summary"></p><strong id="recommendation"></strong><p id="warning" style="color:#a44c21"></p><a id="plan-link" href="#planning" class="noprint">Plan my trip &darr;</a>
+</details></section><div class="notice">⚠️ Historical country statistics are not live travel advisories. Always confirm conflict conditions, visa rules and safety notices using official sources before booking.</div><section id="result" class="result"><div class="noprint" style="text-align:right"><button type="button" id="print-btn" style="background:#6b7b74;margin:0 0 12px">Save report as PDF</button></div><div class="top"><div class="card"><div class="muted">Smavel indicator benchmark</div><div class="score" id="score">—</div><div class="muted">out of 100</div></div><div class="card"><h2 id="country"></h2><div id="official-advice" class="notice" aria-live="polite"></div><p id="summary"></p><strong id="recommendation"></strong><p id="warning" style="color:#a44c21"></p><a id="plan-link" href="#planning" class="noprint">Plan my trip &darr;</a>
 <button id="save-place" type="button" class="noprint">Save destination</button><small id="save-status" role="status"></small></div></div><div class="card" id="assessment"><h2>12-factor travel assessment</h2><p class="muted" id="factor-count"></p><div id="metrics" class="grid"></div><details class="noprint" style="margin-top:16px"><summary style="cursor:pointer;font-weight:800">Adjust what matters to you</summary><p class="muted" style="font-size:13px">Move a slider to change how much a criterion counts. Your personal score updates instantly; no new API request is made. Missing categories are ignored.</p><div id="prio"></div><p id="prio-score" style="font-weight:800;margin:12px 0 0"></p><button type="button" id="prio-reset" style="background:#6b7b74;padding:9px 16px;margin-top:10px">Reset to default</button></details></div><div class="grid"><div class="card" id="places"><h2>World Heritage sites</h2><p class="muted">UNESCO listings, 2026. Text similarity measures shared interests. Check access before visiting.</p>
 <div id="suggestions" class="scroll-list" tabindex="0" aria-label="Places to explore">
 <ol id="sites"></ol><h3>City suggestions</h3><p class="muted">Select a place for a photo and overview. AI suggestions are unverified.</p><div id="cities"></div></div></div><div class="card" id="planning"><h2>Practical trip planning</h2><p id="plan-context" class="muted"></p>
@@ -366,11 +366,49 @@ $('travel-readiness').addEventListener('input',()=>{
   syncDocuments();
 });
 
-$('search').addEventListener('submit',async e=>{e.preventDefault();let b=$('go');b.disabled=true;put('status','Fetching data, running scikit-learn and requesting optional AI reviews...');$('result').style.display='none';syncJump();try{let payload=Object.fromEntries(new FormData(e.target));let r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let d;try{d=await r.json()}catch(_){throw Error('Server error ('+r.status+'). Check the Command Prompt window.')}if(!r.ok){let m=d.detail;if(Array.isArray(m))m=m.map(x=>(x.loc||[]).slice(-1)+': '+x.msg).join('; ');throw Error(m||'Request failed')}lastResult=d;window.updateExplore?.(d);renderProviderResults(d);recordForOrange(d,payload);renderML(d);put('score',d.score==null?'—':d.score);put('country',d.country);put('summary',d.summary);put('recommendation',d.recommendation);put('warning',d.warning);startPlan(d,payload);put('visa','Visa: '+d.visa_note);put('disclaimer',d.disclaimer);let m=$('metrics');m.replaceChildren();
+async function showAdvice(report){
+  const host=$('official-advice');
+  const link=document.createElement('a');
+  link.href='https://www.gov.uk'+(report.advice_path||'/foreign-travel-advice');
+  link.textContent='Read UK travel advice for '+report.country;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  const message=node('strong',report.advice_path?'Checking official warnings... ':'No linked advisory. ');
+  host.replaceChildren(message,link);
+  if(!report.advice_path)return;
+  try{
+    const r=await fetch('/api/advice/'+encodeURIComponent(report.code),{cache:'no-store'});
+    if(!r.ok)throw Error();
+    const data=await r.json();
+    const flags=data.alerts.map(a=>a.replaceAll('_',' ')).join(', ');
+    message.textContent=data.title+' ('+data.updated.slice(0,10)+') - '+(flags||'Check regional guidance')+'. ';
+  }catch{
+    message.textContent='Live warnings unavailable. ';
+  }
+}
+let activeSearch;
+function clearReport(){
+  activeSearch?.abort();
+  activeSearch=null;
+  lastResult=null;
+  $('go').disabled=false;
+  $('result').style.display='none';
+  $('provider-results').replaceChildren();
+  put('status','');
+  syncJump();
+}
+$('search').addEventListener('input',e=>{
+  if(e.target.name && (activeSearch || lastResult)) clearReport();
+});
+$('search').addEventListener('submit',async e=>{
+  e.preventDefault();
+  clearReport();
+  const request=activeSearch=new AbortController();
+let b=$('go');b.disabled=true;put('status','Fetching data, running scikit-learn and requesting optional AI reviews...');$('result').style.display='none';syncJump();try{let payload=Object.fromEntries(new FormData(e.target));let r=await fetch('/api/analyze',{signal:request.signal,cache:'no-store',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let d;try{d=await r.json()}catch(_){throw Error('Server error ('+r.status+'). Check the Command Prompt window.')}if(!r.ok){let m=d.detail;if(Array.isArray(m))m=m.map(x=>(x.loc||[]).slice(-1)+': '+x.msg).join('; ');throw Error(m||'Request failed')}if(activeSearch!==request)return;lastResult=d;showAdvice(d);window.updateExplore?.(d);renderProviderResults(d);recordForOrange(d,payload);renderML(d);put('score',d.score==null?'—':d.score);put('country',d.country);put('summary',d.summary);put('recommendation',d.recommendation);put('warning',d.warning);startPlan(d,payload);put('visa','Visa: '+d.visa_note);put('disclaimer',d.disclaimer);let m=$('metrics');m.replaceChildren();
 const factors=Object.keys(d.weights||d.category_scores);
 const measured=factors.filter(k=>d.category_scores?.[k]!=null).length;
 put('factor-count',measured+' scored / '+factors.length+' factors. Planning checks have no numeric score and are excluded from the benchmark.');
-factors.forEach(k=>{const v=d.category_scores?.[k];let box=node('div','');box.className='metric';box.append(node('strong',v==null?(planLabels[k]||k+' / Planning check'):k+' / '+v+'/10'));let bar=node('div','');bar.className='bar';let inner=node('i','');inner.style.width=(v==null?0:Math.max(0,Math.min(100,Number(v)*10)))+'%';bar.append(inner);if(v!=null)box.append(bar);else box.classList.add('planning');const note=node('small',d.evidence?.[k]||'');note.className='muted';box.append(note);if(v==null)addPlan(box,k,d);m.append(box)});
+factors.forEach(k=>{const v=d.category_scores?.[k];let box=node('div','');box.className='metric';box.append(node('strong',v==null?(planLabels[k]||k+' / Planning check'):(k==='Public safety'?'Historical homicide rate (lower is better)':k)+' / '+v+'/10'));let bar=node('div','');bar.className='bar';let inner=node('i','');inner.style.width=(v==null?0:Math.max(0,Math.min(100,Number(v)*10)))+'%';bar.append(inner);if(v!=null)box.append(bar);else box.classList.add('planning');const note=node('small',d.evidence?.[k]||'');note.className='muted';box.append(note);if(v==null)addPlan(box,k,d);m.append(box)});
 if($('visa-destination').dataset.report!==d.country||$('passport-country').dataset.report!==payload.nationality){
   document.querySelectorAll('#visa-docs input').forEach(x=>x.checked=false);
   $('visa-result').hidden=true;
@@ -379,11 +417,11 @@ $('visa-destination').value=d.country;
 $('visa-destination').dataset.report=d.country;
 $('passport-country').dataset.report=payload.nationality;
 syncDocuments();
-markDisagreement(d);buildPriorities(d);recalcPrio();renderSites(d.attractions);renderCities(d.cities);fill('precautions',d.precautions);fill('travel-tips',d.travel_tips);fill('sources',d.sources_to_check);let h=$('highlights');h.replaceChildren();(d.highlights||[]).forEach(x=>h.append(node('span',x)));$('result').style.display='block';syncJump();$('result').scrollIntoView({behavior:scrollMode()});put('status','Report ready')}catch(err){put('status','Error: '+err.message)}finally{b.disabled=false}});
+markDisagreement(d);buildPriorities(d);recalcPrio();renderSites(d.attractions);renderCities(d.cities);fill('precautions',d.precautions);fill('travel-tips',d.travel_tips);fill('sources',d.sources_to_check);let h=$('highlights');h.replaceChildren();(d.highlights||[]).forEach(x=>h.append(node('span',x)));$('result').style.display='block';syncJump();$('result').scrollIntoView({behavior:scrollMode()});put('status','Report ready')}catch(err){if(activeSearch===request)put('status','Error: '+err.message)}finally{if(activeSearch===request){activeSearch=null;b.disabled=false}}});
 
 
 const AI_NAMES={'scikit-learn':'Scikit-learn'};
-function renderProviderResults(d){const host=$('provider-results');host.replaceChildren();const ml=d.ml||{};const items=[['Data source',ml.source||'World Bank'],['Scikit-learn',d.score==null?(ml.sample_size?'Historical clustering only':'No measured data'):d.score+'/100 relative benchmark'],['Data coverage',(ml.coverage??0)+'% of original weight']];(d.providers||[]).filter(p=>p.provider!=='scikit-learn').forEach(p=>items.push([p.provider,p.status==='ok'?'Review returned · '+p.model:'Unavailable · '+(p.reason||'No response')]));items.forEach(([name,value])=>{const card=node('div','');card.className='provider-card';card.append(node('strong',name),node('div',value));host.append(card)});put('consensus-note','AI reviewers may flag limitations and suggest places; agreement is not independent factual verification. Only measured data sets the benchmark.');fill('review-notes',d.verification_notes?.length?d.verification_notes:['No optional review available.']);fill('review-tips',d.ai_travel_tips||[]);}
+function renderProviderResults(d){const host=$('provider-results');host.replaceChildren();const ml=d.ml||{};const items=[['Data source',ml.source||'World Bank'],['Scikit-learn',d.score==null?(ml.fallback?'No current benchmark':'Insufficient coverage'):d.score+'/100 relative benchmark'],['Data coverage',(ml.coverage??0)+'% of original weight']];(d.providers||[]).filter(p=>p.provider!=='scikit-learn').forEach(p=>items.push([p.provider,p.status==='ok'?'Review returned · '+p.model:'Unavailable · '+(p.reason||'No response')]));items.forEach(([name,value])=>{const card=node('div','');card.className='provider-card';card.append(node('strong',name),node('div',value));host.append(card)});put('consensus-note','AI reviewers may flag limitations and suggest places; agreement is not independent factual verification. Only measured data sets the benchmark.');fill('review-notes',d.verification_notes?.length?d.verification_notes:['No optional review available.']);fill('review-tips',d.ai_travel_tips||[]);}
 async function refreshProviders(){
   let providers;
   try{
@@ -614,7 +652,7 @@ async function loadRates(){
 })();
 
 /* ---- Orange Data Mining export ---- */
-const ORANGE_KEY='smavel-scikit-rows-v2';
+const ORANGE_KEY='smavel-scikit-rows-v3';
 const ORANGE_CATS=['Attractions','Public safety','Conflict risk','Scams','Affordability','Language access','Transport','Healthcare','Climate & disasters','Visa ease','Accessibility','Sustainability'];
 const ORANGE_PROVIDERS=['scikit-learn'];
 const ORANGE_COLS=['timestamp','country','nationality','budget_style','month','interests','overall_score','coverage_weight'].concat(ORANGE_CATS.map(c=>c.toLowerCase().replace(/[^a-z]+/g,'_').replace(/^_|_$/g,'')),ORANGE_PROVIDERS.map(p=>p.replace('-','_')+'_score'));
@@ -642,11 +680,11 @@ $('orange-clear').addEventListener('click',()=>{if(confirm('Delete all saved ana
 /* ---- Personal priorities, model disagreement, compare, print ---- */
 let lastResult=null;
 function buildPriorities(d){const host=$('prio');host.replaceChildren();ORANGE_CATS.forEach(k=>{const row=document.createElement('label');row.className='prio-row';const r=document.createElement('input');r.type='range';r.min=0;r.max=30;r.step=1;r.disabled=d.category_scores?.[k]==null;r.value=r.disabled?0:((d.weights&&d.weights[k])??8);r.dataset.k=k;r.addEventListener('input',recalcPrio);row.append(node('span',k+(r.disabled?' (N/A)':'')),r,document.createElement('output'));host.append(row)})}
-function recalcPrio(){if(!lastResult)return;const ins=[...document.querySelectorAll('#prio input')].filter(i=>!i.disabled);const sum=ins.reduce((a,i)=>a+Number(i.value),0);ins.forEach(i=>i.nextElementSibling.textContent=sum?Math.round(100*i.value/sum)+'%':'0%');const cs=lastResult.category_scores||{};const p=sum?Math.round(ins.reduce((a,i)=>a+cs[i.dataset.k]*i.value,0)/sum*10):null;put('prio-score',p==null?'Choose at least one measured criterion.':'Your personal indicator benchmark: '+p+'/100 · '+band(p)+' (default: '+lastResult.score+'/100)')}
+function recalcPrio(){if(!lastResult)return;if(lastResult.score==null){put('prio-score','Insufficient data for an overall benchmark.');return;}const ins=[...document.querySelectorAll('#prio input')].filter(i=>!i.disabled);const sum=ins.reduce((a,i)=>a+Number(i.value),0);ins.forEach(i=>i.nextElementSibling.textContent=sum?Math.round(100*i.value/sum)+'%':'0%');const cs=lastResult.category_scores||{};const p=sum?Math.round(ins.reduce((a,i)=>a+Math.round(cs[i.dataset.k]*10)*i.value,0)/sum):null;put('prio-score',p==null?'Choose at least one measured criterion.':'Your personal indicator benchmark: '+p+'/100 · '+band(p)+' (default: '+lastResult.score+'/100)')}
 $('prio-reset').addEventListener('click',()=>{if(lastResult){buildPriorities(lastResult);recalcPrio()}});
 function markDisagreement(d){const ok=(d.providers||[]).filter(p=>p.status==='ok'&&p.category_scores);if(ok.length<2)return;const boxes=$('metrics').children;Object.keys(d.category_scores||{}).forEach((k,i)=>{const v=ok.map(p=>p.category_scores[k]);if(boxes[i]&&Math.max(...v)-Math.min(...v)>=4){const t=node('div','Models disagree: '+v.join(' vs '));t.className='agree';boxes[i].append(t)}})}
 function cmpLabel(r){return (r[1]||'?')+' · '+(r[4]||'any month')+' · '+String(r[0]||'').slice(0,10)}
-function refreshCompare(){const rows=orangeLoad(),card=$('compare-card');card.hidden=rows.length<2;syncJump();if(rows.length<2)return;const a=$('cmp-a'),b=$('cmp-b'),keep=[a.value,b.value];[a,b].forEach(s=>s.replaceChildren());rows.forEach((r,i)=>[a,b].forEach(s=>{const o=document.createElement('option');o.value=i;o.textContent=cmpLabel(r);s.append(o)}));a.value=keep[0]!==''&&rows[keep[0]]?keep[0]:rows.length-2;b.value=keep[1]!==''&&rows[keep[1]]?keep[1]:rows.length-1;renderCompare()}
+function refreshCompare(){const rows=orangeLoad(),card=$('compare-card');card.hidden=rows.length<2;syncJump();if(rows.length<2)return;const a=$('cmp-a'),b=$('cmp-b');[a,b].forEach(s=>s.replaceChildren());rows.forEach((r,i)=>[a,b].forEach(s=>{const o=document.createElement('option');o.value=i;o.textContent=cmpLabel(r);s.append(o)}));a.value=rows.length-2;b.value=rows.length-1;renderCompare()}
 function renderCompare(){const rows=orangeLoad(),A=rows[$('cmp-a').value],B=rows[$('cmp-b').value],host=$('cmp-body');host.replaceChildren();if(!A||!B)return;const t=document.createElement('table');t.className='ml-table';const hr=t.insertRow();['Criterion',cmpLabel(A),cmpLabel(B)].forEach(x=>{const th=document.createElement('th');th.textContent=x;hr.append(th)});
 const num=(r,i)=>r[i]===''||r[i]==null?NaN:Number(r[i]);
 [['Overall benchmark (/100)',6],['Original weight coverage (%)',7]].concat(ORANGE_CATS.map((c,i)=>[c+' (/10)',8+i])).forEach(([name,ix])=>{const r=t.insertRow();r.insertCell().textContent=name;const x=num(A,ix),y=num(B,ix);[x,y].forEach((v,j)=>{const c=r.insertCell();c.textContent=Number.isFinite(v)?v:'—';if(Number.isFinite(x)&&Number.isFinite(y)&&v>(j?x:y))c.style.cssText='font-weight:800;color:#0e8159'})});host.append(t)}

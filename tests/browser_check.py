@@ -13,6 +13,8 @@ with patch('dotenv.load_dotenv'):
 def handle(route):
     request = route.request
     url = urlsplit(request.url)
+    if url.path.startswith('/api/advice/'):
+        return route.fulfill(json={'title':url.path.split('/')[-1],'updated':'2026-01-01','alerts':[]})
     if url.path.startswith('/api/environment/'):
         return route.fulfill(json={'capital':'New Delhi','start':2021,'end':2025,
             'air':{'aqi':70,'pm':17,'time':'2026-04-20T14:00'},
@@ -58,9 +60,11 @@ with sync_playwright() as pw, TestClient(main.app) as client, \
     page.click('#explore summary')
     for country in ['India', 'Japan']:
         page.fill('[name=country]', country)
+        assert not page.locator('#result').is_visible()
         page.fill('[name=interests]', 'Taj Mahal')
         page.click('#go')
         page.wait_for_function("c=>document.getElementById('country').textContent===c", arg=country)
+        page.wait_for_function("code=>document.getElementById('official-advice').textContent.includes(code)",arg='IND' if country=='India' else 'JPN')
         assert page.locator('#metrics .metric').count() == 12
         assert page.locator('#metrics .bar').count() == 6
         if country == 'India':

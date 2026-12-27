@@ -27,6 +27,7 @@
   function choose(name){
     if(!name)return;
     destination.value=name;
+    destination.dispatchEvent(new Event('input',{bubbles:true}));
     destination.focus();
     $('find').scrollIntoView({behavior:scrollMode()});
     markMap(name);

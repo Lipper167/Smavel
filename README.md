@@ -21,6 +21,8 @@ NearestNeighbors compares complete profiles using Euclidean distance. KMeans lea
 
 ## Exploring a destination
 
+The current benchmark weights the six measured categories equally and requires at least four. Each contributes ten percentage points of coverage. The browser keeps new comparisons under a separate storage key so previous scores using different weights stay separate. UK FCDO advisory flags and the publication date are requested separately from GOV.UK for mapped destinations. They never contribute to the numeric benchmark. Follow the linked page for affected regions and the full guidance.
+
 Open the map beneath Search. Capital points come from the World Bank snapshot and the simplified land outlines are from [Natural Earth](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/). The map selects a country. Run the search to analyse it. Bookmarks and the colour theme stay in the browser.
 
 The report groups optional tools inside existing sections. The ML dashboard visualizes the actual fitted groups using two PCA components. The percentage shows variance retained by the projection. The clustering and silhouette calculation use all shared features.

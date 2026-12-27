@@ -52,7 +52,7 @@ FEATURES = [
     ('Sustainability', 'EG.FEC.RNEW.ZS', 'Renewable energy consumption (%)', True),
     ('Sustainability', 'EN.ATM.PM25.MC.M3', 'Annual PM2.5 exposure (µg/m³)', False),
 ]
-CATEGORIES = {'Attractions':15,'Public safety':18,'Conflict risk':12,'Scams':8,'Affordability':10,'Language access':6,'Transport':7,'Healthcare':5,'Climate & disasters':6,'Visa ease':4,'Accessibility':4,'Sustainability':5}
+CATEGORIES = {'Attractions':10,'Public safety':10,'Conflict risk':12,'Scams':8,'Affordability':10,'Language access':6,'Transport':10,'Healthcare':10,'Climate & disasters':6,'Visa ease':4,'Accessibility':4,'Sustainability':10}
 ALIASES = {'usa':'United States','us':'United States','uk':'United Kingdom','uae':'United Arab Emirates','south korea':'Korea, Rep.','north korea':'Korea, Dem. People’s Rep.','russia':'Russian Federation','egypt':'Egypt, Arab Rep.','iran':'Iran, Islamic Rep.','turkey':'Türkiye','vietnam':'Viet Nam','czech republic':'Czechia'}
 class DataError(Exception): pass
 
@@ -201,13 +201,19 @@ def dataset():
                 # Preserve earlier real observations if a single indicator request failed.
                 merged=dict(_cache['data'])
                 for indicator, rows in fresh['data'].items():
-                    merged[indicator]={**merged.get(indicator,{}), **rows}
+                    combined = merged.get(indicator, {}).copy()
+                    for key, row in rows.items():
+                        if key not in combined or int(row['year']) >= int(combined[key]['year']):
+                            combined[key] = row
+                    merged[indicator] = combined
                 fresh=build_dataset(fresh['countries'],merged,fresh['failures'])
                 fresh['source']='World Bank API + cached observations'
             _cache=fresh; write_cache(fresh)
         except Exception as exc:
             LOG.warning('World Bank fetch failed: %s',type(exc).__name__)
             _retry_after=time.time()+120
+            if _cache:
+                _cache = dict(_cache, source=_cache['source'].split(' (refresh')[0] + ' (refresh failed)')
             if _cache is None: raise DataError('World Bank unavailable; historical fallback will be used.') from exc
             if 'snapshot' not in _cache['source']: _cache['source']='World Bank stale cache'
         return _cache
@@ -272,7 +278,10 @@ def analyze_country(name, ds):
     for k,values in grouped.items(): scores[k]=round(float(np.mean(values))*10,1)
     covered=sum(CATEGORIES[k] for k,v in scores.items() if v is not None)
     if not covered: raise DataError('No comparable data for this country.')
-    overall=round(sum(CATEGORIES[k]*v for k,v in scores.items() if v is not None)/covered*10)
+    # Equal weight per category, including when sustainability has two series.
+    # Use integer tenths for consistent half-up rounding in Python and JS.
+    points = [round(v*10) for v in scores.values() if v is not None]
+    overall = (2*sum(points)+len(points))//(2*len(points)) if len(points)>=4 else None
     # Use only features measured for the requested destination AND candidate countries.
     cols=[f['indicator'] for f in observed]
     eligible=[c for c in countries if all(c in ranks[col] for col in cols)]

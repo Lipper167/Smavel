@@ -24,6 +24,18 @@ class MLTests(unittest.TestCase):
         self.assertTrue(0<=r['score']<=100)
         self.assertEqual(len(r['neighbors']),3)
         self.assertIsNotNone(r['silhouette'])
+    def test_sparse_profile(self):
+        for _,indicator,_,_ in FEATURES[1:]:
+            self.ds['ranks'][indicator].pop('C0')
+        self.assertIsNone(analyze_country('C0',self.ds)['score'])
+
+    def test_equal_categories(self):
+        ds = ml_engine.read_cache(ml_engine.SNAPSHOT)
+        for code in ('USA','ISR','JPN','IND'):
+            result = analyze_country(code,ds)
+            values = [round(v*10) for v in result['scores'].values() if v is not None]
+            self.assertEqual(result['score'],int(sum(values)/len(values)+0.5))
+
     def test_missing(self):
         del self.ds['ranks'][FEATURES[0][1]]['C0']
         r=analyze_country('C0',self.ds)
@@ -102,12 +114,25 @@ class MLTests(unittest.TestCase):
             self.assertEqual(ml_engine.get_json('https://example.org',{}),[1])
             self.assertEqual(get.call_count,2)
 
+    def test_switch_destinations(self):
+        ds = ml_engine.read_cache(ml_engine.SNAPSHOT)
+        with patch('main.dataset',return_value=ds), patch('main.capital_weather',return_value=None), patch('main.verify',new=AsyncMock(return_value=([],[],[],[]))):
+            client = TestClient(main.app)
+            reports = [client.post('/api/analyze',json={'country':c}).json()
+                       for c in ('India','Japan','IND')]
+        self.assertEqual([r['code'] for r in reports], ['IND','JPN','IND'])
+        self.assertNotEqual(reports[0]['category_scores'], reports[1]['category_scores'])
+        self.assertEqual(reports[0]['category_scores'], reports[2]['category_scores'])
+        self.assertNotEqual(reports[0]['attractions'], reports[1]['attractions'])
+
     def test_partial_refresh(self):
         previous = ml_engine.read_cache(ml_engine.SNAPSHOT)
         indicator = 'VC.IHR.PSRC.P5'
         partial = build_dataset(previous['countries'],{indicator:previous['data'][indicator]},['PPP_RATIO'])
+        partial['data'][indicator] = {'IND': {'value':999,'year':'1990'}}
         with patch.object(ml_engine,'_cache',previous), patch.object(ml_engine,'_retry_after',0), patch.object(ml_engine,'write_cache'), patch.object(ml_engine,'fetch_dataset',return_value=partial):
             result = analyze_country('India',ml_engine.dataset())
+            self.assertEqual(ml_engine.dataset()['data'][indicator]['IND'],previous['data'][indicator]['IND'])
             self.assertEqual(result['coverage'],60)
             self.assertIn('PPP_RATIO',result['failed_indicators'])
 

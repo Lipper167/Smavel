@@ -5,6 +5,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 from ml_engine import CATEGORIES, DataError, dataset, analyze_country, capital_weather, offline_analysis, recommend_sites, ROOT
+from ml_engine import get_json
 from verification import configured, verify
 from insights import router as insights_router
 
@@ -30,6 +31,20 @@ def country_names():
 def health(): return {'status':'ok','configured_providers':['scikit-learn']+[name for name,_ in configured()],'api_key_configured':bool(configured()),'note':'AI reviewers are optional and never set scores.'}
 @app.get('/api/models')
 def models(): return {'configured_providers':health()['configured_providers'],'models':{'scikit-learn':'QuantileTransformer, NearestNeighbors, KMeans'}}
+@app.get('/api/advice/{code}')
+def advice(code: str):
+    path = ADVICE_PATHS.get(code.upper())
+    if not path:
+        raise HTTPException(404, 'No advisory page mapped')
+    try:
+        page = get_json('https://www.gov.uk/api/content'+path, {}, timeout=4)
+        alerts = page['details']['alert_status']
+        if page['base_path'] != path or not isinstance(alerts,list):
+            raise ValueError
+        return dict(alerts=alerts, updated=page['public_updated_at'], title=page['title'])
+    except Exception as exc:
+        raise HTTPException(503, 'Advisory unavailable') from exc
+
 @app.post('/api/analyze')
 async def analyze(req:Request):
     try: result=await asyncio.to_thread(lambda:analyze_country(req.country,dataset()))
@@ -38,7 +53,7 @@ async def analyze(req:Request):
         except KeyError as exc: raise HTTPException(404,'Country not found in the public or fallback dataset.') from exc
     country=result['country']; scores=result['scores']; features=result['features']; name=country['name']; capital=country.get('capitalCity')
     weather_task=asyncio.to_thread(capital_weather,country)
-    weather,attractions,(reviews,places,review_notes,review_tips)=await asyncio.gather(weather_task,asyncio.to_thread(recommend_sites,country,req.interests),verify(name,features,req.interests,req.month,req.budget))
+    weather,attractions,(reviews,places,review_notes,review_tips)=await asyncio.gather(weather_task,asyncio.to_thread(recommend_sites,country,req.interests),verify(name,[] if result.get('fallback') else features,req.interests,req.month,req.budget))
     estimates = [r for r in reviews if r['status']=='ok' and r.get('daily_budget_usd')]
     daily_budget = [median(r['daily_budget_usd'][i] for r in estimates) for i in (0,1)] if estimates else None
     coverage=result['coverage']; matched=sum(v is not None for v in scores.values())
@@ -49,6 +64,22 @@ async def analyze(req:Request):
     cities=places or base_cities
     fallback=result.get('fallback',False)
     summary=(f"{result['source']}: no current World Bank benchmark is available. Historical clustering is shown if data exists; it is not a travel rating." if fallback else f"{result['source']} and UNESCO listings support {matched} of 12 categories ({coverage}% of original weight). Scores describe relative indicator rankings, not travel quality or personal safety.")
+    if not fallback:
+        years = [int(f['year']) for f in features]
+        summary = f"{name} · Observation years {min(years)}–{max(years)}. " + summary
+        labels = {'Public safety':'Historical homicide rate (lower ranks better)',
+                  'Attractions':'Heritage listings','Transport':'Transport infrastructure',
+                  'Healthcare':'Physician availability'}
+        ranked = sorted((v,labels.get(k,k)) for k,v in scores.items() if v is not None)
+        if ranked[-1][0] != ranked[0][0]:
+            summary += f" Highest relative score · {ranked[-1][1]} {ranked[-1][0]}/10. Lowest · {ranked[0][1]} {ranked[0][0]}/10."
+        if matched < 4:
+            summary += " Overall score withheld because fewer than four categories have data."
+        if result['failed_indicators']:
+            summary += " Refresh incomplete. Cached or missing data for " + ", ".join(result['failed_indicators']) + "."
+    else:
+        summary = f"{name} · No current benchmark available. Historical data is excluded from trip guidance."
+        highlights = [weather] if weather else []
     reasons = {
         'Conflict risk':'Check a current advisory for the specific regions on your itinerary.',
         'Scams':f'Check visitor warnings for {name}. Comparable fraud rates are unavailable.',
@@ -61,11 +92,11 @@ async def analyze(req:Request):
         reasons['Climate & disasters'] = weather + ' Seasonal hazards remain unknown.'
     evidence = {}
     for category in scores:
-        entries = [f"{f['label']} ({f['year']})" for f in features if f.get('category') == category]
+        entries = [f"{f['label']}: {f['value']:.4g} ({f['year']})" for f in features if f.get('category') == category]
         evidence[category] = ', '.join(entries) or reasons.get(category, 'No comparable observation for this destination.')
     advice_path = ADVICE_PATHS.get(country.get('id'))
     return {'country':name,'code':country.get('id'),'advice_path':advice_path,'attractions':attractions,'evidence':evidence,'summary':summary,
-        'recommendation':'Use the measured indicators and similar-country suggestions as a research starting point.',
+        'recommendation':weather or (f"Capital of {name} · {capital}" if capital else f"Check local conditions in {name}."),
         'warning':'Historical homicide rates cannot predict visitor safety. Heritage site counts measure listed sites only. Check local advisories and opening conditions.',
         'cities':cities,'verification_notes':review_notes,'ai_travel_tips':review_tips,
         'highlights':highlights,'precautions':['Check official travel advisories and entry requirements before planning.','Check local transport accessibility and healthcare arrangements.'],
