@@ -123,10 +123,19 @@ footer{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
 </details></section><div class="notice">⚠️ Historical country statistics are not live travel advisories. Always confirm conflict conditions, visa rules and safety notices using official sources before booking.</div><section id="result" class="result"><div class="noprint" style="text-align:right"><button type="button" id="print-btn" style="background:#6b7b74;margin:0 0 12px">Save report as PDF</button></div><div class="top"><div class="card"><div class="muted">Smavel indicator benchmark</div><div class="score" id="score">—</div><div class="muted">out of 100</div></div><div class="card"><h2 id="country"></h2><div id="official-advice" class="notice" aria-live="polite"></div><p id="summary"></p><strong id="recommendation"></strong><p id="warning" style="color:#a44c21"></p><a id="plan-link" href="#planning" class="noprint">Plan my trip &darr;</a>
 <button id="save-place" type="button" class="noprint">Save destination</button><small id="save-status" role="status"></small></div></div><section class="model-run" aria-labelledby="model-title">
 <div class="model-head"><h2 id="model-title">How scikit-learn analysed this destination</h2><a href="https://github.com/Lipper167/Smavel/blob/4785cd648d3c3a70025e248d65f63d67da1089fe/ml_engine.py" target="_blank" rel="noopener noreferrer">View Python code &#8599;</a></div>
-<div class="model-steps">
-<div><a href="https://github.com/Lipper167/Smavel/blob/4785cd648d3c3a70025e248d65f63d67da1089fe/ml_engine.py#L153-L168" target="_blank" rel="noopener noreferrer">QuantileTransformer &#8599;</a><strong id="rank-result"></strong><span id="rank-note"></span></div>
-<div><a href="https://github.com/Lipper167/Smavel/blob/4785cd648d3c3a70025e248d65f63d67da1089fe/ml_engine.py#L285-L294" target="_blank" rel="noopener noreferrer">NearestNeighbors &#8599;</a><strong id="match-result"></strong><span id="match-note"></span></div>
-<div><a href="https://github.com/Lipper167/Smavel/blob/4785cd648d3c3a70025e248d65f63d67da1089fe/ml_engine.py#L295-L301" target="_blank" rel="noopener noreferrer">KMeans &#8599;</a><strong id="group-result"></strong><span id="group-note"></span></div>
+<div class="model-columns">
+<nav class="model-steps" aria-label="Explore scikit-learn methods">
+<a href="#model-detail"><small>01 &nbsp; Rank indicators</small>QuantileTransformer<strong id="rank-result"></strong></a>
+<a href="#model-detail"><small>02 &nbsp; Find similar countries</small>NearestNeighbors<strong id="match-result"></strong></a>
+<a href="#model-detail"><small>03 &nbsp; Group countries</small>KMeans<strong id="group-result"></strong></a>
+</nav>
+<section id="model-detail" tabindex="-1" aria-labelledby="method-title">
+<small>How it works</small>
+<h3 id="method-title"></h3>
+<p id="method-copy"></p>
+<div id="method-data"></div>
+<a id="method-source" target="_blank" rel="noopener noreferrer"></a>
+</section>
 </div>
 <div class="model-head"><span id="model-note"></span><a href="#ml-card" id="model-chart">Explore the cluster chart &darr;</a></div>
 </section><div class="card" id="assessment"><h2>12-factor travel assessment</h2><p class="muted" id="factor-count"></p>
@@ -516,15 +525,65 @@ function renderModelRun(d){
   const m=d.ml, first=m.neighbors?.[0], count=m.features.length;
   put('model-title',count?'How scikit-learn analysed '+d.country:'No model results for '+d.country);
   put('rank-result',count+' indicators');
-  put('rank-note',count?'Converted to relative ranks across countries.':'No comparable measurements.');
   put('match-result',first?.name || 'No match');
-  put('match-note',first?'Closest profile among '+m.sample_size+' countries. Distance '+first.distance+'.':'Too few shared measurements.');
   put('group-result',m.plot?m.cluster_count+' clusters':'No cluster plot');
-  put('group-note',m.plot?m.cluster_size+' countries in the same group as '+d.country+'.':'Insufficient data for grouping.');
   put('model-note',m.fallback?'Historical comparison only.':d.score==null?'Too few categories for an overall score.':'Smavel averages category ranks separately to calculate the benchmark.');
   put('model-chart',m.plot?'Explore the cluster chart ↓':'See model details ↓');
   const lines=m.fallback?['#L243-L246','#L243-L246','#L243-L246']:['#L153-L168','#L285-L294','#L295-L301'];
-  document.querySelectorAll('.model-steps a').forEach((a,i)=>a.hash=lines[i]);
+  const links=[...document.querySelectorAll('.model-steps a')];
+  const methods=['QuantileTransformer','NearestNeighbors','KMeans'];
+  function explain(index){
+    links.forEach((link,i)=>{
+      if(i===index)link.setAttribute('aria-current','true');
+      else link.removeAttribute('aria-current');
+    });
+    const source=$('method-source');
+    source.href=document.querySelector('.model-head a').href+lines[index];
+    source.textContent='View '+methods[index]+' in Python '+String.fromCharCode(8599);
+    const data=$('method-data');
+    data.replaceChildren();
+    function row(label,value,fraction){
+      const item=node('div','');
+      item.append(node('span',label),node('b',value));
+      if(fraction!=null){
+        const bar=node('i','');
+        bar.style.setProperty('--fill',fraction*100+'%');
+        item.append(bar);
+      }
+      data.append(item);
+    }
+    if(index===0){
+      put('method-title','From different units to comparable ranks');
+      put('method-copy',m.fallback?'Historical values are ranked separately to compare countries. They do not produce a travel score.':
+        'Each measurement is ranked against countries with data for that indicator. Smavel reverses the ranks for cost, homicide and air pollution so lower values score higher. Here are examples for '+d.country+'.');
+      for(const f of m.features.slice(0,3)){
+        row(f.label+' ('+f.year+')',Number(f.value.toPrecision(4))+(f.score==null?'':' to '+f.score+'/10'),f.score==null?null:f.score/10);
+      }
+      if(!count)data.textContent='No measurements available.';
+    }else if(index===1){
+      put('method-title','Closest profiles to '+d.country);
+      put('method-copy','The model compares the ranks of shared indicators using Euclidean distance. Smaller numbers mean more similar profiles, regardless of geographic distance.');
+      for(const n of m.neighbors)row(n.name,'Distance '+n.distance);
+      if(!first)data.textContent='Too few shared measurements to find a match.';
+    }else{
+      put('method-title','Where '+d.country+' fits');
+      put('method-copy','KMeans assigns each profile to the closest group centre, then recalculates the centres until the groups settle. Group numbers are labels, not ratings.');
+      if(m.plot){
+        const points=m.plot.points, target=points[m.plot.target][3];
+        for(let i=0;i<m.cluster_count;i++){
+          const size=points.filter(p=>p[3]===i).length;
+          row('Group '+(i+1)+(i===target?' / '+d.country:''),size+' of '+points.length,size/points.length);
+        }
+      }else data.textContent='Insufficient data for a cluster chart.';
+    }
+  }
+  links.forEach((link,i)=>link.onclick=event=>{
+    event.preventDefault();
+    explain(i);
+    $('model-detail').focus({preventScroll:true});
+    if(matchMedia('(max-width: 760px)').matches)$('model-detail').scrollIntoView({block:'nearest'});
+  });
+  explain(0);
 }
 $('model-chart').onclick=event=>{
   event.preventDefault();

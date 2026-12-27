@@ -88,12 +88,18 @@ with sync_playwright() as pw, TestClient(main.app) as client, \
         assert country in page.inner_text('#model-title')
         assert 'clusters' in page.inner_text('#group-result')
         assert page.locator('.model-source a').is_visible()
-        for link in page.locator('.model-steps a').all():
-            href = link.get_attribute('href')
+        for index,link in enumerate(page.locator('.model-steps a').all()):
+            link.click()
+            assert link.get_attribute('aria-current') == 'true'
+            assert page.locator('#method-data > div').count() == 3
+            assert country in page.inner_text('#model-detail')
+            href = page.locator('#method-source').get_attribute('href')
             assert 'github.com/Lipper167/Smavel/blob/' in href and 'ml_engine.py#L' in href
             start,end = href.split('#L')[1].split('-L')
             lines = Path('ml_engine.py').read_text(encoding='utf-8').splitlines()
-            assert link.inner_text().split()[0] in '\n'.join(lines[int(start)-1:int(end)])
+            method = ['QuantileTransformer','NearestNeighbors','KMeans'][index]
+            assert method in link.inner_text() and method in page.inner_text('#method-source')
+            assert method in '\n'.join(lines[int(start)-1:int(end)])
         if country == 'India':
             page.click('#save-place')
             assert page.inner_text('#saved-count')=='(1)'
@@ -226,6 +232,9 @@ with sync_playwright() as pw, TestClient(main.app) as client, \
     assert not page.locator('#ml-body').is_visible()
     for width in (320,390):
         page.set_viewport_size({'width':width,'height':740})
+        page.locator('.model-steps a').first.click()
+        assert 'Japan' in page.inner_text('#method-copy')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         reveal()
         assert page.locator('#jump').evaluate('n=>n.scrollWidth<=n.clientWidth')
         reveal()
